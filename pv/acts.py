@@ -17,7 +17,7 @@ def load_model(name, device=None):
     tok = AutoTokenizer.from_pretrained(name)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    model = AutoModelForCausalLM.from_pretrained(name, torch_dtype=dtype).to(dev).eval()
+    model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype).to(dev).eval()
     return model, tok, dev
 
 

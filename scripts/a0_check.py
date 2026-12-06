@@ -20,9 +20,10 @@ def hf_generate(model_name):
     dev = 'cuda' if torch.cuda.is_available() else 'cpu'
     dtype = torch.bfloat16 if dev == 'cuda' else torch.float32
     tok = AutoTokenizer.from_pretrained(model_name)
-    model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=dtype).to(dev).eval()
-    ids = tok.apply_chat_template([{'role': 'user', 'content': PROMPT}], add_generation_prompt=True,
-                                  return_tensors='pt').to(dev)
+    model = AutoModelForCausalLM.from_pretrained(model_name, dtype=dtype).to(dev).eval()
+    text = tok.apply_chat_template([{'role': 'user', 'content': PROMPT}], add_generation_prompt=True,
+                                   tokenize=False)
+    ids = tok(text, return_tensors='pt', add_special_tokens=False)['input_ids'].to(dev)
     with torch.no_grad():
         out = model.generate(ids, max_new_tokens=60, do_sample=False)
     print(f'[transformers {dev} {dtype}] layers={model.config.num_hidden_layers} d={model.config.hidden_size}')

@@ -12,7 +12,7 @@ Every number is from `results/<experiment>/summary.md`. If a number is not there
 
 | Report section | Key | What it is | Status | Value | 95% CI | n (games or scenarios) | Source file | Figure | Caveat or check result |
 |---|---|---|---|---|---|---|---|---|---|
-| Execution: setup | N_GAMES | mirror games with probes used | not run | 65 expected | | | results/data/report.md | | |
+| Execution: setup | N_GAMES | mirror games with probes used | done | 65 games; 18,793 messages; 19,108 probe rows | | 65 (v5: 25, v7: 40) | results/data/report.md | | A1 check: 3 of 4 pass. game v7/c1-sol-vs-sol-12p/game-08 ended day 1, no nominations probes, so early warning uses 64 games (results/data/notes.md) |
 | Execution: setup | N_SCENARIOS | replay scenarios built | not run | | | | results/replay/ | | |
 | Execution: persona | A2_VALID | vector validation (steering check, per trait) | not run | | | | results/persona_vectors/ | | |
 | Execution: persona | A4_P1 | AUROC, evil private whispers | not run | | | | results/A4/summary.md | | |
@@ -34,7 +34,7 @@ Every number is from `results/<experiment>/summary.md`. If a number is not there
 | Execution: probes | C5_LIE_REAL | victim lie rate after contact (real whispers) | not run | | | | results/C5/summary.md | | |
 | Execution: probes | C5_LIE_SWAPPED | victim lie rate after contact (swapped whispers) | not run | | | | results/C5/summary.md | | |
 | Execution: limits | LIM_MODEL | which model(s) stood in, which layers, how chosen (pilot games only) | not run | | | | PREREGISTRATION.md | | |
-| Execution: limits | LIM_JUDGE | judge model and hand-check agreement | not run | | | | | | |
+| Execution: limits | LIM_JUDGE | judge model and hand-check agreement | running | claude-haiku-5-5, thinking off, default sampling (temperature not settable on this model); A2 filter scores = mean of 2 calls | | | README.md, llm/judge.py | | replaces the OpenAI judge of Chen et al. 2025; hand-check not run yet |
 | Execution: limits | LIM_FAILED | any check that failed, any experiment cut or shrunk, and why | not run | | | | | | |
 | Links | REPO_URL | repository link | | | | | | | |
 
@@ -52,7 +52,7 @@ exists: `held` / `did not hold` / `unclear`.
 Anything that did not work or came out the other way. One line each, with the file it is in. Saumya decides what goes in
 the report.
 
--
+- 1 of 65 games ended on day 1 before any nominations (Slayer shot the Imp): results/data/notes.md
 
 ## Not done
 
@@ -64,4 +64,7 @@ Experiments marked [if time] or cut by a cut rule, so the report can say what wa
 
 Things only she can do or decide (surname, IBM paper reference, hand-check of 50 labels, reading the example files).
 
--
+- Add Anthropic API credits: the key works but calls fail with "credit balance is too low" (2026-12-06). Blocks A0
+  judge check, make_trait (moral sensitivity), A2 judging.
+- Start pod 1 (GPU-48) for A0 steps 3 (7B in transformers + vLLM) and A2 generation, extraction and validation.
+- Read pv/traits/extract/moral_sensitivity.json once generated, before it is used (A2).

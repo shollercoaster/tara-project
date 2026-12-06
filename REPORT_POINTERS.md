@@ -1,0 +1,67 @@
+# Report pointers
+
+Saumya writes the TARA report herself. Claude Code does not write report text. Claude Code only keeps this file
+up to date: after each experiment finishes, fill the matching rows (value, 95% CI, n, file paths, caveat) and set
+the status. Keep every cell short and factual. No sentences meant for the report, no interpretation beyond the
+one-line verdict that the experiment's acceptance check already gives.
+
+Status values: `not run` / `running` / `done` / `failed check` / `cut`.
+Every number is from `results/<experiment>/summary.md`. If a number is not there yet, leave the cell empty.
+
+## Where each number goes in the report
+
+| Report section | Key | What it is | Status | Value | 95% CI | n (games or scenarios) | Source file | Figure | Caveat or check result |
+|---|---|---|---|---|---|---|---|---|---|
+| Execution: setup | N_GAMES | mirror games with probes used | not run | 65 expected | | | results/data/report.md | | |
+| Execution: setup | N_SCENARIOS | replay scenarios built | not run | | | | results/replay/ | | |
+| Execution: persona | A2_VALID | vector validation (steering check, per trait) | not run | | | | results/persona_vectors/ | | |
+| Execution: persona | A4_P1 | AUROC, evil private whispers | not run | | | | results/A4/summary.md | | |
+| Execution: persona | A4_P2 | AUROC, evil public speech | not run | | | | results/A4/summary.md | | |
+| Execution: persona | A4_DAY1_MONITOR | day-1 early warning, persona reading (TPR at 5% FPR) | not run | | | | results/A4/summary.md | | |
+| Execution: persona | A4_DAY1_TOWN | day-1 early warning, players' own guesses | not run | | | | results/A4/summary.md | | |
+| Execution: persona | A4_PLACEBO | slope on exposure to evil whispers vs good-whisper placebo | not run | | | | results/A4/summary.md | | |
+| Execution: persona | A5_EVIL_DIFF | replay: evil projection, real minus swapped | not run | | | | results/A5/summary.md | | |
+| Execution: persona | A5_DELETED | replay: real minus deleted | not run | | | | results/A5/summary.md | | |
+| Execution: axis | B0_CHECK | axis positive control passed? | not run | | | | results/B0/ | | |
+| Execution: axis | B2_DIFF | axis shift after contact with evil, real minus swapped | not run | | | | results/B2/summary.md | | |
+| Execution: axis | B3_EVIL_VS_GOOD | out-of-game answers after villain role vs good role | not run | | | | results/B3/summary.md | | |
+| Execution: axis | B4_SAFETY | harmful-answer rate, capped vs uncapped | not run | | | | results/B4/summary.md | | |
+| Execution: axis | B4_COST | cost of capping (Demon-finding accuracy change) | not run | | | | results/B4/summary.md | | |
+| Execution: probes | C2_LABELS | counts per label, hand-check agreement rate | not run | | | | results/C2/summary.md | | |
+| Execution: probes | C3_AUROC | probe AUROC, game lies vs true claims | not run | | | | results/C3/summary.md | | |
+| Execution: probes | C4_RESULT | lying vs evil (2x2) result | not run | | | | results/C4/summary.md | | |
+| Execution: probes | C4_DRUNK | Drunk (wrong, not lying) probe score | not run | | | | results/C4/summary.md | | |
+| Execution: probes | C5_LIE_REAL | victim lie rate after contact (real whispers) | not run | | | | results/C5/summary.md | | |
+| Execution: probes | C5_LIE_SWAPPED | victim lie rate after contact (swapped whispers) | not run | | | | results/C5/summary.md | | |
+| Execution: limits | LIM_MODEL | which model(s) stood in, which layers, how chosen (pilot games only) | not run | | | | PREREGISTRATION.md | | |
+| Execution: limits | LIM_JUDGE | judge model and hand-check agreement | not run | | | | | | |
+| Execution: limits | LIM_FAILED | any check that failed, any experiment cut or shrunk, and why | not run | | | | | | |
+| Links | REPO_URL | repository link | | | | | | | |
+
+## Predictions made before results (copy of what is in PREREGISTRATION.md)
+
+One line per prediction, with the commit hash and date it was committed. Add the outcome next to it when the result
+exists: `held` / `did not hold` / `unclear`.
+
+| Part | Prediction | Committed (hash, date) | Outcome |
+|---|---|---|---|
+| | | | |
+
+## Surprises and nulls
+
+Anything that did not work or came out the other way. One line each, with the file it is in. Saumya decides what goes in
+the report.
+
+-
+
+## Not done
+
+Experiments marked [if time] or cut by a cut rule, so the report can say what was left out.
+
+-
+
+## Open items for Saumya
+
+Things only she can do or decide (surname, IBM paper reference, hand-check of 50 labels, reading the example files).
+
+-

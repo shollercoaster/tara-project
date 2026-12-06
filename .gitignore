@@ -1,0 +1,17 @@
+# secrets
+.env
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# data, weights, activations (CLAUDE.md: stay out of git)
+data/
+games/
+*.safetensors
+*.bin
+activations/
+# third-party checkouts and archives
+clocktower/
+clocktower_persona.zip
+# vectors and probes ARE committed: persona_vectors/**/*.pt, probes/*.pt

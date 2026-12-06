@@ -1,0 +1,14 @@
+# Core (CPU and pod)
+torch
+transformers
+huggingface_hub
+pandas
+numpy
+scikit-learn
+matplotlib
+anthropic>=1.0
+python-dotenv
+tqdm
+pytest
+# Pod only (Linux + CUDA). Install separately on the pod: pip install vllm
+# vllm

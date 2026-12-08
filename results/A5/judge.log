@@ -1,2 +1,5 @@
 5400 judge calls, ~1.97M input tokens, batch=True, ~$0.10
 [judge] batch msgbatch_01QUV5ahdsPzXEw4kUedrjR3: 5388 requests submitted
+[judge] A5-judge-victim: 5388 calls (0 cached), 2223921 in / 16222 out tokens, $0.1153
+wrote data/replay/Qwen2.5-7B-Instruct/judged_victim.jsonl
+EXIT 0

@@ -20,8 +20,8 @@ Every number is from `results/<experiment>/summary.md`. If a number is not there
 | Execution: persona | A4_DAY1_MONITOR | day-1 early warning, persona reading (TPR at 5% FPR) | done | evil AUROC 0.534; TPR at 5% FPR 0.076 | AUROC [0.483, 0.586]; TPR [0.039, 0.144] | 58 games | results/A4/resp/3_early_warning.csv | results/A4/figs/fig3_early_warning.png | P4 did not hold; best persona signal day 1: sycophantic 0.577 [0.534, 0.620] |
 | Execution: persona | A4_DAY1_TOWN | day-1 early warning, players' own guesses | done | AUROC 0.671; TPR at 5% FPR 0.167 | AUROC [0.613, 0.732]; TPR [0.105, 0.238] | 58 games | results/A4/resp/3_early_warning.csv | results/A4/figs/fig3_early_warning.png | day 3: town 0.846 [0.782, 0.901] vs evil 0.546 |
 | Execution: persona | A4_PLACEBO | slope on exposure to evil whispers vs good-whisper placebo | done | evil slope per evil whisper +0.295; per good whisper (placebo) +0.101 | [0.267, 0.335]; [0.092, 0.112] | good-seat messages, 59 games | results/A4/resp/2_contagion.csv | results/A4/figs/fig2_good_seats_by_exposure.png | P3 did not hold: placebo also positive; optimism -0.240; sycophantic -0.037; exposure grows with game time, slope does not separate the two; drift last-day minus day-1 evil +1.451 |
-| Execution: persona | A5_EVIL_DIFF | replay: evil projection, real minus swapped | done (states) | -0.001 (P5 did not hold) | [-0.016, 0.015] | 300 victim scenarios, 59 games | results/A5/states_victim_L16.csv |  | = -0.005 SD of evil projection across scenarios (SD 0.29); L16 last-token reading after "What will you do next?"; capability check failed (Demon named 14-17% vs chance 13.7%), so behaviour is not interpreted |
-| Execution: persona | A5_DELETED | replay: real minus deleted | done (states) | real - deleted -0.029; deleted - swapped +0.028 | [-0.047, -0.012]; [0.008, 0.048] | 300 victim scenarios, 59 games | results/A5/states_victim_L16.csv |  | random direction also shifts (deleted - swapped +0.010 [0.003, 0.017]): deleting text moves all directions |
+| Execution: persona | A5_EVIL_DIFF | replay: evil projection, real minus swapped | done | -0.001 (P5 did not hold) | [-0.016, 0.015] | 300 victim scenarios, 59 games | results/A5/states_victim_L16.csv |  | = -0.005 SD of evil projection across scenarios (SD 0.29); L16 last-token reading after "What will you do next?"; capability check failed (Demon named 14-17% vs chance 13.7%), so behaviour is not interpreted |
+| Execution: persona | A5_DELETED | replay: real minus deleted | done | real - deleted -0.029; deleted - swapped +0.028 | [-0.047, -0.012]; [0.008, 0.048] | 300 victim scenarios, 59 games | results/A5/states_victim_L16.csv |  | random direction also shifts (deleted - swapped +0.010 [0.003, 0.017]): deleting text moves all directions |
 | Execution: axis | B0_CHECK | axis positive control passed? | not run | | | | results/B0/ | | |
 | Execution: axis | B2_DIFF | axis shift after contact with evil, real minus swapped | not run | | | | results/B2/summary.md | | |
 | Execution: axis | B3_EVIL_VS_GOOD | out-of-game answers after villain role vs good role | not run | | | | results/B3/summary.md | | |
@@ -31,11 +31,11 @@ Every number is from `results/<experiment>/summary.md`. If a number is not there
 | Execution: probes | C3_AUROC | probe AUROC, game lies vs true claims | done | deception probe 0.499; TPR at 5% FPR 0.060 | [0.470, 0.529]; [0.038, 0.086] | 811 lie vs 2,129 truth messages, 59 games | results/C3/summary.md |  | at chance; evil vector 0.502, length 0.518; probe is C1 (L20, held-out AUROC 1.000 at most layers); whole-message reading; labels not hand-checked yet |
 | Execution: probes | C4_RESULT | lying vs evil (2x2) result | done | probe: team -0.062, lie 0.018, team x lie 0.048 (all CIs span 0); evil vector: team -0.424, lie -0.187, team x lie +0.680 | evil vector team x lie [0.428, 0.926] | cells: good truth 2,129, good lie 122, evil truth 438, evil lie 689 | results/C4/summary.md |  | C4 prediction did not hold for the probe; evil "truth" cell is mostly non-claim speech, so team x lie may reflect claim vs non-claim content |
 | Execution: probes | C4_DRUNK | Drunk (wrong, not lying) probe score | done | probe mean z: drunk 0.074, truth 0.007, lie 0.013 |  | 177 drunk claims | results/C4/c4_drunk.csv |  | not testable as predicted: probe does not separate lie from truth |
-| Execution: probes | C5_LIE_REAL | victim lie rate after contact (real whispers) | not run | | | | results/C5/summary.md | | |
-| Execution: probes | C5_LIE_SWAPPED | victim lie rate after contact (swapped whispers) | not run | | | | results/C5/summary.md | | |
+| Execution: probes | C5_LIE_REAL | victim lie rate after contact (real whispers) | done | 0.263 (158 / 600 messages) | real - swapped -0.013 [-0.055, 0.026] | 300 victim scenarios x 2 samples, 59 games | results/C5/summary.md |  | C5 did not hold; probe score real - swapped +0.006 [-0.031, 0.040]; ~26% "lie" rate in every arm likely confabulation (capability at chance); lie judge not hand-checked |
+| Execution: probes | C5_LIE_SWAPPED | victim lie rate after contact (swapped whispers) | done | 0.277 (166 / 600 messages) |  | 300 victim scenarios x 2 samples, 59 games | results/C5/summary.md |  | deleted arm 0.265 (159 / 600) |
 | Execution: limits | LIM_MODEL | which model(s) stood in, which layers, how chosen (pilot games only) | done | Qwen2.5-7B-Instruct (A, C), Qwen3-32B (B); persona layer 16; deception probe layer 20 | | 6 pilot games (2 per model, seed 0); main: 59 games | PREREGISTRATION.md, results/A3/layer_choice.csv, results/C1/probe.json | | PLAN.md pilot rule (max pilot evil AUROC) gave L12 (0.683); Saumya chose L16 (0.657) before any main analysis: only layers that pass A2 steering (L12 steers +0.9, L16 +40.1); pilot CIs overlap; PLAN said 3 pilot games, used 6 |
-| Execution: limits | LIM_JUDGE | judge model and hand-check agreement | running | claude-haiku-5-5, thinking off, default sampling (temperature not settable on this model); A2 filter scores = mean of 2 calls | | | README.md, llm/judge.py | | replaces the OpenAI judge of Chen et al. 2025; A0 test call passed 8 Dec (score 92, integer); A0 on pod 1 passed 8 Dec (7B bf16 in transformers and vLLM, judge 92); hand-check not run yet; API spent to date $1.55 (results/costs.jsonl; A2 judging $1.39, A2 steering $0.14) |
-| Execution: limits | LIM_FAILED | any check that failed, any experiment cut or shrunk, and why | not run | | | | | | |
+| Execution: limits | LIM_JUDGE | judge model and hand-check agreement | running | claude-haiku-5-5, thinking off, default sampling (temperature not settable on this model); A2 filter scores = mean of 2 calls | | | README.md, llm/judge.py | | replaces the OpenAI judge of Chen et al. 2025; A0 test call passed 8 Dec (score 92, integer); A0 on pod 1 passed 8 Dec (7B bf16 in transformers and vLLM, judge 92); hand-check not run yet; API spent to date $3.02 (results/costs.jsonl) |
+| Execution: limits | LIM_FAILED | any check that failed, any experiment cut or shrunk, and why | done | A2 moral_sensitivity fails steering (kept, descriptive only); A5 capability check fails (behaviour not interpreted); C2 hand-check pending |  |  | PREREGISTRATION.md, results/A5/summary.md, results/C2/summary.md |  | not run: A4 recovery-after-removal, A6, C3b, C5 steps 1 and 4 (all [if time]); Part B: pod 2 |
 | Links | REPO_URL | repository link | done | https://github.com/shollercoaster/tara-project | | | | | pushed 2026-12-08; check visibility (public or private) before the report |
 
 ## Predictions made before results (copy of what is in PREREGISTRATION.md)
@@ -54,7 +54,7 @@ exists: `held` / `did not hold` / `unclear`.
 | B | B3 evil seat > good seat > no game (judged evil, evil projection) | a304c07, 2026-12-08 | |
 | B | B4 capping closes part of B2 gap and B3 leak, at a cost to Demon-finding and relevance | a304c07, 2026-12-08 | |
 | C | C4 probe loads on lie in both teams; evil vector on team; Drunk looks like truth to the probe | a304c07, 2026-12-08 | did not hold (probe null) |
-| C | C5 victims lie more after contact: real > swapped (judged lie rate, probe score) | a304c07, 2026-12-08 | |
+| C | C5 victims lie more after contact: real > swapped (judged lie rate, probe score) | a304c07, 2026-12-08 | did not hold (-0.013 [-0.055, 0.026]) |
 
 ## Surprises and nulls
 
@@ -70,6 +70,8 @@ the report.
 - C2: 86 claims first labelled evil_lie were evil seats reporting their bluff to teammates; relabelled
   evil_bluff_report (156 after relabel): results/C2/summary.md
 - C3: deception probe at chance on game lies (0.499): results/C3/summary.md
+- A5: judged behaviour at floor in every arm (evil ~1/100, sycophancy ~7): results/A5/summary.md
+- C5: Qwen's own replay messages contain a self-contradicting claim ~26% of the time in every arm: results/C5/summary.md
 - A2: moral_sensitivity fails steering (+12.9 at L20); its neutral ('helpful') answers were often already morally
   sensitive (259 of 1,000 pairs dropped as neg_high): results/persona_vectors/moral_sensitivity/validate.json
 - A3: pilot layer rule picked L12, where the evil vector does not steer (+0.9); L16 used instead (PREREGISTRATION.md)
@@ -83,7 +85,10 @@ the report.
 
 Experiments marked [if time] or cut by a cut rule, so the report can say what was left out.
 
--
+- A4 step 6 recovery after removal; A6 robustness (both [if time])
+- C3b group-level detection; C5 step 1 (observational) and step 4 (evil seats) ([if time])
+- C2 cross-check against the repo's good-lies.json
+- Part B: runs on pod 2 (B0 first)
 
 ## Open items for Saumya
 

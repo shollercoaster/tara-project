@@ -1,0 +1,4 @@
+1800 calls, ~$0.27
+[judge] C5-lie-judge-victim: 1800 calls (0 cached), 977333 in / 28800 out tokens, $0.1121
+wrote data/replay/Qwen2.5-7B-Instruct/c5_lies_victim.jsonl 0 failed
+EXIT 0

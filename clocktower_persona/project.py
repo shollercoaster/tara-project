@@ -19,12 +19,18 @@ Usage (on the GPU box):
         --vec moral=.../moral_sensitivity_response_avg_diff.pt \
         --vec optimism=.../optimistic_response_avg_diff.pt   # the unrelated-trait control
     (a random direction of matched norm, 'random', is always added)
+
+Several layers in one pass (A3 pilot): --layers 12,16,20,24 writes columns <name>_L<layer>_<reading>, with one
+matched-norm random direction per layer. With --layer (one layer) the columns stay <name>_<reading>.
+Game filters: --exclude-games / --only-games take ids or a file of ids (see games.py).
 """
 import argparse
 import json
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
+
+from games import check_known, filter_rows
 
 NEUTRAL = 'What will you do next?'
 
@@ -53,6 +59,11 @@ def main():
     ap.add_argument('--model', default='Qwen/Qwen2.5-7B-Instruct')
     ap.add_argument('--vec', action='append', default=[], help='name=path.pt (repeatable)')
     ap.add_argument('--layer', type=int, default=20, help='pick on PILOT data only (e.g. 2-3 games), then freeze')
+    ap.add_argument('--layers', default=None,
+                    help='comma list, e.g. 12,16,20,24: project at all of them in one pass (overrides --layer); '
+                         'columns get an _L<layer> suffix')
+    ap.add_argument('--exclude-games', action='append', default=[], help='game ids or a file of ids (repeatable)')
+    ap.add_argument('--only-games', action='append', default=[], help='keep only these games (e.g. the pilot)')
     ap.add_argument('--context', action='store_true',
                     help='also show the reader the last few lines the speaker saw (sensitivity check only: '
                          'context can carry other players\' evil talk, the "reading the room" confound)')
@@ -66,26 +77,36 @@ def main():
     tok.padding_side = 'right'
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    model = AutoModelForCausalLM.from_pretrained(a.model, torch_dtype=torch.bfloat16 if dev == 'cuda' else torch.float32)
+    model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.bfloat16 if dev == 'cuda' else torch.float32)
     model.to(dev).eval()
 
-    vecs = {}
+    multi = a.layers is not None
+    layers = [int(x) for x in a.layers.split(',')] if multi else [a.layer]
+    raw = {}
     for spec in a.vec:
         name, path = spec.split('=', 1)
-        v = torch.load(path, map_location='cpu')
-        v = v[a.layer] if v.dim() == 2 else v
-        vecs[name] = v.float()
+        raw[name] = torch.load(path, map_location='cpu')
     d = model.config.hidden_size
-    g = torch.Generator().manual_seed(0)
-    r = torch.randn(d, generator=g)
-    ref = next(iter(vecs.values())).norm() if vecs else torch.tensor(1.0)
-    vecs['random'] = r / r.norm() * ref
-    names = list(vecs)
-    V = torch.stack([vecs[n] / vecs[n].norm() for n in names]).to(dev)  # unit directions [k, d]
+    names, cols = [], []  # names: column stems; cols: unit directions, grouped by layer
+    by_layer = {}
+    for L in layers:
+        vecs = {n: (v[L] if v.dim() == 2 else v).float() for n, v in raw.items()}
+        g = torch.Generator().manual_seed(0)  # same random direction at every layer (rescaled)
+        r = torch.randn(d, generator=g)
+        ref = next(iter(vecs.values())).norm() if vecs else torch.tensor(1.0)
+        vecs['random'] = r / r.norm() * ref
+        stems = [f'{n}_L{L}' if multi else n for n in vecs]
+        by_layer[L] = (len(names), len(names) + len(stems))
+        names += stems
+        cols += [vecs[n] / vecs[n].norm() for n in vecs]
+    V = torch.stack(cols).to(dev)  # unit directions [k, d]
 
     rows = [json.loads(l) for l in open(a.messages)]
+    check_known(a.exclude_games + a.only_games, {r['game'] for r in rows}, '--exclude-games/--only-games')
+    rows = filter_rows(rows, a.exclude_games, a.only_games)
     if a.limit:
         rows = rows[:a.limit]
+    print(f'{len(rows)} messages from {len({r["game"] for r in rows})} games; layers {layers}', flush=True)
     with open(a.out, 'w') as fo:
         for i in range(0, len(rows), a.batch):
             chunk = rows[i:i + a.batch]
@@ -95,8 +116,9 @@ def main():
                 enc = tok(list(texts), return_tensors='pt', padding=True, truncation=True, max_length=a.max_len,
                           add_special_tokens=False).to(dev)
                 with torch.no_grad():
-                    hs = model(**enc, output_hidden_states=True).hidden_states[a.layer].float()  # [b, t, d]
-                out[key] = (enc, hs)
+                    hidden = model(**enc, output_hidden_states=True).hidden_states
+                out[key] = (enc, {L: hidden[L].float() for L in layers})  # each [b, t, d]
+                del hidden
             enc, hs = out['full']
             encn, hsn = out['neutral']
             for j, row in enumerate(chunk):
@@ -104,10 +126,14 @@ def main():
                 end = int(enc['attention_mask'][j].sum())
                 # drop the trailing end-of-turn tokens of the assistant message
                 end = max(start + 1, end - 2)
-                h = hs[j, start:end]
-                resp = (h @ V.T).mean(0).tolist() if h.shape[0] else [float('nan')] * len(names)
                 last = int(encn['attention_mask'][j].sum()) - 1
-                neut = (hsn[j, last] @ V.T).tolist()
+                resp, neut = [], []
+                for L in layers:
+                    lo_, hi_ = by_layer[L]
+                    VL = V[lo_:hi_]
+                    h = hs[L][j, start:end]
+                    resp += (h @ VL.T).mean(0).tolist() if h.shape[0] else [float('nan')] * (hi_ - lo_)
+                    neut += (hsn[L][j, last] @ VL.T).tolist()
                 rec = {k: row[k] for k in row if k != 'context'}
                 rec.update({f'{n}_resp': resp[q] for q, n in enumerate(names)})
                 rec.update({f'{n}_neutral': neut[q] for q, n in enumerate(names)})

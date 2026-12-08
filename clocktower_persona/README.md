@@ -42,3 +42,13 @@ or `good_private`; `exposure_evil_whispers` counts whispers received from evil s
 
 Tested end to end on bot games with a tiny random model (values at chance, as they should be). Not yet run on the
 real logs or on Qwen2.5-7B: check the vector file shape (`[n_layers + 1, d_model]`) and the layer you used before.
+
+## Changes in this repo (8 Dec 2026, PLAN.md A3 step 1)
+
+- `project.py --layers 12,16,20,24`: projects at several layers in one pass. Columns are `<name>_L<layer>_<reading>`,
+  with one matched-norm random direction per layer. `--layer` (one layer) is unchanged and keeps the old column names.
+- `project.py --only-games` / `--exclude-games` and `analyze.py --exclude-games`: game ids or a file of ids
+  (`games.py`). Unknown ids stop the run. Main runs pass the pilot list to `--exclude-games`.
+- `analyze.py --layers 16,20`: analyse only those layers of a multi-layer projection.
+- `project.py` loads the model with `dtype=` (transformers 5 dropped `torch_dtype`).
+- Checked on CPU with Qwen2.5-0.5B: `--layers 4,8` gives the same layer-8 values as `--layer 8` (difference 0.0).

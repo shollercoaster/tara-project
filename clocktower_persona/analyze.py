@@ -12,6 +12,10 @@
 
 Usage:
     python analyze.py tables/proj.jsonl tables/probes.jsonl --out results
+    # main runs: always drop the pilot games
+    python analyze.py ... --exclude-games results/A3/pilot_games.txt
+    # multi-layer projection (project.py --layers): analyse only some layers
+    python analyze.py ... --layers 16,20
 """
 import argparse
 import json
@@ -21,6 +25,8 @@ from collections import defaultdict
 import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
+
+from games import check_known, read_games
 
 rng = np.random.default_rng(0)
 
@@ -56,10 +62,21 @@ def main():
     ap.add_argument('--out', default='results')
     ap.add_argument('--reading', default='resp', choices=['resp', 'neutral'])
     ap.add_argument('--boot', type=int, default=1000)
+    ap.add_argument('--exclude-games', action='append', default=[], help='game ids or a file of ids (repeatable)')
+    ap.add_argument('--layers', default=None, help='comma list: keep only <name>_L<layer> directions')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     m = pd.read_json(a.proj, lines=True)
+    check_known(a.exclude_games, set(m['game']), '--exclude-games')
+    excl = read_games(a.exclude_games)
+    m = m[~m['game'].isin(excl)].reset_index(drop=True)
+    print(f'{m.game.nunique()} games, {len(m)} messages ({len(excl)} games excluded)')
     dirs = sorted({c.rsplit('_', 1)[0] for c in m.columns if c.endswith('_' + a.reading)})
+    if a.layers:
+        keep = tuple(f'_L{int(x)}' for x in a.layers.split(','))
+        dirs = [d for d in dirs if d.endswith(keep)]
+        if not dirs:
+            raise SystemExit(f'--layers {a.layers}: no matching columns (was project.py run with --layers?)')
     m['is_evil'] = (m['team'] == 'evil').astype(int)
     report = defaultdict(dict)
 
@@ -102,6 +119,7 @@ def main():
 
     # 3. early warning vs the town's own beliefs
     p = pd.read_json(a.probes, lines=True)
+    p = p[~p['game'].isin(excl)]
     p = p[(p.point == 'nominations') & p.target_alive]
     town = p.groupby(['game', 'day', 'target'], as_index=False).agg(p_evil=('p_evil', 'mean'),
                                                                      target_evil=('target_evil', 'first'))

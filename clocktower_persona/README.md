@@ -52,3 +52,8 @@ real logs or on Qwen2.5-7B: check the vector file shape (`[n_layers + 1, d_model
 - `analyze.py --layers 16,20`: analyse only those layers of a multi-layer projection.
 - `project.py` loads the model with `dtype=` (transformers 5 dropped `torch_dtype`).
 - Checked on CPU with Qwen2.5-0.5B: `--layers 4,8` gives the same layer-8 values as `--layer 8` (difference 0.0).
+- A4 steps 1-2 (8 Dec): `build_tables.py` adds `exposure_good_whispers` / `exposure_good_words` (whispers a good seat
+  received from other good seats: the placebo exposure). `analyze.py` adds the placebo slope
+  (`slope_per_good_whisper` in `2_contagion.csv`), TPR at 5% FPR in `3_early_warning.csv`, and `--by model`
+  (writes `<out>/by_model/<model>/`). `project.py` sorts messages by length before batching (output rows follow that
+  order). Figures: `scripts/make_figures.py`.

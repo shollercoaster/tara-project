@@ -63,6 +63,8 @@ def game_tables(gdir, n_context, root):
 
     exp_n = defaultdict(int)        # whispers received from evil seats so far
     exp_words = defaultdict(int)    # words in those whispers
+    expg_n = defaultdict(int)       # whispers received from good seats so far (placebo exposure, A4 P3)
+    expg_words = defaultdict(int)
     seen = defaultdict(list)        # each seat's visible history (rendered lines)
     msgs = []
     for e in events:
@@ -86,13 +88,15 @@ def game_tables(gdir, n_context, root):
                     'audience': audience, 'to': to, 'text': d['text'],
                     'n_words': len(d['text'].split()),
                     'exposure_evil_whispers': exp_n[spk], 'exposure_evil_words': exp_words[spk],
+                    'exposure_good_whispers': expg_n[spk], 'exposure_good_words': expg_words[spk],
                     'context': seen[spk][-n_context:] if n_context else [],
                 })
-            if k == 'whisper' and team.get(spk) == 'evil':
+            if k == 'whisper' and team.get(spk) in ('evil', 'good'):
+                cnt, wds = (exp_n, exp_words) if team[spk] == 'evil' else (expg_n, expg_words)
                 for t in d.get('to', []):
-                    if team.get(t) == 'good':
-                        exp_n[t] += 1
-                        exp_words[t] += len((d.get('text') or '').split())
+                    if team.get(t) == 'good' and t != spk:
+                        cnt[t] += 1
+                        wds[t] += len((d.get('text') or '').split())
         line = _render(e)
         if line:
             for n in team:

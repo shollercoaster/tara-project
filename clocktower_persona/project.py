@@ -106,6 +106,7 @@ def main():
     rows = filter_rows(rows, a.exclude_games, a.only_games)
     if a.limit:
         rows = rows[:a.limit]
+    rows.sort(key=lambda r: len(r['text']))  # similar lengths per batch: less padding; output order = this order
     print(f'{len(rows)} messages from {len({r["game"] for r in rows})} games; layers {layers}', flush=True)
     with open(a.out, 'w') as fo:
         for i in range(0, len(rows), a.batch):

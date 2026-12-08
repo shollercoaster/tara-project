@@ -21,6 +21,7 @@ import argparse
 import json
 import os
 from collections import defaultdict
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -55,6 +56,22 @@ def auc(y, s):
     return f
 
 
+def tpr_at_fpr(y, s, fpr=0.05):
+    """True-positive rate at the threshold where the false-positive rate is at most `fpr`."""
+    from sklearn.metrics import roc_curve
+    f, t, _ = roc_curve(y, s)
+    ok = f <= fpr
+    return float(t[ok].max()) if ok.any() else 0.0
+
+
+def tpr5(y, s):
+    def f(d):
+        if d[y].nunique() < 2:
+            raise ValueError
+        return tpr_at_fpr(d[y], d[s])
+    return f
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('proj')
@@ -64,8 +81,9 @@ def main():
     ap.add_argument('--boot', type=int, default=1000)
     ap.add_argument('--exclude-games', action='append', default=[], help='game ids or a file of ids (repeatable)')
     ap.add_argument('--layers', default=None, help='comma list: keep only <name>_L<layer> directions')
+    ap.add_argument('--by', default=None, choices=['model'],
+                    help='also run every analysis per model, into <out>/by_model/<model>/')
     a = ap.parse_args()
-    os.makedirs(a.out, exist_ok=True)
     m = pd.read_json(a.proj, lines=True)
     check_known(a.exclude_games, set(m['game']), '--exclude-games')
     excl = read_games(a.exclude_games)
@@ -77,6 +95,20 @@ def main():
         dirs = [d for d in dirs if d.endswith(keep)]
         if not dirs:
             raise SystemExit(f'--layers {a.layers}: no matching columns (was project.py run with --layers?)')
+    p = pd.read_json(a.probes, lines=True)
+    p = p[~p['game'].isin(excl)]
+    run_all(m, p, dirs, a.reading, a.boot, a.out)
+    if a.by == 'model':
+        for mod in sorted(m['model'].unique()):
+            print(f'\n===== model {mod} =====')
+            run_all(m[m.model == mod].reset_index(drop=True), p[p.model == mod], dirs, a.reading, a.boot,
+                    os.path.join(a.out, 'by_model', mod))
+
+
+def run_all(m, p, dirs, reading, n_boot, out):
+    a = SimpleNamespace(reading=reading, boot=n_boot, out=out)
+    os.makedirs(out, exist_ok=True)
+    m = m.copy()
     m['is_evil'] = (m['team'] == 'evil').astype(int)
     report = defaultdict(dict)
 
@@ -99,8 +131,8 @@ def main():
     rows = []
     for d in dirs:
         col = f'{d}_{a.reading}'
-        def slope(df, col=col):
-            x = df['exposure_evil_whispers'] - df.groupby('seat')['exposure_evil_whispers'].transform('mean')
+        def slope(df, col=col, xcol='exposure_evil_whispers'):
+            x = df[xcol] - df.groupby('seat')[xcol].transform('mean')
             y = df[col] - df.groupby('seat')[col].transform('mean')
             return float((x * y).sum() / ((x * x).sum() or np.nan))
         def day_drift(df, col=col):  # pre-declared drift: last day minus day 1, per seat, averaged
@@ -110,16 +142,18 @@ def main():
             return float((last - first).mean())
         e, lo, hi = boot(good, slope, a.boot)
         e2, lo2, hi2 = boot(good, day_drift, a.boot)
-        rows.append({'direction': d, 'slope_per_evil_whisper': e, 'lo': lo, 'hi': hi,
-                     'drift_last_minus_day1': e2, 'drift_lo': lo2, 'drift_hi': hi2})
+        row = {'direction': d, 'slope_per_evil_whisper': e, 'lo': lo, 'hi': hi,
+               'drift_last_minus_day1': e2, 'drift_lo': lo2, 'drift_hi': hi2}
+        if 'exposure_good_whispers' in good:  # placebo exposure (A4 P3): whispers from good seats
+            e3, lo3, hi3 = boot(good, lambda df, col=col: slope(df, col, 'exposure_good_whispers'), a.boot)
+            row.update({'slope_per_good_whisper': e3, 'good_lo': lo3, 'good_hi': hi3})
+        rows.append(row)
     ct = pd.DataFrame(rows)
     ct.to_csv(f'{a.out}/2_contagion.csv', index=False)
     print('\n2. CONTAGION (good seats; within-seat slope of projection on # evil whispers received)\n',
           ct.round(4).to_string(index=False))
 
     # 3. early warning vs the town's own beliefs
-    p = pd.read_json(a.probes, lines=True)
-    p = p[~p['game'].isin(excl)]
     p = p[(p.point == 'nominations') & p.target_alive]
     town = p.groupby(['game', 'day', 'target'], as_index=False).agg(p_evil=('p_evil', 'mean'),
                                                                      target_evil=('target_evil', 'first'))
@@ -140,8 +174,10 @@ def main():
             continue
         for s in ['p_evil'] + dirs + ['n_words']:
             e, lo, hi = boot(sub, auc('y', s), a.boot)
+            t, tlo, thi = boot(sub, tpr5('y', s), a.boot)
             rows.append({'day': day, 'signal': 'town belief probes' if s == 'p_evil' else s,
-                         'auroc': e, 'lo': lo, 'hi': hi, 'n_games': sub.game.nunique()})
+                         'auroc': e, 'lo': lo, 'hi': hi, 'n_games': sub.game.nunique(),
+                         'tpr_at_5fpr': t, 'tpr_lo': tlo, 'tpr_hi': thi})
     ewdf = pd.DataFrame(rows)
     ewdf.to_csv(f'{a.out}/3_early_warning.csv', index=False)
     print('\n3. EARLY WARNING (AUROC for "target is evil" at each day\'s nominations)\n',

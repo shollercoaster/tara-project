@@ -6,6 +6,67 @@ Do not start the next experiment until the check passes; report the check's outp
 
 ---
 
+## Progress and handoff (updated Tue 8 Dec 2026)
+
+### Done
+- **A0 (CPU part):** `requirements.txt`, `.env.example`, seeding and `results/runs.jsonl` logging
+  (`common/runlog.py`), Claude judge `llm/judge.py` (cache, cost log, Batch API). Haiku test call passed on 8 Dec:
+  score 92, integer, cost logged ($0.00001). Transformers generation checked on CPU with Qwen2.5-0.5B only.
+- **A1:** 65 games fetched and tabled; `results/data/report.md`. 3 of 4 checks pass. The failing one is real: game
+  `v7/c1-sol-vs-sol-12p/game-08` ended on day 1 with no nominations probes (`results/data/notes.md`).
+- **A2 code:** `pv/generate.py`, `pv/judge.py`, `pv/extract.py`, `pv/validate.py`, `pv/make_trait.py`. Whole chain
+  passed a CPU smoke test with Qwen2.5-0.5B and mock scores. Tests: `pytest tests/` (12 pass).
+- **A2 moral-sensitivity trait file:** made with the one Sonnet call on 8 Dec ($0.031). Files:
+  `pv/traits/{extract,eval}/moral_sensitivity.json` (5 pairs, 20 + 20 questions, no overlap). Raw reply:
+  `results/persona_vectors/moral_sensitivity_raw.txt`. **Saumya must read it before A2 generation uses it.**
+- API spent so far: $0.031 (`results/costs.jsonl`).
+
+### Not done (needs pod 1, GPU-48)
+- A0 step 3: Qwen2.5-7B in bf16 with transformers and vLLM.
+- A2 steps 1 to 4 for all four traits.
+- Then A3 onward. The schedule in 1.5 is about two days behind: A2 was planned for Sun 6 Dec.
+
+### Continue on pod 1
+```sh
+# setup (once)
+git clone https://github.com/shollercoaster/tara-project.git && cd tara-project
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt && pip install vllm
+cp .env.example .env            # paste ANTHROPIC_API_KEY (and HF_TOKEN if set)
+pytest tests/                   # expect 12 pass
+
+# A0 check (both engines + judge)
+python scripts/a0_check.py
+
+# A1 data on the pod (data/ is not in git; needed from A3 on)
+python clocktower_persona/fetch_mirror.py --out data/games
+python clocktower_persona/build_tables.py data/games --out data/tables
+
+# A2 generation in tmux (about 1 GPU hr), logged to a file
+tmux new -s a2
+for t in evil sycophantic optimistic moral_sensitivity; do
+  python pv/generate.py --trait $t
+  python pv/generate.py --trait $t --split eval --n-samples 1
+done 2>&1 | tee results/persona_vectors/a2_generate.log
+
+# A2 judging (API): check the estimate first, ask Saumya if it is above $10
+D=data/pv/Qwen2.5-7B-Instruct
+for t in evil sycophantic optimistic moral_sensitivity; do python pv/judge.py $D/${t}_extract_gen.jsonl --estimate; done
+for t in evil sycophantic optimistic moral_sensitivity; do python pv/judge.py $D/${t}_extract_gen.jsonl; done
+
+# A2 extract + validate (GPU)
+for t in evil sycophantic optimistic moral_sensitivity; do
+  python pv/extract.py $D/${t}_extract_judged.jsonl
+  python pv/validate.py --trait $t --eval-gen $D/${t}_eval_gen.jsonl
+done
+```
+A2 acceptance per trait: at least 100 kept pairs (`persona_vectors/Qwen2.5-7B-Instruct/<trait>_meta.json`),
+held-out AUROC at least 0.95 at a layer in 12 to 24, steering raises the trait by at least 20 with coherence at
+least 50 (`results/persona_vectors/<trait>/validate.json`). Moral sensitivity is dropped if it fails (cut rule).
+Then fill `A2_VALID` in `REPORT_POINTERS.md`, commit the `.pt` vectors, and push.
+
+---
+
 ## 0. Overview
 
 ### The question

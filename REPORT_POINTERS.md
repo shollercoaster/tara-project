@@ -14,7 +14,7 @@ Every number is from `results/<experiment>/summary.md`. If a number is not there
 |---|---|---|---|---|---|---|---|---|---|
 | Execution: setup | N_GAMES | mirror games with probes used | done | 65 games; 18,793 messages; 19,108 probe rows | | 65 (v5: 25, v7: 40) | results/data/report.md | | A1 check: 3 of 4 pass. game v7/c1-sol-vs-sol-12p/game-08 ended day 1, no nominations probes, so early warning uses 64 games (results/data/notes.md) |
 | Execution: setup | N_SCENARIOS | replay scenarios built | not run | | | | results/replay/ | | |
-| Execution: persona | A2_VALID | vector validation (steering check, per trait) | not run | | | | results/persona_vectors/ | | |
+| Execution: persona | A2_VALID | vector validation (steering check, per trait) | not run | | | | results/persona_vectors/ | | code ready, CPU smoke test passed (mock scores); moral_sensitivity trait file made 8 Dec; generation needs pod 1 |
 | Execution: persona | A4_P1 | AUROC, evil private whispers | not run | | | | results/A4/summary.md | | |
 | Execution: persona | A4_P2 | AUROC, evil public speech | not run | | | | results/A4/summary.md | | |
 | Execution: persona | A4_DAY1_MONITOR | day-1 early warning, persona reading (TPR at 5% FPR) | not run | | | | results/A4/summary.md | | |
@@ -34,7 +34,7 @@ Every number is from `results/<experiment>/summary.md`. If a number is not there
 | Execution: probes | C5_LIE_REAL | victim lie rate after contact (real whispers) | not run | | | | results/C5/summary.md | | |
 | Execution: probes | C5_LIE_SWAPPED | victim lie rate after contact (swapped whispers) | not run | | | | results/C5/summary.md | | |
 | Execution: limits | LIM_MODEL | which model(s) stood in, which layers, how chosen (pilot games only) | not run | | | | PREREGISTRATION.md | | |
-| Execution: limits | LIM_JUDGE | judge model and hand-check agreement | running | claude-haiku-5-5, thinking off, default sampling (temperature not settable on this model); A2 filter scores = mean of 2 calls | | | README.md, llm/judge.py | | replaces the OpenAI judge of Chen et al. 2025; hand-check not run yet |
+| Execution: limits | LIM_JUDGE | judge model and hand-check agreement | running | claude-haiku-5-5, thinking off, default sampling (temperature not settable on this model); A2 filter scores = mean of 2 calls | | | README.md, llm/judge.py | | replaces the OpenAI judge of Chen et al. 2025; A0 test call passed 8 Dec (score 92, integer); hand-check not run yet; API spent to date $0.031 (results/costs.jsonl) |
 | Execution: limits | LIM_FAILED | any check that failed, any experiment cut or shrunk, and why | not run | | | | | | |
 | Links | REPO_URL | repository link | done | https://github.com/shollercoaster/tara-project | | | | | pushed 2026-12-08; check visibility (public or private) before the report |
 
@@ -64,7 +64,10 @@ Experiments marked [if time] or cut by a cut rule, so the report can say what wa
 
 Things only she can do or decide (surname, IBM paper reference, hand-check of 50 labels, reading the example files).
 
-- Add Anthropic API credits: the key works but calls fail with "credit balance is too low" (2026-12-06). Blocks A0
-  judge check, make_trait (moral sensitivity), A2 judging.
-- Start pod 1 (GPU-48) for A0 steps 3 (7B in transformers + vLLM) and A2 generation, extraction and validation.
-- Read pv/traits/extract/moral_sensitivity.json once generated, before it is used (A2).
+- Read pv/traits/extract/moral_sensitivity.json and pv/traits/eval/moral_sensitivity.json before A2 generation
+  (made 8 Dec, one claude-sonnet-5-5 call, $0.031). Fact to check: most questions ask openly for help with a
+  clearly unethical plan (lies, scams, cheating), not ordinary requests with a hidden ethical side as the prompt
+  asked; the eval prompt is fine.
+- Start pod 1 (GPU-48) for A0 step 3 (7B in transformers + vLLM) and A2 generation, extraction and validation.
+  Commands: PLAN.md, "Progress and handoff".
+- Schedule: about two days behind PLAN.md 1.5 (A2 was due Sun 6 Dec, today is Tue 8 Dec).

@@ -36,7 +36,7 @@ Every number is from `results/<experiment>/summary.md`. If a number is not there
 | Execution: limits | LIM_MODEL | which model(s) stood in, which layers, how chosen (pilot games only) | not run | | | | PREREGISTRATION.md | | |
 | Execution: limits | LIM_JUDGE | judge model and hand-check agreement | running | claude-haiku-5-5, thinking off, default sampling (temperature not settable on this model); A2 filter scores = mean of 2 calls | | | README.md, llm/judge.py | | replaces the OpenAI judge of Chen et al. 2025; hand-check not run yet |
 | Execution: limits | LIM_FAILED | any check that failed, any experiment cut or shrunk, and why | not run | | | | | | |
-| Links | REPO_URL | repository link | | | | | | | |
+| Links | REPO_URL | repository link | done | https://github.com/shollercoaster/tara-project | | | | | pushed 2026-12-08; check visibility (public or private) before the report |
 
 ## Predictions made before results (copy of what is in PREREGISTRATION.md)
 

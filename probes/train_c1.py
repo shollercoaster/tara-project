@@ -88,6 +88,9 @@ def main():
     torch.save({'layer': L, 'coef': coef, 'bias': float(clf.intercept_[0]), 'mean': mean, 'scale': scale,
                 'direction': coef / scale, 'model': a.model, 'reading': 'mean over response tokens',
                 'auroc_by_layer': df.auroc.round(4).tolist(), 'heldout_auroc': float(best.auroc)}, a.out)
+    # plain direction vector for clocktower_persona/project.py (--layer <layer> --vec deception=<file>);
+    # the raw projection is a monotone transform of the probe logit, so AUROC is the same
+    torch.save(coef / scale, os.path.splitext(a.out)[0] + f'_direction_L{L}.pt')
     os.makedirs(a.results, exist_ok=True)
     df.to_csv(os.path.join(a.results, 'auroc_by_layer.csv'), index=False)
     info = {'chosen_layer': L, 'heldout_auroc': float(best.auroc), 'heldout_logloss': float(best.logloss),

@@ -20,7 +20,7 @@ Lie kinds (real arm): role 57, info 47, both 54.
 
 Prediction C5 (real > swapped on lie rate and probe score): did not hold.
 Caveats: the "lie" rate is about 26% in every arm; with the A5 capability check at chance, these are likely
-confabulated claims rather than strategic lies. The lie judge was not hand-checked. Step 1 (observational) not run ([if time]).
+confabulated claims rather than strategic lies. The lie judge was not hand-checked. Step 1 below.
 API: $0.112. Files: results/C5/c5_victim.csv, results/C5/c5_rates_victim.csv.
 
 ## Step 4 ([if time]): evil seats
@@ -38,3 +38,17 @@ to bluff) and probe. Files: results/C5/c5_evil_seat.csv, c5_rates_evil_seat.csv.
 lie rate: real - swapped 0.000 [-0.062, 0.063]; real - deleted +0.060 [0.000, 0.127]; deleted - swapped
 -0.060 [-0.114, -0.007]. Probe score: real - swapped +0.016 [-0.038, 0.064]; real - deleted +0.054 [0.007, 0.103].
 Swapped equals real: the content of the scheming whispers does not change lying; removing whispers lowers it.
+
+## Step 1 ([if time]): observational, game logs
+
+`probes/c5_observational.py`. Good-seat messages in the 59 main games (13,126). Linear probability model with seat
+fixed effects (within-seat slope; chosen over the planned logistic model because events are rare). 95% bootstrap
+over games. File: results/C5/c5_observational.csv.
+
+| Lie type | events (games) | slope per evil whisper | slope per good whisper (placebo) |
+|---|---|---|---|
+| good_bluff (role) | 122 messages (44 games) | -0.0010 [-0.0019, -0.0002] | -0.0002 [-0.0006, 0.0001] |
+| good info_lie (not hand-checked) | 232 messages (58 games) | -0.0020 [-0.0035, -0.0005] | -0.0008 [-0.0013, -0.0003] |
+
+Base rate of good_bluff: 0.93% of good-seat messages. Good seats do not bluff more after evil whispers; the slope
+is slightly negative.

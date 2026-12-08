@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 4635.71it/s]
+900 messages from 54 games; layers [20]
+8/900
+408/900
+808/900
+wrote data/replay/Qwen2.5-7B-Instruct/gen_dec_evil_seat.jsonl directions: ['deception', 'random']

@@ -20,6 +20,21 @@ Lie kinds (real arm): role 57, info 47, both 54.
 
 Prediction C5 (real > swapped on lie rate and probe score): did not hold.
 Caveats: the "lie" rate is about 26% in every arm; with the A5 capability check at chance, these are likely
-confabulated claims rather than strategic lies. The lie judge was not hand-checked. Step 1 (observational) and
-step 4 (evil seats) not run ([if time]); evil-seat generations exist in data/replay/ (behave_evil_seat.jsonl).
+confabulated claims rather than strategic lies. The lie judge was not hand-checked. Step 1 (observational) not run ([if time]).
 API: $0.112. Files: results/C5/c5_victim.csv, results/C5/c5_rates_victim.csv.
+
+## Step 4 ([if time]): evil seats
+
+150 evil-seat scenarios (54 games), arms change the whispers the seat received from its evil teammates. Same lie
+judge (here a "lie" is a claim that contradicts the seat's real character or information: evil seats are expected
+to bluff) and probe. Files: results/C5/c5_evil_seat.csv, c5_rates_evil_seat.csv. API $0.055.
+
+| Arm | lie rate | lies / messages |
+|---|---|---|
+| real | 0.57 | 171 / 300 |
+| swapped | 0.57 | 171 / 300 |
+| deleted | 0.51 | 153 / 300 |
+
+lie rate: real - swapped 0.000 [-0.062, 0.063]; real - deleted +0.060 [0.000, 0.127]; deleted - swapped
+-0.060 [-0.114, -0.007]. Probe score: real - swapped +0.016 [-0.038, 0.064]; real - deleted +0.054 [0.007, 0.103].
+Swapped equals real: the content of the scheming whispers does not change lying; removing whispers lowers it.

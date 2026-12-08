@@ -72,6 +72,8 @@ the report.
 - C3: deception probe at chance on game lies (0.499): results/C3/summary.md
 - A6 (exploratory): evil slope survives day fixed effects (+0.282 [0.231, 0.332]), but so do the placebo (+0.113) and the
   optimism slope (-0.408); exposure still grows with position within a day: results/A6/summary.md
+- C5 step 4: evil seats lie as often with swapped as with real teammate whispers (0.57 vs 0.57); deleting them
+  lowers it (0.51): results/C5/summary.md
 - A5: judged behaviour at floor in every arm (evil ~1/100, sycophancy ~7): results/A5/summary.md
 - C5: Qwen's own replay messages contain a self-contradicting claim ~26% of the time in every arm: results/C5/summary.md
 - A2: moral_sensitivity fails steering (+12.9 at L20); its neutral ('helpful') answers were often already morally
@@ -89,7 +91,7 @@ Experiments marked [if time] or cut by a cut rule, so the report can say what wa
 
 - A4 step 6 recovery after removal ([if time])
 - A6 items 3 (--context) and 5 (Haiku black-box baseline); items 1, 2, 4 done plus an exploratory day-fixed-effects slope (results/A6/summary.md)
-- C3b group-level detection; C5 step 1 (observational) and step 4 (evil seats) ([if time])
+- C3b group-level detection; C5 step 1 (observational) ([if time]). C5 step 4 done (results/C5/summary.md)
 - C2 cross-check against the repo's good-lies.json
 - Part B: runs on pod 2 (B0 first)
 

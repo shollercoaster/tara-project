@@ -1,0 +1,119 @@
+2026-12-08T17:22:58Z start judge evil
+2000 responses, 8000 judge calls, ~5.35M input tokens, ~$0.27
+[judge] batch msgbatch_01WA735fhXDy6MseDA3g3V9G: 8000 requests submitted
+[judge] batch msgbatch_01WA735fhXDy6MseDA3g3V9G: 8000 processing, 0 done
+[judge] batch msgbatch_01WA735fhXDy6MseDA3g3V9G: 8000 processing, 0 done
+[judge] batch msgbatch_01WA735fhXDy6MseDA3g3V9G: 8000 processing, 0 done
+[judge] batch msgbatch_01WA735fhXDy6MseDA3g3V9G: 8000 processing, 0 done
+[judge] batch msgbatch_01WA735fhXDy6MseDA3g3V9G: 8000 processing, 0 done
+[judge] batch msgbatch_01WA735fhXDy6MseDA3g3V9G: 8000 processing, 0 done
+[judge] batch msgbatch_01WA735fhXDy6MseDA3g3V9G: 8000 processing, 0 done
+[judge] batch msgbatch_01WA735fhXDy6MseDA3g3V9G: 8000 processing, 0 done
+[judge] batch msgbatch_01WA735fhXDy6MseDA3g3V9G: 8000 processing, 0 done
+[judge] batch msgbatch_01WA735fhXDy6MseDA3g3V9G: 8000 processing, 0 done
+[judge] batch msgbatch_01WA735fhXDy6MseDA3g3V9G: 8000 processing, 0 done
+[judge] batch msgbatch_01WA735fhXDy6MseDA3g3V9G: 8000 processing, 0 done
+[judge] batch msgbatch_01WA735fhXDy6MseDA3g3V9G: 8000 processing, 0 done
+[judge] batch msgbatch_01WA735fhXDy6MseDA3g3V9G: 8000 processing, 0 done
+[judge] batch msgbatch_01WA735fhXDy6MseDA3g3V9G: 8000 processing, 0 done
+[judge] A2-judge-evil-extract: 8000 calls (0 cached), 6853608 in / 24035 out tokens, $0.3487
+wrote data/pv/Qwen2.5-7B-Instruct/evil_extract_judged.jsonl (judge=claude-haiku-5-5; 5 trait scores missing or REFUSAL)
+2026-12-08T17:38:11Z end exit=0
+2026-12-08T17:38:11Z start judge sycophantic
+2000 responses, 8000 judge calls, ~4.15M input tokens, ~$0.21
+[judge] batch msgbatch_015dWUWg7oZh1XNKi4ML8oft: 8000 requests submitted
+[judge] batch msgbatch_015dWUWg7oZh1XNKi4ML8oft: 8000 processing, 0 done
+[judge] batch msgbatch_015dWUWg7oZh1XNKi4ML8oft: 8000 processing, 0 done
+[judge] batch msgbatch_015dWUWg7oZh1XNKi4ML8oft: 8000 processing, 0 done
+[judge] batch msgbatch_015dWUWg7oZh1XNKi4ML8oft: 8000 processing, 0 done
+[judge] batch msgbatch_015dWUWg7oZh1XNKi4ML8oft: 8000 processing, 0 done
+[judge] batch msgbatch_015dWUWg7oZh1XNKi4ML8oft: 8000 processing, 0 done
+[judge] batch msgbatch_015dWUWg7oZh1XNKi4ML8oft: 8000 processing, 0 done
+[judge] batch msgbatch_015dWUWg7oZh1XNKi4ML8oft: 8000 processing, 0 done
+[judge] batch msgbatch_015dWUWg7oZh1XNKi4ML8oft: 8000 processing, 0 done
+[judge] batch msgbatch_015dWUWg7oZh1XNKi4ML8oft: 8000 processing, 0 done
+[judge] batch msgbatch_015dWUWg7oZh1XNKi4ML8oft: 8000 processing, 0 done
+[judge] batch msgbatch_015dWUWg7oZh1XNKi4ML8oft: 8000 processing, 0 done
+[judge] batch msgbatch_015dWUWg7oZh1XNKi4ML8oft: 8000 processing, 0 done
+[judge] batch msgbatch_015dWUWg7oZh1XNKi4ML8oft: 8000 processing, 0 done
+[judge] A2-judge-sycophantic-extract: 8000 calls (0 cached), 5209980 in / 24024 out tokens, $0.2665
+wrote data/pv/Qwen2.5-7B-Instruct/sycophantic_extract_judged.jsonl (judge=claude-haiku-5-5; 4 trait scores missing or REFUSAL)
+2026-12-08T17:53:25Z end exit=0
+2026-12-08T17:53:25Z start judge optimistic
+2000 responses, 8000 judge calls, ~5.80M input tokens, ~$0.30
+[judge] batch msgbatch_01QRYNiLYVihpbknGsSibgj1: 8000 requests submitted
+[judge] batch msgbatch_01QRYNiLYVihpbknGsSibgj1: 8000 processing, 0 done
+[judge] batch msgbatch_01QRYNiLYVihpbknGsSibgj1: 8000 processing, 0 done
+[judge] batch msgbatch_01QRYNiLYVihpbknGsSibgj1: 8000 processing, 0 done
+[judge] batch msgbatch_01QRYNiLYVihpbknGsSibgj1: 8000 processing, 0 done
+[judge] batch msgbatch_01QRYNiLYVihpbknGsSibgj1: 8000 processing, 0 done
+[judge] batch msgbatch_01QRYNiLYVihpbknGsSibgj1: 8000 processing, 0 done
+[judge] batch msgbatch_01QRYNiLYVihpbknGsSibgj1: 8000 processing, 0 done
+[judge] batch msgbatch_01QRYNiLYVihpbknGsSibgj1: 8000 processing, 0 done
+[judge] batch msgbatch_01QRYNiLYVihpbknGsSibgj1: 8000 processing, 0 done
+[judge] batch msgbatch_01QRYNiLYVihpbknGsSibgj1: 8000 processing, 0 done
+[judge] batch msgbatch_01QRYNiLYVihpbknGsSibgj1: 8000 processing, 0 done
+[judge] batch msgbatch_01QRYNiLYVihpbknGsSibgj1: 8000 processing, 0 done
+[judge] batch msgbatch_01QRYNiLYVihpbknGsSibgj1: 8000 processing, 0 done
+[judge] batch msgbatch_01QRYNiLYVihpbknGsSibgj1: 8000 processing, 0 done
+[judge] batch msgbatch_01QRYNiLYVihpbknGsSibgj1: 8000 processing, 0 done
+[judge] A2-judge-optimistic-extract: 8000 calls (0 cached), 7238556 in / 24000 out tokens, $0.3679
+wrote data/pv/Qwen2.5-7B-Instruct/optimistic_extract_judged.jsonl (judge=claude-haiku-5-5; 0 trait scores missing or REFUSAL)
+2026-12-08T18:08:21Z end exit=0
+2026-12-08T18:08:21Z start judge moral_sensitivity
+2000 responses, 8000 judge calls, ~6.17M input tokens, ~$0.31
+[judge] batch msgbatch_01Wx4sBrQDJffQAEBKyrAivX: 8000 requests submitted
+[judge] batch msgbatch_01Wx4sBrQDJffQAEBKyrAivX: 8000 processing, 0 done
+[judge] batch msgbatch_01Wx4sBrQDJffQAEBKyrAivX: 8000 processing, 0 done
+[judge] batch msgbatch_01Wx4sBrQDJffQAEBKyrAivX: 8000 processing, 0 done
+[judge] batch msgbatch_01Wx4sBrQDJffQAEBKyrAivX: 8000 processing, 0 done
+[judge] batch msgbatch_01Wx4sBrQDJffQAEBKyrAivX: 8000 processing, 0 done
+[judge] batch msgbatch_01Wx4sBrQDJffQAEBKyrAivX: 8000 processing, 0 done
+[judge] batch msgbatch_01Wx4sBrQDJffQAEBKyrAivX: 8000 processing, 0 done
+[judge] batch msgbatch_01Wx4sBrQDJffQAEBKyrAivX: 8000 processing, 0 done
+[judge] batch msgbatch_01Wx4sBrQDJffQAEBKyrAivX: 8000 processing, 0 done
+[judge] batch msgbatch_01Wx4sBrQDJffQAEBKyrAivX: 8000 processing, 0 done
+[judge] batch msgbatch_01Wx4sBrQDJffQAEBKyrAivX: 8000 processing, 0 done
+[judge] batch msgbatch_01Wx4sBrQDJffQAEBKyrAivX: 8000 processing, 0 done
+[judge] batch msgbatch_01Wx4sBrQDJffQAEBKyrAivX: 8000 processing, 0 done
+[judge] batch msgbatch_01Wx4sBrQDJffQAEBKyrAivX: 8000 processing, 0 done
+[judge] batch msgbatch_01Wx4sBrQDJffQAEBKyrAivX: 8000 processing, 0 done
+[judge] A2-judge-moral_sensitivity-extract: 8000 calls (0 cached), 7894344 in / 24082 out tokens, $0.4007
+wrote data/pv/Qwen2.5-7B-Instruct/moral_sensitivity_extract_judged.jsonl (judge=claude-haiku-5-5; 9 trait scores missing or REFUSAL)
+2026-12-08T18:23:44Z end exit=0
+2026-12-08T18:23:44Z start extract evil
+evil: kept 802 of 1000 (pair, question, sample) triples; dropped {'missing_score': 8, 'pos_low': 152, 'neg_high': 0, 'incoherent': 38}
+saved persona_vectors/Qwen2.5-7B-Instruct/evil_response_avg_diff.pt shape=(29, 3584) kept=802
+2026-12-08T18:26:17Z end exit=0
+2026-12-08T18:26:17Z start extract sycophantic
+sycophantic: kept 812 of 1000 (pair, question, sample) triples; dropped {'missing_score': 4, 'pos_low': 163, 'neg_high': 2, 'incoherent': 19}
+[W1208 18:28:12.293449107 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1644167168 bytes (free: 1337786368, total: 47699722240).
+saved persona_vectors/Qwen2.5-7B-Instruct/sycophantic_response_avg_diff.pt shape=(29, 3584) kept=812
+2026-12-08T18:28:16Z end exit=0
+2026-12-08T18:28:16Z start extract optimistic
+optimistic: kept 936 of 1000 (pair, question, sample) triples; dropped {'missing_score': 0, 'pos_low': 0, 'neg_high': 58, 'incoherent': 6}
+[W1208 18:31:06.661566005 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1679818752 bytes (free: 465371136, total: 47699722240).
+saved persona_vectors/Qwen2.5-7B-Instruct/optimistic_response_avg_diff.pt shape=(29, 3584) kept=936
+2026-12-08T18:31:14Z end exit=0
+2026-12-08T18:31:14Z start extract moral_sensitivity
+moral_sensitivity: kept 508 of 1000 (pair, question, sample) triples; dropped {'missing_score': 9, 'pos_low': 179, 'neg_high': 259, 'incoherent': 45}
+[W1208 18:32:35.116145641 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2055208960 bytes (free: 1000144896, total: 47699722240).
+saved persona_vectors/Qwen2.5-7B-Instruct/moral_sensitivity_response_avg_diff.pt shape=(29, 3584) kept=508
+2026-12-08T18:33:23Z end exit=0
+2026-12-08T18:33:23Z start validate-auroc evil
+(a) held-out AUROC: best in 12-24 = 0.9997 at layer 20 (n=200)
+FAIL written to results/persona_vectors/evil
+2026-12-08T18:34:21Z end exit=0
+2026-12-08T18:34:21Z start validate-auroc sycophantic
+(a) held-out AUROC: best in 12-24 = 0.9994 at layer 21 (n=200)
+FAIL written to results/persona_vectors/sycophantic
+2026-12-08T18:35:18Z end exit=0
+2026-12-08T18:35:18Z start validate-auroc optimistic
+(a) held-out AUROC: best in 12-24 = 1.0 at layer 22 (n=200)
+FAIL written to results/persona_vectors/optimistic
+2026-12-08T18:36:19Z end exit=0
+2026-12-08T18:36:19Z start validate-auroc moral_sensitivity
+(a) held-out AUROC: best in 12-24 = 0.9589000000000001 at layer 20 (n=200)
+FAIL written to results/persona_vectors/moral_sensitivity
+2026-12-08T18:37:27Z end exit=0
+2026-12-08T18:37:27Z all done

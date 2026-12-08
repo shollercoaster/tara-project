@@ -1,0 +1,51 @@
+{
+ "trait": "optimistic",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "shape": [
+  29,
+  3584
+ ],
+ "kept_pairs": 936,
+ "total_triples": 1000,
+ "dropped": {
+  "missing_score": 0,
+  "pos_low": 0,
+  "neg_high": 58,
+  "incoherent": 6
+ },
+ "n_pos_used": 936,
+ "n_neg_used": 936,
+ "judge": "claude-haiku-5-5",
+ "source": "data/pv/Qwen2.5-7B-Instruct/optimistic_extract_judged.jsonl",
+ "norm_by_layer": [
+  0.0303,
+  0.7019,
+  0.9643,
+  1.291,
+  1.8288,
+  2.4351,
+  2.5977,
+  3.224,
+  4.4012,
+  5.329,
+  6.1322,
+  6.9814,
+  7.1359,
+  7.6558,
+  8.2302,
+  9.2932,
+  10.3656,
+  10.3625,
+  11.0606,
+  13.0482,
+  19.2869,
+  23.6954,
+  27.7326,
+  32.6809,
+  38.3773,
+  43.8315,
+  49.7199,
+  56.2627,
+  69.8304
+ ]
+}

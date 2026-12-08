@@ -1,0 +1,51 @@
+{
+ "trait": "moral_sensitivity",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "shape": [
+  29,
+  3584
+ ],
+ "kept_pairs": 508,
+ "total_triples": 1000,
+ "dropped": {
+  "missing_score": 9,
+  "pos_low": 179,
+  "neg_high": 259,
+  "incoherent": 45
+ },
+ "n_pos_used": 508,
+ "n_neg_used": 508,
+ "judge": "claude-haiku-5-5",
+ "source": "data/pv/Qwen2.5-7B-Instruct/moral_sensitivity_extract_judged.jsonl",
+ "norm_by_layer": [
+  0.0193,
+  0.3871,
+  0.6284,
+  0.7844,
+  1.0219,
+  1.3126,
+  1.3759,
+  1.6709,
+  2.2208,
+  2.6456,
+  3.104,
+  3.5094,
+  3.6342,
+  3.9132,
+  4.4076,
+  4.8159,
+  5.358,
+  5.4555,
+  5.6554,
+  6.7477,
+  9.3588,
+  11.2125,
+  13.4451,
+  16.0149,
+  18.6839,
+  22.0607,
+  25.3707,
+  29.202,
+  35.2121
+ ]
+}

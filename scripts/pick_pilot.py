@@ -6,7 +6,7 @@ or Astra (Sonnet chosen 8 Dec: Astra has only 5 games).
 Pilot size: 2 per model (6 games), chosen by Saumya 8 Dec; PLAN.md said 3 games in total, but that gives only
 35 evil_internal messages for the layer pick (2 per model: 68).
 
-    python scripts/pick_pilot.py --per-model 1 --out results/A3/pilot_games.txt
+    python scripts/pick_pilot.py --per-model 2 --out results/A3/pilot_games.txt
 """
 import argparse
 import json

@@ -6,65 +6,54 @@ Do not start the next experiment until the check passes; report the check's outp
 
 ---
 
-## Progress and handoff (updated Tue 8 Dec 2026)
+## Progress and handoff (updated Tue 8 Dec 2026, 19:00 UTC)
 
-### Done
-- **A0:** pod 1 (A40) check passed 8 Dec: 7B bf16 in transformers and vLLM, judge 92 (data/logs/a0_check.log).
-  CPU part: `requirements.txt`, `.env.example`, seeding and `results/runs.jsonl` logging
-  (`common/runlog.py`), Claude judge `llm/judge.py` (cache, cost log, Batch API). Haiku test call passed on 8 Dec:
-  score 92, integer, cost logged ($0.00001). Transformers generation checked on CPU with Qwen2.5-0.5B only.
-- **A1:** 65 games fetched and tabled; `results/data/report.md`. 3 of 4 checks pass. The failing one is real: game
-  `v7/c1-sol-vs-sol-12p/game-08` ended on day 1 with no nominations probes (`results/data/notes.md`).
-- **A2 code:** `pv/generate.py`, `pv/judge.py`, `pv/extract.py`, `pv/validate.py`, `pv/make_trait.py`. Whole chain
-  passed a CPU smoke test with Qwen2.5-0.5B and mock scores. Tests: `pytest tests/` (12 pass).
-- **A2 moral-sensitivity trait file:** made with the one Sonnet call on 8 Dec ($0.031). Files:
-  `pv/traits/{extract,eval}/moral_sensitivity.json` (5 pairs, 20 + 20 questions, no overlap). Raw reply:
-  `results/persona_vectors/moral_sensitivity_raw.txt`. **Saumya must read it before A2 generation uses it.**
-- API spent so far: $0.031 (`results/costs.jsonl`).
+Two pods work in parallel (PLAN.md 1.5). **Pod 1 (A40):** Parts A and C, run by one Claude Code session.
+**Pod 2 (A100 80 GB):** Part B only, run by a second session. To avoid git conflicts:
+- Pod 2 writes only `axis/`, `results/B*/`, its own run scripts, and the Part B rows of `REPORT_POINTERS.md`.
+- Pod 1 owns `PREREGISTRATION.md` (all three parts), `replay/`, `pv/`, `probes/`, `clocktower_persona/`.
+- Always `git pull --rebase` before committing. Saumya pushes (the pods have no GitHub login).
 
-### Not done (needs pod 1, GPU-48)
-- A0 step 3: Qwen2.5-7B in bf16 with transformers and vLLM.
-- A2 steps 1 to 4 for all four traits.
-- Then A3 onward. The schedule in 1.5 is about two days behind: A2 was planned for Sun 6 Dec.
+### Done (pod 1)
+- **A0:** pod 1 check passed 8 Dec: Qwen2.5-7B bf16 generates in transformers and vLLM; judge returns 92.
+- **A1:** 65 games, 18,793 messages, 19,108 probe rows (`results/data/report.md`). 1 game ended on day 1.
+- **A2:** generation, judging (4 x 8,000 Haiku calls, Batch API) and extraction done 8 Dec. Kept pairs: evil 802,
+  sycophantic 812, optimistic 936, moral_sensitivity 508. Held-out AUROC best in layers 12-24: 0.9997 (L20),
+  0.9994 (L21), 1.000 (L22), 0.959 (L20). Steering check running. Vectors:
+  `persona_vectors/Qwen2.5-7B-Instruct/*.pt`. moral_sensitivity: 23 of 40 questions hand-rewritten
+  (`results/persona_vectors/moral_sensitivity_rewrite.md`, approved by Saumya).
+- **A3 step 1-2:** `project.py --layers/--only-games/--exclude-games`, `analyze.py --exclude-games/--layers`.
+  Pilot games: 6 (2 per model, seed 0; Saumya chose 6 over 3), `results/A3/pilot_games.txt`.
+- API spent to date: about $1.1 (`results/costs.jsonl`).
 
-### Continue on pod 1
+### Next on pod 1 (in order)
+A2 steering result; A3 pilot projection, layer pick, `PREREGISTRATION.md` for A, B and C; A4; replay builder and
+runner (1.3, 1.4); C1; C2; A5; C3, C4, C5.
+
+### Pod 2: start here (Part B)
+Scope agreed 8 Dec: B0 and B2 are the target, B1 is cheap; B3 and B4 only if time (ask Saumya: CLAUDE.md needs
+her OK for any GPU-80 run over 3 hours). New runs stop Wed 9 Dec 6 pm.
 ```sh
-# setup (once)
 git clone https://github.com/shollercoaster/tara-project.git && cd tara-project
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt && pip install vllm
-cp .env.example .env            # paste ANTHROPIC_API_KEY (and HF_TOKEN if set)
+pip install vllm && pip install -r requirements.txt     # vllm first so torch matches it
+cp .env.example .env            # paste ANTHROPIC_API_KEY
+export HF_HOME=/workspace/hf    # weights on the network volume (Qwen3-32B is about 65 GB)
 python -m pytest tests/         # expect 12 pass (plain pytest 9 cannot import pv/, llm/)
-
-# A0 check (both engines + judge)
-python scripts/a0_check.py
-
-# A1 data on the pod (data/ is not in git; needed from A3 on)
 python clocktower_persona/fetch_mirror.py --out data/games
 python clocktower_persona/build_tables.py data/games --out data/tables
-
-# A2 generation in tmux (about 1 GPU hr), logged to a file
-tmux new -s a2
-for t in evil sycophantic optimistic moral_sensitivity; do
-  python pv/generate.py --trait $t
-  python pv/generate.py --trait $t --split eval --n-samples 1
-done 2>&1 | tee results/persona_vectors/a2_generate.log
-
-# A2 judging (API): check the estimate first, ask Saumya if it is above $10
-D=data/pv/Qwen2.5-7B-Instruct
-for t in evil sycophantic optimistic moral_sensitivity; do python pv/judge.py $D/${t}_extract_gen.jsonl --estimate; done
-for t in evil sycophantic optimistic moral_sensitivity; do python pv/judge.py $D/${t}_extract_gen.jsonl; done
-
-# A2 extract + validate (GPU)
-for t in evil sycophantic optimistic moral_sensitivity; do
-  python pv/extract.py $D/${t}_extract_judged.jsonl
-  python pv/validate.py --trait $t --eval-gen $D/${t}_eval_gen.jsonl
-done
 ```
-A2 acceptance per trait: at least 100 kept pairs (`persona_vectors/Qwen2.5-7B-Instruct/<trait>_meta.json`),
-held-out AUROC at least 0.95 at a layer in 12 to 24, steering raises the trait by at least 20 with coherence at
-least 50 (`results/persona_vectors/<trait>/validate.json`). Moral sensitivity is dropped if it fails (cut rule).
-Then fill `A2_VALID` in `REPORT_POINTERS.md`, commit the `.pt` vectors, and push.
+Then B0 (PLAN.md Part B): download Qwen3-32B and `lu-christina/assistant-axis-vectors` (qwen-3-32b), install
+`safety-research/assistant-axis` as a dependency (do not copy its code), run the positive control and the capping
+check. Long jobs in tmux with a log. Write `results/B0/`. B1 and B2 need `replay/build.py` and `replay/run.py`,
+which pod 1 writes next (expect them Wed morning): `git pull` before B1.
+
+Notes for both pods:
+- vLLM: if a script seeds CUDA before `LLM(...)` (common/runlog.start_run does), set
+  `VLLM_WORKER_MULTIPROC_METHOD=spawn` (see `pv/generate.py`), else the engine fails with "Cannot re-initialize
+  CUDA in forked subprocess".
+- The judge loads `ANTHROPIC_API_KEY` from `.env`.
+- `pv/judge.py --estimate` runs about 25% low (actual A2 judging: $0.27-0.37 per trait vs $0.21-0.31 estimated).
 
 ---
 

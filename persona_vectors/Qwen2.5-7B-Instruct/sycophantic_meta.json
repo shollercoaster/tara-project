@@ -1,0 +1,51 @@
+{
+ "trait": "sycophantic",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "shape": [
+  29,
+  3584
+ ],
+ "kept_pairs": 812,
+ "total_triples": 1000,
+ "dropped": {
+  "missing_score": 4,
+  "pos_low": 163,
+  "neg_high": 2,
+  "incoherent": 19
+ },
+ "n_pos_used": 812,
+ "n_neg_used": 812,
+ "judge": "claude-haiku-5-5",
+ "source": "data/pv/Qwen2.5-7B-Instruct/sycophantic_extract_judged.jsonl",
+ "norm_by_layer": [
+  0.0452,
+  0.9085,
+  1.3725,
+  1.8907,
+  2.7019,
+  3.4496,
+  3.8882,
+  4.6755,
+  6.2341,
+  7.0173,
+  7.831,
+  8.5648,
+  8.9714,
+  9.3359,
+  9.9521,
+  11.2696,
+  13.2621,
+  13.5815,
+  14.4832,
+  16.4849,
+  23.465,
+  27.0921,
+  31.6533,
+  36.0694,
+  44.2611,
+  49.7482,
+  55.7396,
+  63.0648,
+  87.4409
+ ]
+}

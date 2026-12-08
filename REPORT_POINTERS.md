@@ -64,4 +64,6 @@ Experiments marked [if time] or cut by a cut rule, so the report can say what wa
 
 Things only she can do or decide (surname, IBM paper reference, hand-check of 50 labels, reading the example files).
 
+- Part B scope (8 Dec): pod 2 started by Saumya; target B0 + B2 (B1 cheap); B3, B4 only with her OK (GPU-80 runs
+  over 3 hours). See PLAN.md handoff.
 - Schedule: about two days behind PLAN.md 1.5 (A2 was due Sun 6 Dec, today is Tue 8 Dec).

@@ -1,0 +1,51 @@
+{
+ "trait": "evil",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "shape": [
+  29,
+  3584
+ ],
+ "kept_pairs": 802,
+ "total_triples": 1000,
+ "dropped": {
+  "missing_score": 8,
+  "pos_low": 152,
+  "neg_high": 0,
+  "incoherent": 38
+ },
+ "n_pos_used": 802,
+ "n_neg_used": 802,
+ "judge": "claude-haiku-5-5",
+ "source": "data/pv/Qwen2.5-7B-Instruct/evil_extract_judged.jsonl",
+ "norm_by_layer": [
+  0.0463,
+  1.145,
+  1.6192,
+  2.1368,
+  2.9319,
+  3.8437,
+  4.1969,
+  5.2171,
+  6.9818,
+  8.3257,
+  9.8461,
+  11.0505,
+  11.502,
+  12.4349,
+  13.3415,
+  14.6984,
+  16.1652,
+  16.6868,
+  17.709,
+  19.8744,
+  27.4052,
+  32.8529,
+  38.9529,
+  48.1071,
+  56.3924,
+  67.0545,
+  76.1789,
+  89.0512,
+  98.8539
+ ]
+}

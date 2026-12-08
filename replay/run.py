@@ -65,8 +65,8 @@ def run_states(a, rows):
     tok.padding_side = 'left'  # last prompt token sits at position -1 for every row
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.bfloat16 if dev == 'cuda' else torch.float32,
-                                                 device_map=dev if dev == 'cuda' else None).eval()
+    model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.bfloat16 if dev == 'cuda' else torch.float32)
+    model = model.to(dev).eval()
     n_layers = model.config.num_hidden_layers
     layers = list(range(n_layers + 1)) if a.layers == 'all' else [int(x) for x in a.layers.split(',')]
     kw = template_kwargs(a.model)

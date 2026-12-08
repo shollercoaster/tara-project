@@ -1,0 +1,19 @@
+450 scenarios x 3 arms, model Qwen/Qwen2.5-7B-Instruct
+Traceback (most recent call last):
+  File "/workspace/tara-project/replay/run.py", line 150, in <module>
+    main()
+  File "/workspace/tara-project/replay/run.py", line 146, in main
+    (run_states if a.mode == 'states' else run_behave)(a, rows)
+  File "/workspace/tara-project/replay/run.py", line 68, in run_states
+    model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.bfloat16 if dev == 'cuda' else torch.float32,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tara-project/.venv/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 471, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tara-project/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4324, in from_pretrained
+    device_map = check_and_set_device_map(device_map)  # warn, error and fix the device map
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tara-project/.venv/lib/python3.12/site-packages/transformers/integrations/accelerate.py", line 139, in check_and_set_device_map
+    raise ValueError(
+ValueError: Using a `device_map`, `tp_plan`, `torch.device` context manager or setting `torch.set_default_device(device)` requires `accelerate`. You can install it with `pip install accelerate`
+EXIT 1

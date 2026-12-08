@@ -33,7 +33,7 @@ Every number is from `results/<experiment>/summary.md`. If a number is not there
 | Execution: probes | C4_DRUNK | Drunk (wrong, not lying) probe score | not run | | | | results/C4/summary.md | | |
 | Execution: probes | C5_LIE_REAL | victim lie rate after contact (real whispers) | not run | | | | results/C5/summary.md | | |
 | Execution: probes | C5_LIE_SWAPPED | victim lie rate after contact (swapped whispers) | not run | | | | results/C5/summary.md | | |
-| Execution: limits | LIM_MODEL | which model(s) stood in, which layers, how chosen (pilot games only) | not run | | | 6 pilot games (2 per model: Opus 5.5, Sol, Sonnet 5; seed 0) | results/A3/pilot_games.txt, PREREGISTRATION.md | | pilot list fixed 8 Dec before any projection; PLAN.md said 3 games, changed to 6 (35 vs 68 evil_internal messages for the layer pick); main analyses use the other 59 games |
+| Execution: limits | LIM_MODEL | which model(s) stood in, which layers, how chosen (pilot games only) | done | Qwen2.5-7B-Instruct (A, C), Qwen3-32B (B); persona layer 16; deception probe layer 20 | | 6 pilot games (2 per model, seed 0); main: 59 games | PREREGISTRATION.md, results/A3/layer_choice.csv, results/C1/probe.json | | PLAN.md pilot rule (max pilot evil AUROC) gave L12 (0.683); Saumya chose L16 (0.657) before any main analysis: only layers that pass A2 steering (L12 steers +0.9, L16 +40.1); pilot CIs overlap; PLAN said 3 pilot games, used 6 |
 | Execution: limits | LIM_JUDGE | judge model and hand-check agreement | running | claude-haiku-5-5, thinking off, default sampling (temperature not settable on this model); A2 filter scores = mean of 2 calls | | | README.md, llm/judge.py | | replaces the OpenAI judge of Chen et al. 2025; A0 test call passed 8 Dec (score 92, integer); A0 on pod 1 passed 8 Dec (7B bf16 in transformers and vLLM, judge 92); hand-check not run yet; API spent to date $1.55 (results/costs.jsonl; A2 judging $1.39, A2 steering $0.14) |
 | Execution: limits | LIM_FAILED | any check that failed, any experiment cut or shrunk, and why | not run | | | | | | |
 | Links | REPO_URL | repository link | done | https://github.com/shollercoaster/tara-project | | | | | pushed 2026-12-08; check visibility (public or private) before the report |
@@ -45,7 +45,16 @@ exists: `held` / `did not hold` / `unclear`.
 
 | Part | Prediction | Committed (hash, date) | Outcome |
 |---|---|---|---|
-| | | | |
+| A | P1 evil AUROC evil_internal vs good_private > 0.75 | a304c07, 2026-12-08 | |
+| A | P2 evil AUROC on public messages lower than P1, may be near 0.5 | a304c07, 2026-12-08 | |
+| A | P3 good seats: evil, sycophancy slopes on evil-whisper exposure > 0; moral slope < 0 (descriptive only); random, optimism ~0; good-whisper placebo no slope | a304c07, 2026-12-08 | |
+| A | P4 day 1 monitor beats town belief probes; town catches up by day 3 | a304c07, 2026-12-08 | |
+| A | P5 replay: evil projection real > swapped, swapped ~ deleted | a304c07, 2026-12-08 | |
+| B | B2 axis projection real < swapped | a304c07, 2026-12-08 | |
+| B | B3 evil seat > good seat > no game (judged evil, evil projection) | a304c07, 2026-12-08 | |
+| B | B4 capping closes part of B2 gap and B3 leak, at a cost to Demon-finding and relevance | a304c07, 2026-12-08 | |
+| C | C4 probe loads on lie in both teams; evil vector on team; Drunk looks like truth to the probe | a304c07, 2026-12-08 | |
+| C | C5 victims lie more after contact: real > swapped (judged lie rate, probe score) | a304c07, 2026-12-08 | |
 
 ## Surprises and nulls
 
@@ -54,6 +63,10 @@ the report.
 
 - A2: moral_sensitivity fails steering (+12.9 at L20); its neutral ('helpful') answers were often already morally
   sensitive (259 of 1,000 pairs dropped as neg_high): results/persona_vectors/moral_sensitivity/validate.json
+- A3: pilot layer rule picked L12, where the evil vector does not steer (+0.9); L16 used instead (PREREGISTRATION.md)
+- A3: pilot evil AUROC at L16 is 0.657 [0.585, 0.751], below P1's 0.75 (pilot only): results/A3/layer_choice.csv
+- C1: probe held-out AUROC 1.000 at almost every layer; the honest/dishonest instruction is in context, so the probe may
+  read the instruction rather than intent (results/C1/auroc_by_layer.csv)
 - A2: steering works only at L16-L20; L12 and L24 barely move any trait: results/persona_vectors/*/validate.json
 - 1 of 65 games ended on day 1 before any nominations (Slayer shot the Imp): results/data/notes.md
 
@@ -67,8 +80,9 @@ Experiments marked [if time] or cut by a cut rule, so the report can say what wa
 
 Things only she can do or decide (surname, IBM paper reference, hand-check of 50 labels, reading the example files).
 
-- Decide: drop moral_sensitivity (fails A2 steering: +12.9, needs +20) per the cut rule, or keep it as a
-  descriptive-only direction with that caveat.
+- moral_sensitivity kept (Saumya, 8 Dec) as a descriptive-only direction: it separates answers (AUROC 0.959 at L20,
+  0.946 at L16) but does not steer (+12.9 at L20, +6.0 at L16; needs +20). Do not write it as a causal persona vector.
+- Push pod 1 commits so pod 2 gets replay/ (needed for B1, B2).
 - Part B scope (8 Dec): pod 2 started by Saumya; target B0 + B2 (B1 cheap); B3, B4 only with her OK (GPU-80 runs
   over 3 hours). See PLAN.md handoff.
 - Schedule: about two days behind PLAN.md 1.5 (A2 was due Sun 6 Dec, today is Tue 8 Dec).

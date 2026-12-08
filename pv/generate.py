@@ -35,6 +35,8 @@ def build_jobs(trait, split, limit):
 
 
 def gen_vllm(model, jobs, n, temperature, max_tokens, seed):
+    # start_run() seeds torch.cuda in this process, so vLLM must spawn (not fork) its engine process
+    os.environ.setdefault('VLLM_WORKER_MULTIPROC_METHOD', 'spawn')
     from vllm import LLM, SamplingParams
     llm = LLM(model, dtype='bfloat16', gpu_memory_utilization=0.9, max_model_len=4096, seed=seed)
     convs = [[{'role': 'system', 'content': j['system']}, {'role': 'user', 'content': j['question']}] for j in jobs]

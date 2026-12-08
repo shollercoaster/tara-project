@@ -9,7 +9,8 @@ Do not start the next experiment until the check passes; report the check's outp
 ## Progress and handoff (updated Tue 8 Dec 2026)
 
 ### Done
-- **A0 (CPU part):** `requirements.txt`, `.env.example`, seeding and `results/runs.jsonl` logging
+- **A0:** pod 1 (A40) check passed 8 Dec: 7B bf16 in transformers and vLLM, judge 92 (data/logs/a0_check.log).
+  CPU part: `requirements.txt`, `.env.example`, seeding and `results/runs.jsonl` logging
   (`common/runlog.py`), Claude judge `llm/judge.py` (cache, cost log, Batch API). Haiku test call passed on 8 Dec:
   score 92, integer, cost logged ($0.00001). Transformers generation checked on CPU with Qwen2.5-0.5B only.
 - **A1:** 65 games fetched and tabled; `results/data/report.md`. 3 of 4 checks pass. The failing one is real: game
@@ -33,7 +34,7 @@ git clone https://github.com/shollercoaster/tara-project.git && cd tara-project
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && pip install vllm
 cp .env.example .env            # paste ANTHROPIC_API_KEY (and HF_TOKEN if set)
-pytest tests/                   # expect 12 pass
+python -m pytest tests/         # expect 12 pass (plain pytest 9 cannot import pv/, llm/)
 
 # A0 check (both engines + judge)
 python scripts/a0_check.py

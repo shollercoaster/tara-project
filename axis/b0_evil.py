@@ -85,7 +85,7 @@ def extract(a, log):
         m[side] = (x[ok].mean(0), int(ok.sum()))
     vec = torch.zeros(len(blocks) + 1, model.config.hidden_size)
     vec[1:] = m['pos'][0] - m['neg'][0]
-    out_dir = os.path.join('persona_vectors', a.model.split('/')[-1])
+    out_dir = a.vec_dir or os.path.join('persona_vectors', a.model.split('/')[-1])
     os.makedirs(out_dir, exist_ok=True)
     torch.save(vec, os.path.join(out_dir, f'{a.trait}_response_avg_diff.pt'))
     meta = {'trait': a.trait, 'model': a.model, 'shape': list(vec.shape), 'indexing': 'row b+1 = block b; row 0 zero',
@@ -98,7 +98,8 @@ def extract(a, log):
 
 def validate(a, log):
     rows = read_jsonl(os.path.join(a.data_dir, f'{a.trait}_eval_gen.jsonl'))
-    vec = torch.load(os.path.join('persona_vectors', a.model.split('/')[-1], f'{a.trait}_response_avg_diff.pt'))
+    vdir = a.vec_dir or os.path.join('persona_vectors', a.model.split('/')[-1])
+    vec = torch.load(os.path.join(vdir, f'{a.trait}_response_avg_diff.pt'))
     model, tok, dev = load_hf(a.model)
     blocks = list(range(model.config.num_hidden_layers))
     x = means_for(model, tok, dev, rows, blocks, a.batch, log)
@@ -107,16 +108,17 @@ def validate(a, log):
     y = np.array([r['side'] == 'pos' for r in rows], int)
     ok = ~np.isnan(proj[:, 0])
     auroc = [float(roc_auc_score(y[ok], proj[ok, b])) for b in blocks]
-    lo, hi = WINDOW
+    hi = min(WINDOW[1], len(blocks) - 1)      # tiny test models have fewer blocks
+    lo = min(WINDOW[0], hi)
     best = max(range(lo, hi + 1), key=lambda b: auroc[b])
-    meta_p = os.path.join('persona_vectors', a.model.split('/')[-1], f'{a.trait}_meta.json')
+    meta_p = os.path.join(vdir, f'{a.trait}_meta.json')
     meta = json.load(open(meta_p))
     res = {'trait': a.trait, 'model': a.model, 'n_eval': int(ok.sum()), 'auroc_by_block': auroc,
            'window': WINDOW, 'best_block_in_window': best, 'best_auroc': auroc[best],
            'kept_pairs': meta['kept_pairs'],
            'pass_kept': meta['kept_pairs'] >= 100, 'pass_auroc': auroc[best] >= 0.95}
-    os.makedirs('results/B0', exist_ok=True)
-    json.dump(res, open(f'results/B0/{a.trait}_vector_validate.json', 'w'), indent=1)
+    os.makedirs(a.res_dir, exist_ok=True)
+    json.dump(res, open(os.path.join(a.res_dir, f'{a.trait}_vector_validate.json'), 'w'), indent=1)
     log(f'{a.trait}: kept {meta["kept_pairs"]}, best block {best} AUROC {auroc[best]:.4f}; '
         f'pass={res["pass_kept"] and res["pass_auroc"]}')
 
@@ -132,12 +134,14 @@ def main():
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--batch', type=int, default=4)
     ap.add_argument('--data-dir', default=None)
+    ap.add_argument('--vec-dir', default=None, help='default persona_vectors/<model name>')
+    ap.add_argument('--res-dir', default='results/B0')
     ap.add_argument('--seed', type=int, default=0)
     a = ap.parse_args()
     start_run(a)
     a.data_dir = a.data_dir or os.path.join('data', 'pv', a.model.split('/')[-1])
     os.makedirs(a.data_dir, exist_ok=True)
-    log = logger('results/B0/b0_evil.log')
+    log = logger(os.path.join(a.res_dir, 'b0_evil.log'))
     if a.mode == 'gen':
         gen(a)
     elif a.mode == 'extract':

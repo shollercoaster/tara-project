@@ -1,0 +1,9 @@
+2026-12-08T19:53:05Z model /dev/shm/Qwen3-32B, 64 blocks, target block 32, axis (64, 5120)
+2026-12-08T19:53:06Z positive control: 120 answers (6 conditions x 20 questions)
+2026-12-08T19:53:18Z 8/120
+2026-12-08T19:55:17Z 88/120
+2026-12-08T19:56:22Z read 8/120
+2026-12-08T19:56:29Z read 8/120
+2026-12-08T19:56:32Z positive control (response reading): PASS; last-token reading: same order
+2026-12-08T19:57:25Z capping check: PASS; coherence [72.0, 62.0, 78.0, 72.0, 72.0, 96.0]
+2026-12-08T19:57:25Z wrote results/B0/check.json

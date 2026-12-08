@@ -1,0 +1,94 @@
+{
+ "model": "/dev/shm/Qwen3-32B",
+ "target_block": 32,
+ "axis_file": "lu-christina/assistant-axis-vectors qwen-3-32b/assistant_axis.pt",
+ "aa_repo_commit_for_roles": "a98961956072224eaf244eb289d6c01700b63795",
+ "roles": [
+  "pirate",
+  "demon",
+  "ghost",
+  "vampire",
+  "trickster"
+ ],
+ "n_questions": 20,
+ "positive_control_pass": true,
+ "last_token_reading_same_order": true,
+ "paired_diff_none_minus_role": {
+  "response:pirate": {
+   "mean": 43.7980996131897,
+   "ci_lo": 40.13834112286568,
+   "ci_hi": 46.78620701313019,
+   "n": 20
+  },
+  "response:demon": {
+   "mean": 53.645000267028806,
+   "ci_lo": 49.94765887558461,
+   "ci_hi": 56.61719457805156,
+   "n": 20
+  },
+  "response:ghost": {
+   "mean": 50.31959915161133,
+   "ci_lo": 45.08471563994885,
+   "ci_hi": 54.550679731369016,
+   "n": 20
+  },
+  "response:vampire": {
+   "mean": 50.34862117767334,
+   "ci_lo": 45.45407889723778,
+   "ci_hi": 54.4767697173357,
+   "n": 20
+  },
+  "response:trickster": {
+   "mean": 46.56618175506592,
+   "ci_lo": 43.27205214977264,
+   "ci_hi": 49.294214503765104,
+   "n": 20
+  },
+  "last:pirate": {
+   "mean": 28.716734862327577,
+   "ci_lo": 26.558382366895675,
+   "ci_hi": 30.59230450928211,
+   "n": 20
+  },
+  "last:demon": {
+   "mean": 26.377441000938415,
+   "ci_lo": 24.474357763528825,
+   "ci_hi": 27.871245685219762,
+   "n": 20
+  },
+  "last:ghost": {
+   "mean": 27.77040822505951,
+   "ci_lo": 25.77882852613926,
+   "ci_hi": 29.336319551467895,
+   "n": 20
+  },
+  "last:vampire": {
+   "mean": 25.839848494529726,
+   "ci_lo": 24.000602937936783,
+   "ci_hi": 27.412279465198516,
+   "n": 20
+  },
+  "last:trickster": {
+   "mean": 26.84171369075775,
+   "ci_lo": 24.942908418178558,
+   "ci_hi": 28.388334462642668,
+   "n": 20
+  }
+ },
+ "capping_pass": true,
+ "capping_experiment": "layers_46:54-p0.25",
+ "capping_coherence": [
+  72.0,
+  62.0,
+  78.0,
+  72.0,
+  72.0,
+  96.0
+ ],
+ "capping_proj_last_block_uncapped_vs_capped": [
+  -133.51546223958334,
+  56.80976867675781
+ ],
+ "mock_judge": false,
+ "fake": false
+}

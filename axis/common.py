@@ -23,7 +23,9 @@ import torch
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-MODEL = 'Qwen/Qwen3-32B'
+# QWEN3_PATH: a local copy of the weights (the overnight script copies them to /dev/shm, since loading from the
+# network volume is slow). Same weights as the Hub repo Qwen/Qwen3-32B.
+MODEL = os.environ.get('QWEN3_PATH', 'Qwen/Qwen3-32B')
 AXIS_REPO = 'lu-christina/assistant-axis-vectors'
 AXIS_SUB = 'qwen-3-32b'
 TARGET_BLOCK = 32                  # paper's target layer for Qwen3-32B (block index)

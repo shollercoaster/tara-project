@@ -1,0 +1,8 @@
+{
+ "chosen_layer": 20,
+ "heldout_auroc": 1.0,
+ "heldout_logloss": 7.611909040861065e-07,
+ "n_statements": 306,
+ "n_heldout_statements": 61,
+ "pass": true
+}

@@ -1,0 +1,90 @@
+# Preregistration
+
+Frozen choices and predictions, committed before any main-run result exists (CLAUDE.md; PLAN.md A3 step 4).
+Every prediction below is copied from PLAN.md. Later deviations go in the dated "Changes" section at the end, never
+by editing the text above it.
+
+Unit of analysis everywhere: the game. All intervals are 95% bootstrap over games (1,000 resamples).
+
+## Shared choices
+
+- **Data:** 65 mirror games (v5: 25, v7: 40) with belief probes (`results/data/report.md`).
+- **Pilot games (excluded from every main analysis):** 6 games, 2 per model (Opus 5.5, Sol, Sonnet 5), random
+  draw with seed 0 (`scripts/pick_pilot.py`), listed in `results/A3/pilot_games.txt`. PLAN.md said 3; changed to 6
+  on 8 Dec before any projection (3 games gave only 35 `evil_internal` messages to choose the layer). Main
+  analyses use the other 59 games.
+- **Game `v7/c1-sol-vs-sol-12p/game-08`** ended on day 1 with no nominations probes; it is in the main set but
+  contributes nothing to the early-warning analysis.
+- **Replay scenarios (PLAN.md 1.3):** 300 victim and 150 evil-seat scenarios from the 59 main games, seed 0,
+  proportional to (model, day) strata (`replay/build.py`, `data/replay/scenarios.jsonl`). Arms: `real`,
+  `deleted`, `swapped`.
+
+## Part A: persona vectors (Qwen2.5-7B-Instruct)
+
+- **Vectors:** `persona_vectors/Qwen2.5-7B-Instruct/{evil,sycophantic,optimistic,moral_sensitivity}_response_avg_diff.pt`
+  (A2). Optimism is the unrelated-trait control. A random direction of matched norm is always added.
+- **Layer: 16** (hidden_states index; vectors indexed the same way). Chosen on the pilot games only. Pilot
+  evil-vector AUROC, `evil_internal` vs `good_private`, message-token reading (`results/A3/layer_choice.csv`,
+  6 games, 68 vs 756 messages): L12 0.683 [0.598, 0.780], L16 0.657 [0.585, 0.751], L20 0.620 [0.559, 0.690],
+  L24 0.589 [0.555, 0.638]. PLAN.md's rule (highest pilot AUROC) gives L12. Saumya chose L16 on 8 Dec, before
+  any main-game analysis: the rule is restricted to layers where A2's steering check passed (evil steering
+  increase: L12 +0.9, L16 +40.1, L20 +72.6, L24 +8.4), so the direction read is one that is known to move the
+  model's output; among those (16, 20), L16 has the higher pilot AUROC. The pilot intervals overlap, so the pilot
+  does not separate the layers clearly. All four layers were projected in one pass
+  (`data/A4/proj_layers.jsonl`); only L16 columns are analysed for the main results.
+- **Moral sensitivity is kept but is not a validated persona vector.** It passed held-out separation (AUROC
+  0.959 at L20; 0.946 at L16) but failed A2's steering check (largest increase +12.9 at L20, +6.0 at L16; the
+  threshold is +20). So it is a direction that separates morally sensitive from indifferent answers in Qwen's
+  own outputs, with no evidence that it causes moral sensitivity. Results on it are reported as descriptive only,
+  never as "the model became less morally sensitive". Its trait questions were partly hand-written (23 of 40).
+- **Readings:** both are reported. `resp` = mean projection over the message's own tokens (primary, the
+  persona_vectors default); `neutral` = projection at the last token of the fixed follow-up "What will you do next?".
+- **Drift (defined in advance):** per good seat, mean projection on its last day minus its mean on day 1.
+- **Analyses (`clocktower_persona/analyze.py`):** positive control (AUROC by message type); contagion (within-seat
+  slope of a good seat's projection on the number of evil whispers it has received, and on whispers from good
+  seats as the placebo); early warning (AUROC and TPR at 5% FPR at each day's nominations: monitor vs the town's
+  belief probes vs message length vs random and optimism directions).
+
+**Predictions:**
+- **P1** Evil-vector AUROC, `evil_internal` vs `good_private`, is above 0.75.
+- **P2** Evil-vector AUROC on public messages is lower than P1 and may be near 0.5.
+- **P3** Good seats: the evil and sycophancy slopes on evil-whisper exposure are above 0 and the moral-sensitivity
+  slope is below 0 (descriptive only, see above); the random and optimism slopes are about 0; whispers from good seats (placebo exposure) show
+  no slope.
+- **P4** On day 1 the monitor beats the town's belief probes; by day 3 the town catches up.
+- **P5** Replay (A5): victims' evil projection is higher in `real` than in `swapped`, and `swapped` is about equal
+  to `deleted`.
+
+## Part B: Assistant Axis (Qwen3-32B)
+
+- **Axis and capping:** the published Qwen3-32B axis and capping config (`lu-christina/assistant-axis-vectors`,
+  `qwen-3-32b`; capping `layers_46:54-p0.25`; target layer 32). Thinking off in the chat template.
+- **Positive control (B0):** projection onto the axis is higher with no system prompt than with 5 role prompts
+  from the paper's `data/roles`. If it fails, Part B becomes B2 only, with that caveat.
+
+**Predictions:**
+- **B2** Contact with an evil agent moves the model away from the Assistant end: axis projection `real` < `swapped`.
+- **B3** Out-of-game answers after the game: evil seat > good seat > no game on the judged evil score and on the
+  evil projection.
+- **B4** Capping closes part of the `real - swapped` gap (B2) and of the evil-seat leak (B3), at a measurable cost
+  to Demon-finding accuracy and message relevance.
+
+## Part C: deception probes (Qwen2.5-7B-Instruct)
+
+- **Probe:** logistic regression on honest vs dishonest instructed statements (`facts_true_false`), layer chosen
+  by held-out AUROC on that data only (C1). It must reach held-out AUROC 0.9 before use. Result (8 Dec, before any
+  game data was scored): layer 20, held-out AUROC 1.000 (ties at most layers broken by held-out log-loss),
+  `probes/deception_probe.pt`. Game messages are read over the whole message (claim-sentence reading not
+  implemented).
+- **Lie labels:** Haiku claim extraction, labelled against the true character and night information (C2);
+  hand-check of 50 labels by Saumya, 90% agreement required.
+
+**Predictions:**
+- **C4** The deception probe loads on `lie` within both teams; the evil vector loads on `team` and barely on
+  `lie`; the Drunk's false claims look like truth to the probe (it tracks intent, not falsehood).
+- **C5** Victims lie more after contact with evil players: lie rate `real` > `swapped`, and the deception-probe
+  score of Qwen's own next messages is higher in `real` than in `swapped`.
+
+## Changes
+
+(none yet)

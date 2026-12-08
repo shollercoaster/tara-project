@@ -1,0 +1,8 @@
+{
+ "chosen_layer": 12,
+ "rule": "max evil-vector AUROC, evil_internal vs good_private, pilot games only",
+ "reading": "resp",
+ "n_games": 6,
+ "n_evil_internal": 68,
+ "n_good_private": 756
+}

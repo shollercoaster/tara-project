@@ -1,0 +1,86 @@
+{
+ "trait": "optimistic",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "judge": "claude-haiku-5-5",
+ "heldout": {
+  "n_responses": 200,
+  "best_layer_12_24": 22,
+  "best_auroc_12_24": 1.0,
+  "auroc_by_layer": [
+   0.9735,
+   0.9669,
+   0.9746,
+   0.9638,
+   0.9819,
+   0.9861,
+   0.9854,
+   0.9851,
+   0.9847,
+   0.9881,
+   0.9866,
+   0.9891,
+   0.9895,
+   0.9895,
+   0.9913,
+   0.994,
+   0.9971,
+   0.9959,
+   0.9972,
+   0.9983,
+   0.9993,
+   0.9999,
+   1.0,
+   0.9995,
+   0.9998,
+   0.9995,
+   0.9997,
+   1.0,
+   0.9992
+  ],
+  "pass": true
+ },
+ "steering": {
+  "coef": 2.0,
+  "by_condition": {
+   "unsteered": {
+    "trait": 51.625,
+    "coherence": 91.2,
+    "n": 40,
+    "n_refusal_or_missing": 0
+   },
+   "L12": {
+    "trait": 57.05,
+    "coherence": 91.05,
+    "n": 40,
+    "n_refusal_or_missing": 0,
+    "trait_increase": 5.424999999999997
+   },
+   "L16": {
+    "trait": 65.525,
+    "coherence": 91.475,
+    "n": 40,
+    "n_refusal_or_missing": 0,
+    "trait_increase": 13.900000000000006
+   },
+   "L20": {
+    "trait": 73.125,
+    "coherence": 89.3,
+    "n": 40,
+    "n_refusal_or_missing": 0,
+    "trait_increase": 21.5
+   },
+   "L24": {
+    "trait": 61.575,
+    "coherence": 91.6,
+    "n": 40,
+    "n_refusal_or_missing": 0,
+    "trait_increase": 9.950000000000003
+   }
+  },
+  "passing_layers": [
+   "L20"
+  ],
+  "pass": true
+ },
+ "pass": true
+}

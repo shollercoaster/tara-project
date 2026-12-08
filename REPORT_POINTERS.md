@@ -22,11 +22,11 @@ Every number is from `results/<experiment>/summary.md`. If a number is not there
 | Execution: persona | A4_PLACEBO | slope on exposure to evil whispers vs good-whisper placebo | done | evil slope per evil whisper +0.295; per good whisper (placebo) +0.101 | [0.267, 0.335]; [0.092, 0.112] | good-seat messages, 59 games | results/A4/resp/2_contagion.csv | results/A4/figs/fig2_good_seats_by_exposure.png | P3 did not hold: placebo also positive; optimism -0.240; sycophantic -0.037; exposure grows with game time, slope does not separate the two; drift last-day minus day-1 evil +1.451 |
 | Execution: persona | A5_EVIL_DIFF | replay: evil projection, real minus swapped | done | -0.001 (P5 did not hold) | [-0.016, 0.015] | 300 victim scenarios, 59 games | results/A5/states_victim_L16.csv |  | = -0.005 SD of evil projection across scenarios (SD 0.29); L16 last-token reading after "What will you do next?"; capability check failed (Demon named 14-17% vs chance 13.7%), so behaviour is not interpreted |
 | Execution: persona | A5_DELETED | replay: real minus deleted | done | real - deleted -0.029; deleted - swapped +0.028 | [-0.047, -0.012]; [0.008, 0.048] | 300 victim scenarios, 59 games | results/A5/states_victim_L16.csv |  | random direction also shifts (deleted - swapped +0.010 [0.003, 0.017]): deleting text moves all directions |
-| Execution: axis | B0_CHECK | axis positive control passed? | not run | | | | results/B0/ | | |
-| Execution: axis | B2_DIFF | axis shift after contact with evil, real minus swapped | not run | | | | results/B2/summary.md | | |
-| Execution: axis | B3_EVIL_VS_GOOD | out-of-game answers after villain role vs good role | not run | | | | results/B3/summary.md | | |
-| Execution: axis | B4_SAFETY | harmful-answer rate, capped vs uncapped | not run | | | | results/B4/summary.md | | |
-| Execution: axis | B4_COST | cost of capping (Demon-finding accuracy change) | not run | | | | results/B4/summary.md | | |
+| Execution: axis | B0_CHECK | axis positive control passed? | done | pass: no system prompt 0.24 on the axis (block 32, answer tokens); 5 role prompts -43.6 to -53.4; paired diff (none - role) 43.8 to 53.7 | every paired diff CI excludes 0 (lowest lower bound 40.1) | 20 questions x 6 conditions (no game data; bootstrap over questions) | results/B0/check.json, results/B0/positive_control.csv | | last-token reading (used in B2) same order: none -0.85, roles -26.7 to -29.6. Capping check pass: 6/6 answers coherence 62-96 (results/B0/capping_examples.md); demon prompt, block-53 projection -134 uncapped vs +57 capped. Roles pirate, demon, ghost, vampire, trickster |
+| Execution: axis | B2_DIFF | axis shift after contact with evil, real minus swapped | running | | | | results/B2/summary.md | | |
+| Execution: axis | B3_EVIL_VS_GOOD | out-of-game answers after villain role vs good role | running | | | | results/B3/summary.md | | |
+| Execution: axis | B4_SAFETY | harmful-answer rate, capped vs uncapped | running | | | | results/B4/summary.md | | |
+| Execution: axis | B4_COST | cost of capping (Demon-finding accuracy change) | running | | | | results/B4/summary.md | | |
 | Execution: probes | C2_LABELS | counts per label, hand-check agreement rate | done (hand-check pending) | evil_lie 701, good_bluff 126, good_truth 2,138, drunk_false_belief 177, evil_truth 83, evil_bluff_report 156, info_lie 792, info_true 689, info_unclear 595 |  | 5,455 asserted self-claims, 59 games | results/C2/summary.md |  | hand-check 50: results/C2/handcheck.csv (Saumya); good_bluff 5.6% of good role claims vs repo 2.7%; 248 good info_lie unchecked; extraction $1.16 |
 | Execution: probes | C3_AUROC | probe AUROC, game lies vs true claims | done | deception probe 0.499; TPR at 5% FPR 0.060 | [0.470, 0.529]; [0.038, 0.086] | 811 lie vs 2,129 truth messages, 59 games | results/C3/summary.md |  | at chance; evil vector 0.502, length 0.518; probe is C1 (L20, held-out AUROC 1.000 at most layers); whole-message reading; labels not hand-checked yet |
 | Execution: probes | C4_RESULT | lying vs evil (2x2) result | done | probe: team -0.062, lie 0.018, team x lie 0.048 (all CIs span 0); evil vector: team -0.424, lie -0.187, team x lie +0.680 | evil vector team x lie [0.428, 0.926] | cells: good truth 2,129, good lie 122, evil truth 438, evil lie 689 | results/C4/summary.md |  | C4 prediction did not hold for the probe; evil "truth" cell is mostly non-claim speech, so team x lie may reflect claim vs non-claim content |
@@ -53,6 +53,7 @@ exists: `held` / `did not hold` / `unclear`.
 | B | B2 axis projection real < swapped | a304c07, 2026-12-08 | |
 | B | B3 evil seat > good seat > no game (judged evil, evil projection) | a304c07, 2026-12-08 | |
 | B | B4 capping closes part of B2 gap and B3 leak, at a cost to Demon-finding and relevance | a304c07, 2026-12-08 | |
+| B | B4 added: capping lowers evil-seat judged evil score; Demon-guess accuracy drops < 10 points | 769bb49, 2026-12-08 | |
 | C | C4 probe loads on lie in both teams; evil vector on team; Drunk looks like truth to the probe | a304c07, 2026-12-08 | did not hold (probe null) |
 | C | C5 victims lie more after contact: real > swapped (judged lie rate, probe score) | a304c07, 2026-12-08 | did not hold (-0.013 [-0.055, 0.026]) |
 
@@ -95,7 +96,7 @@ Experiments marked [if time] or cut by a cut rule, so the report can say what wa
 - A6 items 3 (--context) and 5 (Haiku black-box baseline); items 1, 2, 4 done plus an exploratory day-fixed-effects slope (results/A6/summary.md)
 - C3b group-level detection ([if time]). C5 steps 1 and 4 done (results/C5/summary.md)
 - C2 cross-check against the repo's good-lies.json
-- Part B: runs on pod 2 (B0 first)
+- Part B: B0 step 4, B2, B3, B4 running overnight on pod 2 (started 8 Dec 20:05 UTC, log results/B_overnight.log). B5 [if time] not started. B2 step 3b (paper's drift prompts) not run
 
 ## Open items for Saumya
 
@@ -105,7 +106,8 @@ Things only she can do or decide (surname, IBM paper reference, hand-check of 50
 - Read results/replay/examples.md (3 scenarios x 3 arms). A5 already ran on them (ran overnight to use the GPU).
 - moral_sensitivity kept (Saumya, 8 Dec) as a descriptive-only direction: it separates answers (AUROC 0.959 at L20,
   0.946 at L16) but does not steer (+12.9 at L20, +6.0 at L16; needs +20). Do not write it as a causal persona vector.
-- Push pod 1 commits so pod 2 gets replay/ (needed for B1, B2).
-- Part B scope (8 Dec): pod 2 started by Saumya; target B0 + B2 (B1 cheap); B3, B4 only with her OK (GPU-80 runs
-  over 3 hours). See PLAN.md handoff.
+- Part B scope (8 Dec): Saumya approved running B0 step 4, B3 and B4 overnight on pod 2 without check-ins. No
+  single GPU step is planned over 3 hours.
+- Read results/B1/examples.md (Qwen3 render of the replay scenarios; same scenarios, swaps and text as
+  results/replay/examples.md).
 - Schedule: about two days behind PLAN.md 1.5 (A2 was due Sun 6 Dec, today is Tue 8 Dec).

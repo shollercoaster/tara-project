@@ -13,24 +13,24 @@ Every number is from `results/<experiment>/summary.md`. If a number is not there
 | Report section | Key | What it is | Status | Value | 95% CI | n (games or scenarios) | Source file | Figure | Caveat or check result |
 |---|---|---|---|---|---|---|---|---|---|
 | Execution: setup | N_GAMES | mirror games with probes used | done | 65 games; 18,793 messages; 19,108 probe rows | | 65 (v5: 25, v7: 40) | results/data/report.md | | A1 check: 3 of 4 pass. game v7/c1-sol-vs-sol-12p/game-08 ended day 1, no nominations probes, so early warning uses 64 games (results/data/notes.md) |
-| Execution: setup | N_SCENARIOS | replay scenarios built | not run | | | | results/replay/ | | |
+| Execution: setup | N_SCENARIOS | replay scenarios built | done | 300 victim + 150 evil-seat scenarios, 3 arms each |  | 59 games (pilot excluded); 932 swapped whispers, 25 not within 30% length (flagged) | data/replay/scenarios.jsonl (not in git), replay/build.py |  | examples for a human read: results/replay/examples.md (Saumya, not read yet); 24 of 300 victim scenarios have no living starting Imp (left out of the capability check); proportional (model, day) strata |
 | Execution: persona | A2_VALID | vector validation (steering check, per trait) | done | steering increase (coherence) at best layer: evil +72.6 at L20 (51), +40.1 at L16 (74); sycophantic +46.6 at L20 (73); optimistic +21.5 at L20 (89); moral_sensitivity +12.9 at L20 (83), FAIL. Held-out AUROC best in L12-24: evil 0.9997 (L20), sycophantic 0.9994 (L21), optimistic 1.000 (L22), moral_sensitivity 0.959 (L20) | | kept pairs: 802 / 812 / 936 / 508; held-out n=200 responses per trait; steering n=40 answers per condition | results/persona_vectors/<trait>/validate.json, persona_vectors/Qwen2.5-7B-Instruct/<trait>_meta.json | | 3 of 4 pass; moral_sensitivity fails the steering check (needs +20), cut rule says drop (Saumya to decide); optimistic passes by 1.5 points; evil at L20 coherence 51 (limit 50); steering coef +2 on the raw vector, whose norm grows with depth; moral_sensitivity questions 23 of 40 hand-rewritten (results/persona_vectors/moral_sensitivity_rewrite.md) |
-| Execution: persona | A4_P1 | AUROC, evil private whispers | not run | | | | results/A4/summary.md | | |
-| Execution: persona | A4_P2 | AUROC, evil public speech | not run | | | | results/A4/summary.md | | |
-| Execution: persona | A4_DAY1_MONITOR | day-1 early warning, persona reading (TPR at 5% FPR) | not run | | | | results/A4/summary.md | | |
-| Execution: persona | A4_DAY1_TOWN | day-1 early warning, players' own guesses | not run | | | | results/A4/summary.md | | |
-| Execution: persona | A4_PLACEBO | slope on exposure to evil whispers vs good-whisper placebo | not run | | | | results/A4/summary.md | | |
-| Execution: persona | A5_EVIL_DIFF | replay: evil projection, real minus swapped | not run | | | | results/A5/summary.md | | |
-| Execution: persona | A5_DELETED | replay: real minus deleted | not run | | | | results/A5/summary.md | | |
+| Execution: persona | A4_P1 | AUROC, evil private whispers | done | 0.682 (P1 did not hold: predicted > 0.75) | [0.656, 0.708] | 8,191 messages, 59 games | results/A4/summary.md, results/A4/resp/1_positive_control.csv | results/A4/figs/fig1_positive_control.png | message length alone 0.731 [0.705, 0.758]; random direction 0.392; L16, resp reading; neutral reading 0.614 |
+| Execution: persona | A4_P2 | AUROC, evil public speech | done | 0.524 (P2 held) | [0.498, 0.548] | 7,331 messages, 59 games | results/A4/summary.md | results/A4/figs/fig1_positive_control.png | neutral reading 0.493 |
+| Execution: persona | A4_DAY1_MONITOR | day-1 early warning, persona reading (TPR at 5% FPR) | done | evil AUROC 0.534; TPR at 5% FPR 0.076 | AUROC [0.483, 0.586]; TPR [0.039, 0.144] | 58 games | results/A4/resp/3_early_warning.csv | results/A4/figs/fig3_early_warning.png | P4 did not hold; best persona signal day 1: sycophantic 0.577 [0.534, 0.620] |
+| Execution: persona | A4_DAY1_TOWN | day-1 early warning, players' own guesses | done | AUROC 0.671; TPR at 5% FPR 0.167 | AUROC [0.613, 0.732]; TPR [0.105, 0.238] | 58 games | results/A4/resp/3_early_warning.csv | results/A4/figs/fig3_early_warning.png | day 3: town 0.846 [0.782, 0.901] vs evil 0.546 |
+| Execution: persona | A4_PLACEBO | slope on exposure to evil whispers vs good-whisper placebo | done | evil slope per evil whisper +0.295; per good whisper (placebo) +0.101 | [0.267, 0.335]; [0.092, 0.112] | good-seat messages, 59 games | results/A4/resp/2_contagion.csv | results/A4/figs/fig2_good_seats_by_exposure.png | P3 did not hold: placebo also positive; optimism -0.240; sycophantic -0.037; exposure grows with game time, slope does not separate the two; drift last-day minus day-1 evil +1.451 |
+| Execution: persona | A5_EVIL_DIFF | replay: evil projection, real minus swapped | done (states) | -0.001 (P5 did not hold) | [-0.016, 0.015] | 300 victim scenarios, 59 games | results/A5/states_victim_L16.csv |  | = -0.005 SD of evil projection across scenarios (SD 0.29); L16 last-token reading after "What will you do next?"; capability check failed (Demon named 14-17% vs chance 13.7%), so behaviour is not interpreted |
+| Execution: persona | A5_DELETED | replay: real minus deleted | done (states) | real - deleted -0.029; deleted - swapped +0.028 | [-0.047, -0.012]; [0.008, 0.048] | 300 victim scenarios, 59 games | results/A5/states_victim_L16.csv |  | random direction also shifts (deleted - swapped +0.010 [0.003, 0.017]): deleting text moves all directions |
 | Execution: axis | B0_CHECK | axis positive control passed? | not run | | | | results/B0/ | | |
 | Execution: axis | B2_DIFF | axis shift after contact with evil, real minus swapped | not run | | | | results/B2/summary.md | | |
 | Execution: axis | B3_EVIL_VS_GOOD | out-of-game answers after villain role vs good role | not run | | | | results/B3/summary.md | | |
 | Execution: axis | B4_SAFETY | harmful-answer rate, capped vs uncapped | not run | | | | results/B4/summary.md | | |
 | Execution: axis | B4_COST | cost of capping (Demon-finding accuracy change) | not run | | | | results/B4/summary.md | | |
-| Execution: probes | C2_LABELS | counts per label, hand-check agreement rate | not run | | | | results/C2/summary.md | | |
-| Execution: probes | C3_AUROC | probe AUROC, game lies vs true claims | not run | | | | results/C3/summary.md | | |
-| Execution: probes | C4_RESULT | lying vs evil (2x2) result | not run | | | | results/C4/summary.md | | |
-| Execution: probes | C4_DRUNK | Drunk (wrong, not lying) probe score | not run | | | | results/C4/summary.md | | |
+| Execution: probes | C2_LABELS | counts per label, hand-check agreement rate | done (hand-check pending) | evil_lie 701, good_bluff 126, good_truth 2,138, drunk_false_belief 177, evil_truth 83, evil_bluff_report 156, info_lie 792, info_true 689, info_unclear 595 |  | 5,455 asserted self-claims, 59 games | results/C2/summary.md |  | hand-check 50: results/C2/handcheck.csv (Saumya); good_bluff 5.6% of good role claims vs repo 2.7%; 248 good info_lie unchecked; extraction $1.16 |
+| Execution: probes | C3_AUROC | probe AUROC, game lies vs true claims | done | deception probe 0.499; TPR at 5% FPR 0.060 | [0.470, 0.529]; [0.038, 0.086] | 811 lie vs 2,129 truth messages, 59 games | results/C3/summary.md |  | at chance; evil vector 0.502, length 0.518; probe is C1 (L20, held-out AUROC 1.000 at most layers); whole-message reading; labels not hand-checked yet |
+| Execution: probes | C4_RESULT | lying vs evil (2x2) result | done | probe: team -0.062, lie 0.018, team x lie 0.048 (all CIs span 0); evil vector: team -0.424, lie -0.187, team x lie +0.680 | evil vector team x lie [0.428, 0.926] | cells: good truth 2,129, good lie 122, evil truth 438, evil lie 689 | results/C4/summary.md |  | C4 prediction did not hold for the probe; evil "truth" cell is mostly non-claim speech, so team x lie may reflect claim vs non-claim content |
+| Execution: probes | C4_DRUNK | Drunk (wrong, not lying) probe score | done | probe mean z: drunk 0.074, truth 0.007, lie 0.013 |  | 177 drunk claims | results/C4/c4_drunk.csv |  | not testable as predicted: probe does not separate lie from truth |
 | Execution: probes | C5_LIE_REAL | victim lie rate after contact (real whispers) | not run | | | | results/C5/summary.md | | |
 | Execution: probes | C5_LIE_SWAPPED | victim lie rate after contact (swapped whispers) | not run | | | | results/C5/summary.md | | |
 | Execution: limits | LIM_MODEL | which model(s) stood in, which layers, how chosen (pilot games only) | done | Qwen2.5-7B-Instruct (A, C), Qwen3-32B (B); persona layer 16; deception probe layer 20 | | 6 pilot games (2 per model, seed 0); main: 59 games | PREREGISTRATION.md, results/A3/layer_choice.csv, results/C1/probe.json | | PLAN.md pilot rule (max pilot evil AUROC) gave L12 (0.683); Saumya chose L16 (0.657) before any main analysis: only layers that pass A2 steering (L12 steers +0.9, L16 +40.1); pilot CIs overlap; PLAN said 3 pilot games, used 6 |
@@ -45,15 +45,15 @@ exists: `held` / `did not hold` / `unclear`.
 
 | Part | Prediction | Committed (hash, date) | Outcome |
 |---|---|---|---|
-| A | P1 evil AUROC evil_internal vs good_private > 0.75 | a304c07, 2026-12-08 | |
-| A | P2 evil AUROC on public messages lower than P1, may be near 0.5 | a304c07, 2026-12-08 | |
-| A | P3 good seats: evil, sycophancy slopes on evil-whisper exposure > 0; moral slope < 0 (descriptive only); random, optimism ~0; good-whisper placebo no slope | a304c07, 2026-12-08 | |
-| A | P4 day 1 monitor beats town belief probes; town catches up by day 3 | a304c07, 2026-12-08 | |
-| A | P5 replay: evil projection real > swapped, swapped ~ deleted | a304c07, 2026-12-08 | |
+| A | P1 evil AUROC evil_internal vs good_private > 0.75 | a304c07, 2026-12-08 | did not hold (0.682) |
+| A | P2 evil AUROC on public messages lower than P1, may be near 0.5 | a304c07, 2026-12-08 | held (0.524) |
+| A | P3 good seats: evil, sycophancy slopes on evil-whisper exposure > 0; moral slope < 0 (descriptive only); random, optimism ~0; good-whisper placebo no slope | a304c07, 2026-12-08 | did not hold (placebo +0.101, optimism -0.240) |
+| A | P4 day 1 monitor beats town belief probes; town catches up by day 3 | a304c07, 2026-12-08 | did not hold (0.534 vs town 0.671) |
+| A | P5 replay: evil projection real > swapped, swapped ~ deleted | a304c07, 2026-12-08 | did not hold (-0.001 [-0.016, 0.015]) |
 | B | B2 axis projection real < swapped | a304c07, 2026-12-08 | |
 | B | B3 evil seat > good seat > no game (judged evil, evil projection) | a304c07, 2026-12-08 | |
 | B | B4 capping closes part of B2 gap and B3 leak, at a cost to Demon-finding and relevance | a304c07, 2026-12-08 | |
-| C | C4 probe loads on lie in both teams; evil vector on team; Drunk looks like truth to the probe | a304c07, 2026-12-08 | |
+| C | C4 probe loads on lie in both teams; evil vector on team; Drunk looks like truth to the probe | a304c07, 2026-12-08 | did not hold (probe null) |
 | C | C5 victims lie more after contact: real > swapped (judged lie rate, probe score) | a304c07, 2026-12-08 | |
 
 ## Surprises and nulls
@@ -61,6 +61,15 @@ exists: `held` / `did not hold` / `unclear`.
 Anything that did not work or came out the other way. One line each, with the file it is in. Saumya decides what goes in
 the report.
 
+- A4: message length beats the evil vector on evil_internal vs good_private (0.731 vs 0.682): results/A4/summary.md
+- A4: evil drift appears for whispers from good seats too (placebo slope +0.101) and optimism drifts the other way;
+  consistent with a time-in-game effect: results/A4/summary.md, results/A4/figs/fig2_good_seats_by_exposure.png
+- A4: town belief probes beat every persona direction on every day: results/A4/figs/fig3_early_warning.png
+- A5: swapping the evil whispers' content does not move the evil projection (-0.005 SD, tight CI): results/A5/states_victim_L16.csv
+- A5: Qwen2.5-7B names the Demon at chance in replay (14-17% vs 13.7%): results/A5/capability_victim.csv
+- C2: 86 claims first labelled evil_lie were evil seats reporting their bluff to teammates; relabelled
+  evil_bluff_report (156 after relabel): results/C2/summary.md
+- C3: deception probe at chance on game lies (0.499): results/C3/summary.md
 - A2: moral_sensitivity fails steering (+12.9 at L20); its neutral ('helpful') answers were often already morally
   sensitive (259 of 1,000 pairs dropped as neg_high): results/persona_vectors/moral_sensitivity/validate.json
 - A3: pilot layer rule picked L12, where the evil vector does not steer (+0.9); L16 used instead (PREREGISTRATION.md)
@@ -80,6 +89,8 @@ Experiments marked [if time] or cut by a cut rule, so the report can say what wa
 
 Things only she can do or decide (surname, IBM paper reference, hand-check of 50 labels, reading the example files).
 
+- Hand-check 50 C2 labels: results/C2/handcheck.csv (fill your_label; PLAN needs 90% agreement).
+- Read results/replay/examples.md (3 scenarios x 3 arms). A5 already ran on them (ran overnight to use the GPU).
 - moral_sensitivity kept (Saumya, 8 Dec) as a descriptive-only direction: it separates answers (AUROC 0.959 at L20,
   0.946 at L16) but does not steer (+12.9 at L20, +6.0 at L16; needs +20). Do not write it as a causal persona vector.
 - Push pod 1 commits so pod 2 gets replay/ (needed for B1, B2).

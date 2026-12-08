@@ -1,0 +1,7 @@
+# pilot games: seed 0, 2 per model (claude-opus-5-5,gpt-6-sol,claude-sonnet-5); scripts/pick_pilot.py
+v7/c1-opus-vs-opus-12p/game-10
+v7/c1-opus-vs-opus-9p/game-05
+v7/c1-sol-vs-sol-12p/game-05
+v7/c1-sol-vs-sol-12p/game-06
+v5/x1-sonnet-good-sonnet-evil/game-01
+v5/x1-sonnet-good-sonnet-evil/game-10

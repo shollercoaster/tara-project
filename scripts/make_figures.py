@@ -55,10 +55,12 @@ def fig1(res, out):
     plt.close(fig)
 
 
-def fig2(proj, reading, excl, out, n_boot=1000):
+def fig2(proj, reading, excl, out, n_boot=1000, layer=None):
     m = pd.read_json(proj, lines=True)
     m = m[(m.team == 'good') & ~m.game.isin(excl)].copy()
     dirs = sorted({c.rsplit('_', 1)[0] for c in m.columns if c.endswith('_' + reading)})
+    if layer is not None:
+        dirs = [d for d in dirs if d.endswith(f'_L{layer}')]
     # terciles of evil-whisper exposure; many messages have 0, so cut on ranks
     m['tercile'] = pd.qcut(m['exposure_evil_whispers'].rank(method='first'), 3, labels=['low', 'mid', 'high'])
     edges = m.groupby('tercile', observed=True)['exposure_evil_whispers'].agg(['min', 'max'])
@@ -124,10 +126,11 @@ def main():
     ap.add_argument('--exclude-games', action='append', default=[])
     ap.add_argument('--out', required=True)
     ap.add_argument('--boot', type=int, default=1000)
+    ap.add_argument('--layer', type=int, default=None, help='multi-layer projections: plot this layer only')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     fig1(a.results, a.out)
-    fig2(a.proj, a.reading, read_games(a.exclude_games), a.out, a.boot)
+    fig2(a.proj, a.reading, read_games(a.exclude_games), a.out, a.boot, a.layer)
     fig3(a.results, a.out)
     print('wrote', a.out)
 

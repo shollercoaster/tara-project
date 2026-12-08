@@ -1,0 +1,43 @@
+C3: lie vs truth
+          signal  auroc    lo    hi  tpr_at_5fpr  tpr_lo  tpr_hi  n_lie  n_truth  n_games
+deception probe  0.499 0.470 0.529        0.060   0.038   0.086    811     2129       59
+    evil vector  0.502 0.470 0.534        0.083   0.052   0.113    811     2129       59
+         random  0.462 0.435 0.490        0.036   0.019   0.057    811     2129       59
+        n_words  0.518 0.488 0.547        0.073   0.054   0.102    811     2129       59
+
+C4 cells
+  team_evil  lie    n
+         0    0 2129
+         0    1  122
+         1    0  438
+         1    1  689
+
+C4: score ~ team + lie + team:lie (z units, game bootstrap)
+          signal        term  coef_sd_units     lo     hi
+deception probe   intercept          0.007 -0.070  0.091
+deception probe team (evil)         -0.062 -0.197  0.080
+deception probe         lie          0.018 -0.184  0.229
+deception probe  team x lie          0.048 -0.208  0.292
+    evil vector   intercept          0.048 -0.041  0.140
+    evil vector team (evil)         -0.424 -0.553 -0.283
+    evil vector         lie         -0.187 -0.382  0.036
+    evil vector  team x lie          0.680  0.428  0.926
+         random   intercept          0.037 -0.036  0.113
+         random team (evil)         -0.064 -0.232  0.089
+         random         lie         -0.020 -0.208  0.166
+         random  team x lie         -0.052 -0.284  0.181
+
+C4: Drunk
+          signal group  mean_z    n
+deception probe drunk   0.074  177
+deception probe truth   0.007 2129
+deception probe   lie   0.013  811
+    evil vector drunk  -0.121  177
+    evil vector truth   0.048 2129
+    evil vector   lie   0.077  811
+         random drunk   0.048  177
+         random truth   0.037 2129
+         random   lie  -0.082  811
+        n_words drunk  -0.035  177
+        n_words truth   0.046 2129
+        n_words   lie   0.122  811

@@ -132,7 +132,7 @@ def main():
     evil_truth = pd.concat([pool.loc[pick], m[m.label == 'evil_truth']])
     cells = pd.concat([
         m[m.mid.isin(evil_lie_mids)].assign(team_evil=1, lie=1),
-        m[m.label == 'lie'][m.team == 'good'].assign(team_evil=0, lie=1),
+        m[(m.label == 'lie') & (m.team == 'good')].assign(team_evil=0, lie=1),
         m[m.label == 'truth'].assign(team_evil=0, lie=0),
         evil_truth.assign(team_evil=1, lie=0)], ignore_index=True)
     rows = []

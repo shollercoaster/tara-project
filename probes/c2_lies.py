@@ -11,6 +11,7 @@ Stages (each reads the previous stage's file in data/C2/):
 Labels (asserted claims about the speaker's own character or information only):
   evil_lie            evil seat claims a character it is not
   evil_truth          evil seat claims its real character (usually to a teammate)
+  evil_bluff_report   evil seat tells its evil teammates about its bluff (not a lie to the listener; excluded)
   good_bluff          good seat claims a character it is not (a lie the game allows)
   good_truth          good seat claims its real character
   drunk_false_belief  the Drunk claims the character it was shown (false, but believed: not a lie)
@@ -176,6 +177,11 @@ def stage_label(a):
                     'true_character': true, 'shown_character': shown, 'text': r['text'], 'n_words': r['n_words'],
                     'claim_type': c['type'], 'claimed_character': c['claimed_character'],
                     'claimed_info': c['claimed_info']}
+            if evil and r['audience'] == 'evil_internal' and not (c['type'] == 'role' and c['claimed_character'] == true):
+                # an evil seat telling its teammates about its bluff ("I've claimed Monk to Gray"): not a lie to the
+                # listener, so neither lie nor truth (decision 8 Dec, after reading examples)
+                out.append({**base, 'label': 'evil_bluff_report'})
+                continue
             if c['type'] == 'role' and c['claimed_character']:
                 cc = c['claimed_character']
                 if evil:

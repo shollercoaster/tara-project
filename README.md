@@ -24,7 +24,7 @@ Every Claude call goes through `llm/judge.py`, is cached in `data/cache/judge.sq
 | `pv/` | persona vectors from scratch (A2): generate, judge, extract, validate, make_trait |
 | `pv/traits/` | trait files; three vendored from safety-research/persona_vectors (Apache-2.0, see `NOTICE`) |
 | `persona_vectors/<model>/` | `<trait>_response_avg_diff.pt`, shape `[n_layers + 1, d]`, plus `<trait>_meta.json` |
-| `axis/` | Part B on Qwen3-32B: B0 checks, evil vector, B2 states, B3 leak, B4 capping, analyses |
+| `axis/` | Part B on Qwen3-32B: B0 checks, evil vector, B2 states, B3 leak, B4 capping, B5, analyses |
 | `scripts/` | `a0_check.py` (A0), `data_report.py` (A1) |
 | `results/` | per-experiment outputs (committed) |
 | `data/` | games, tables, generations, cache (not committed) |
@@ -71,6 +71,7 @@ python replay/build.py data/games --out data/replay/scenarios_qwen3.jsonl --toke
     --examples results/B1/examples.md                                   # B1 (CPU)
 QWEN3_PATH=/dev/shm/Qwen3-32B python axis/b0_check.py                  # B0 positive control + capping check
 tmux new -d -s bnight 'bash scripts/run_b_overnight.sh'                 # B0 step 4, B2, B3, B4, analyses
+python axis/b5_analyze.py                                               # B5 [if time] (CPU, saved B2 states)
 ```
 
 - Layers: `axis/` uses decoder-block indices like the assistant-axis package. Block b is `hidden_states[b + 1]`.

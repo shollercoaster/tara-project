@@ -85,7 +85,8 @@ python axis/b5_analyze.py                                               # B5 [if
 - Qwen3 thinking is off in every chat template. `pv/` does not pass that switch, so the Qwen3-32B evil vector
   is made by `axis/b0_evil.py`, which reuses `pv/`'s jobs, judge and filter.
 - B4 runs capped and uncapped generation in transformers with the same seeds, so only the capping hooks differ.
-- Tests: `tests/test_axis.py` (block indexing, padding, spans, capping scope, Qwen3 template).
+- Tests: `tests/test_axis.py` (block indexing, padding, spans, capping scope, Qwen3 template). `test_capping_scope` needs the `assistant_axis` package (pod 2 only).
+
 ## Pod 1 run order (Parts A and C), as run on 8 Dec
 
 Long jobs ran in tmux with a log in `results/<experiment>/`. `data/` is not in git: rebuild it with A1, then the

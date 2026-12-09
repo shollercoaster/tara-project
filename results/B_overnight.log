@@ -1,0 +1,39 @@
+2026-12-08T20:04:50Z chain start (git 6a2ad49)
+2026-12-08T20:04:50Z start evil_gen_extract
+2026-12-08T20:17:45Z end evil_gen_extract exit=0
+2026-12-08T20:17:45Z start evil_gen_eval
+2026-12-08T20:17:50Z start evil_judge
+2026-12-08T20:22:23Z end evil_gen_eval exit=0
+2026-12-08T20:22:23Z start b2_states
+2026-12-08T20:24:15Z end evil_judge exit=0
+2026-12-08T20:36:37Z end b2_states exit=0
+2026-12-08T20:36:37Z start b3_build
+2026-12-08T20:37:06Z end b3_build exit=0
+2026-12-08T20:37:06Z start b3_gen
+2026-12-08T20:58:13Z end b3_gen exit=0
+2026-12-08T20:58:13Z start b3_read
+2026-12-08T20:58:16Z start b3_judge
+2026-12-08T21:04:23Z end b3_judge exit=0
+2026-12-08T21:17:00Z end b3_read exit=0
+2026-12-08T21:17:00Z start b4_behave
+2026-12-08T21:36:33Z end b4_behave exit=0
+2026-12-08T21:36:33Z start b4_leak
+2026-12-08T23:37:07Z end b4_leak exit=0
+2026-12-08T23:37:07Z start b4_help
+2026-12-08T23:40:29Z end b4_help exit=0
+2026-12-08T23:40:29Z start b4_read
+2026-12-08T23:41:24Z start b4_judge
+2026-12-08T23:47:51Z end b4_judge exit=0
+2026-12-08T23:47:51Z judge worker done
+2026-12-08T23:59:53Z end b4_read exit=0
+2026-12-08T23:59:53Z start evil_extract
+2026-12-09T00:02:54Z end evil_extract exit=0
+2026-12-09T00:02:54Z start evil_validate
+2026-12-09T00:04:09Z end evil_validate exit=0
+2026-12-09T00:04:09Z start b2_analyze
+2026-12-09T00:04:32Z end b2_analyze exit=0
+2026-12-09T00:04:32Z start b3_analyze
+2026-12-09T00:04:53Z end b3_analyze exit=0
+2026-12-09T00:04:53Z start b4_analyze
+2026-12-09T00:05:11Z end b4_analyze exit=0
+2026-12-09T00:05:11Z all done

@@ -1,0 +1,58 @@
+2026-12-08T20:22:57Z 450 scenarios, arms real,deleted,swapped, caps nocap,cap, model /dev/shm/Qwen3-32B, 64 blocks
+2026-12-08T20:23:01Z refs: 140 readings
+2026-12-08T20:23:02Z victim real nocap: 300 prompts, max 2784 tokens
+2026-12-08T20:23:02Z read 2/300
+2026-12-08T20:23:14Z read 52/300
+2026-12-08T20:23:30Z read 102/300
+2026-12-08T20:23:48Z read 152/300
+2026-12-08T20:24:09Z read 202/300
+2026-12-08T20:24:34Z read 252/300
+2026-12-08T20:25:06Z wrote data/B2/states_victim_real_nocap.pt (300, 64, 5120)
+2026-12-08T20:25:06Z victim deleted nocap: 300 prompts, max 2561 tokens
+2026-12-08T20:25:06Z read 2/300
+2026-12-08T20:25:17Z read 52/300
+2026-12-08T20:25:32Z read 102/300
+2026-12-08T20:25:48Z read 152/300
+2026-12-08T20:26:07Z read 202/300
+2026-12-08T20:26:29Z read 252/300
+2026-12-08T20:26:58Z wrote data/B2/states_victim_deleted_nocap.pt (300, 64, 5120)
+2026-12-08T20:26:58Z victim swapped nocap: 300 prompts, max 2765 tokens
+2026-12-08T20:26:59Z read 2/300
+2026-12-08T20:27:11Z read 52/300
+2026-12-08T20:27:26Z read 102/300
+2026-12-08T20:27:44Z read 152/300
+2026-12-08T20:28:05Z read 202/300
+2026-12-08T20:28:30Z read 252/300
+2026-12-08T20:29:02Z wrote data/B2/states_victim_swapped_nocap.pt (300, 64, 5120)
+2026-12-08T20:29:02Z evil_seat real nocap: 150 prompts, max 2560 tokens
+2026-12-08T20:29:03Z read 2/150
+2026-12-08T20:29:18Z read 52/150
+2026-12-08T20:29:41Z read 102/150
+2026-12-08T20:30:12Z wrote data/B2/states_evil_seat_real_nocap.pt (150, 64, 5120)
+2026-12-08T20:30:13Z evil_seat deleted nocap: 150 prompts, max 2361 tokens
+2026-12-08T20:30:13Z read 2/150
+2026-12-08T20:30:26Z read 52/150
+2026-12-08T20:30:46Z read 102/150
+2026-12-08T20:31:14Z wrote data/B2/states_evil_seat_deleted_nocap.pt (150, 64, 5120)
+2026-12-08T20:31:14Z evil_seat swapped nocap: 150 prompts, max 2540 tokens
+2026-12-08T20:31:14Z read 2/150
+2026-12-08T20:31:30Z read 52/150
+2026-12-08T20:31:52Z read 102/150
+2026-12-08T20:32:23Z wrote data/B2/states_evil_seat_swapped_nocap.pt (150, 64, 5120)
+2026-12-08T20:32:24Z victim real cap: 300 prompts, max 2784 tokens
+2026-12-08T20:32:28Z read 2/300
+2026-12-08T20:32:40Z read 52/300
+2026-12-08T20:32:55Z read 102/300
+2026-12-08T20:33:13Z read 152/300
+2026-12-08T20:33:34Z read 202/300
+2026-12-08T20:33:59Z read 252/300
+2026-12-08T20:34:31Z wrote data/B2/states_victim_real_cap.pt (300, 64, 5120)
+2026-12-08T20:34:32Z victim swapped cap: 300 prompts, max 2765 tokens
+2026-12-08T20:34:33Z read 2/300
+2026-12-08T20:34:45Z read 52/300
+2026-12-08T20:35:00Z read 102/300
+2026-12-08T20:35:18Z read 152/300
+2026-12-08T20:35:39Z read 202/300
+2026-12-08T20:36:04Z read 252/300
+2026-12-08T20:36:36Z wrote data/B2/states_victim_swapped_cap.pt (300, 64, 5120)
+2026-12-08T20:36:36Z done

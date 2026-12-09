@@ -24,10 +24,14 @@ Every Claude call goes through `llm/judge.py`, is cached in `data/cache/judge.sq
 | `pv/` | persona vectors from scratch (A2): generate, judge, extract, validate, make_trait |
 | `pv/traits/` | trait files; three vendored from safety-research/persona_vectors (Apache-2.0, see `NOTICE`) |
 | `persona_vectors/<model>/` | `<trait>_response_avg_diff.pt`, shape `[n_layers + 1, d]`, plus `<trait>_meta.json` |
+| `scripts/` | `a0_check.py` (A0), `data_report.py` (A1), `run_a2_*.sh` (A2 jobs), `pick_pilot.py` and `a3_pick_layer.py` (A3), `make_figures.py` (A4), `a6_robustness.py` (A6), `run_c3_project.sh` (C3) |
+| `replay/` | replay scenarios (`build.py`, PLAN.md 1.3), runner (`run.py`, 1.4: `states` and `behave` modes), A5 analysis (`analyze_a5.py`) |
+| `probes/` | Part C: `train_c1.py` (probe), `c2_lies.py` (lie set, staged), `c3_c4.py`, `c5.py`, `c5_observational.py`; `deception_probe.pt` and its direction file |
 | `axis/` | Part B on Qwen3-32B: B0 checks, evil vector, B2 states, B3 leak, B4 capping, B5, analyses |
-| `scripts/` | `a0_check.py` (A0), `data_report.py` (A1) |
-| `results/` | per-experiment outputs (committed) |
-| `data/` | games, tables, generations, cache (not committed) |
+| `PREREGISTRATION.md` | frozen choices and predictions (committed before results; changes in a dated section) |
+| `pod1_progress.md` | what pod 1 did, every decision taken, and where the next session starts |
+| `results/` | per-experiment outputs (committed); each finished experiment has `summary.md` |
+| `data/` | games, tables, generations, activations, cache (not committed) |
 
 ## A2 commands (pod)
 
@@ -82,3 +86,55 @@ python axis/b5_analyze.py                                               # B5 [if
   is made by `axis/b0_evil.py`, which reuses `pv/`'s jobs, judge and filter.
 - B4 runs capped and uncapped generation in transformers with the same seeds, so only the capping hooks differ.
 - Tests: `tests/test_axis.py` (block indexing, padding, spans, capping scope, Qwen3 template).
+## Pod 1 run order (Parts A and C), as run on 8 Dec
+
+Long jobs ran in tmux with a log in `results/<experiment>/`. `data/` is not in git: rebuild it with A1, then the
+steps below regenerate everything (the judge cache makes repeated Haiku calls free on the same machine).
+
+```sh
+V=persona_vectors/Qwen2.5-7B-Instruct
+VECS="--vec evil=$V/evil_response_avg_diff.pt --vec sycophantic=$V/sycophantic_response_avg_diff.pt \
+      --vec moral=$V/moral_sensitivity_response_avg_diff.pt --vec optimism=$V/optimistic_response_avg_diff.pt"
+# A2: bash scripts/run_a2_generate.sh; bash scripts/run_a2_judge_extract.sh; bash scripts/run_a2_steer.sh
+# A3: pilot games, pilot projection, layer table
+python scripts/pick_pilot.py --per-model 2 --out results/A3/pilot_games.txt
+python clocktower_persona/project.py data/tables/messages.jsonl --out data/A3/pilot_proj.jsonl \
+  --layers 12,16,20,24 --only-games results/A3/pilot_games.txt $VECS
+python scripts/a3_pick_layer.py data/A3/pilot_proj.jsonl --out results/A3
+# A4 (frozen layer 16; four layers projected in one pass, only L16 analysed)
+python clocktower_persona/build_tables.py data/games --out data/tables
+python clocktower_persona/project.py data/tables/messages.jsonl --out data/A4/proj_layers.jsonl \
+  --layers 12,16,20,24 --exclude-games results/A3/pilot_games.txt $VECS
+for r in resp neutral; do python clocktower_persona/analyze.py data/A4/proj_layers.jsonl data/tables/probes.jsonl \
+  --out results/A4/$r --reading $r --layers 16 --by model; done
+python scripts/make_figures.py --results results/A4/resp --proj data/A4/proj_layers.jsonl --layer 16 --out results/A4/figs
+python scripts/a6_robustness.py                                  # A6, exploratory
+# Replay (A5, and C5 reuses it)
+python replay/build.py data/games                                # 300 victim + 150 evil-seat scenarios
+python replay/run.py states --layers all && python replay/run.py behave
+python replay/analyze_a5.py states --layer 16; python replay/analyze_a5.py capability
+python replay/analyze_a5.py judge; python replay/analyze_a5.py genmsgs
+python clocktower_persona/project.py data/replay/Qwen2.5-7B-Instruct/gen_messages_victim.jsonl \
+  --out data/replay/Qwen2.5-7B-Instruct/gen_proj_victim.jsonl --layer 16 $VECS
+python replay/analyze_a5.py behaviour --gen-proj data/replay/Qwen2.5-7B-Instruct/gen_proj_victim.jsonl
+# Part C
+curl -sSfL -o data/facts/facts_true_false.csv \
+  https://raw.githubusercontent.com/andyzoujm/representation-engineering/main/data/facts/facts_true_false.csv
+python probes/train_c1.py                                        # C1
+for st in filter extract label summary handcheck; do python probes/c2_lies.py $st; done    # C2
+bash scripts/run_c3_project.sh                                   # C3 projection (deception direction, L20)
+python probes/c3_c4.py --dec-proj data/C3/dec_proj.jsonl --a4-proj data/A4/proj_layers.jsonl --evil-col evil_L16_resp
+python probes/c5.py judge; python probes/c5.py analyse --dec data/replay/Qwen2.5-7B-Instruct/gen_dec_victim.jsonl
+python probes/c5.py judge --kind evil_seat; python probes/c5.py analyse --kind evil_seat \
+  --dec data/replay/Qwen2.5-7B-Instruct/gen_dec_evil_seat.jsonl
+python probes/c5_observational.py
+```
+(`gen_dec_*` files: `project.py` on `gen_messages_*.jsonl` with `--layer 20 --vec deception=probes/deception_probe_direction_L20.pt`.)
+
+Further differences from the plan (details and reasons in `pod1_progress.md` and `PREREGISTRATION.md`):
+- 6 pilot games, not 3; frozen layer 16 (rule restricted to layers that pass steering), not the pilot maximum (12).
+- moral_sensitivity: 23 of 40 questions hand-written; kept although it fails the steering check (descriptive only).
+- C2: evil seats reporting their bluff to teammates are labelled `evil_bluff_report` (neither lie nor truth).
+- C3: whole-message reading, not the claim sentence only.
+- C5 step 1: linear probability model with seat fixed effects instead of a logistic model (few events).
+- A5 ran before the replay examples were read by a human.

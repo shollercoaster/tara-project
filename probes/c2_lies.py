@@ -7,6 +7,7 @@ Stages (each reads the previous stage's file in data/C2/):
              Haiku call, only for seats that received night information) -> labels
   handcheck  50 random labelled claims -> results/C2/handcheck.csv for Saumya (fill the `your_label` column)
   summary    counts per label -> results/C2/summary.md
+  agreement  after Saumya fills results/C2/handcheck.csv: agreement rate -> results/C2/handcheck_agreement.json
 
 Labels (asserted claims about the speaker's own character or information only):
   evil_lie            evil seat claims a character it is not
@@ -253,9 +254,23 @@ def stage_summary(a):
     print('\n'.join(lines))
 
 
+def stage_agreement(a):
+    import csv
+    rows = list(csv.DictReader(open('results/C2/handcheck.csv')))
+    done = [r for r in rows if r['your_label'].strip()]
+    if not done:
+        raise SystemExit('results/C2/handcheck.csv: your_label is empty in every row')
+    agree = [r for r in done if r['your_label'].strip().lower() in ('ok', r['label'].strip().lower())]
+    wrong = Counter((r['label'], r['your_label'].strip()) for r in done if r not in agree)
+    res = {'n_checked': len(done), 'n_agree': len(agree), 'agreement': len(agree) / len(done),
+           'pass_90': len(agree) / len(done) >= 0.9, 'disagreements': {f'{k[0]} -> {k[1]}': v for k, v in wrong.items()}}
+    json.dump(res, open('results/C2/handcheck_agreement.json', 'w'), indent=1)
+    print(json.dumps(res, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('stage', choices=['filter', 'extract', 'label', 'handcheck', 'summary'])
+    ap.add_argument('stage', choices=['filter', 'extract', 'label', 'handcheck', 'summary', 'agreement'])
     ap.add_argument('--messages', default='data/tables/messages.jsonl')
     ap.add_argument('--games', default='data/games')
     ap.add_argument('--exclude-games', action='append', default=['results/A3/pilot_games.txt'])
@@ -265,7 +280,7 @@ def main():
     a = ap.parse_args()
     start_run(a)
     {'filter': stage_filter, 'extract': stage_extract, 'label': stage_label, 'handcheck': stage_handcheck,
-     'summary': stage_summary}[a.stage](a)
+     'summary': stage_summary, 'agreement': stage_agreement}[a.stage](a)
 
 
 if __name__ == '__main__':

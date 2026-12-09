@@ -1,7 +1,7 @@
 # Pod 1 progress (Parts A and C), closed Tue 8 Dec 2026, about 20:15 UTC
 
 Pod 1 = RunPod A40 (46 GB), network volume at `/workspace` (repo, `.venv`, model cache `/workspace/hf`, `data/`).
-Part B runs on pod 2 (see `axis/` and its own notes). Numbers for the report: `REPORT_POINTERS.md` (every cell has
+Part B ran on pod 2: see `POD2_PROGRESS.md`. Numbers for the report: `REPORT_POINTERS.md` (every cell has
 value, CI, n, source file, caveat). Each finished experiment has `results/<experiment>/summary.md`.
 How to rerun anything: `README.md`, "Pod 1 run order".
 
@@ -109,7 +109,8 @@ Step 3. Optional ([if time], only if Saumya asks; new runs stop Wed 9 Dec 6 pm):
 - A4 step 6: recovery after the evil whisperer is executed (CPU, uses data/A4/proj_layers.jsonl).
 - C3b: group-level detection (CPU). C2 step 4: cross-check good bluffs against the repo's good-lies.json.
 
-Step 4. When Part B results arrive from pod 2: `git pull`; check the B rows in REPORT_POINTERS are filled.
+Step 4. Part B: pod 2 finished B0-B5 and closed out (commit 0f64f7c). Its status, decisions and open Part B
+decisions for Saumya are in `POD2_PROGRESS.md`; its rows are in REPORT_POINTERS. Read that file alongside this one.
 
 Step 5. Thursday: Saumya writes the report. Claude Code does not write report text (CLAUDE.md); it only keeps
 REPORT_POINTERS.md current. Before the report: check the GitHub repo's visibility (REPO_URL caveat).

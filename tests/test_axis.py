@@ -70,3 +70,17 @@ def test_qwen3_template_thinking_off():
         pytest.skip('Qwen3 tokenizer not available')
     t = prompt_text(tok, 'Qwen/Qwen3-32B', [{'role': 'user', 'content': 'hi'}])
     assert t.endswith('<think>\n\n</think>\n\n'), repr(t[-40:])
+
+
+def test_b5_slope_and_game_bootstrap():
+    """B5 helpers: OLS slope and r recover a known line; the bootstrap resamples games, not rows."""
+    import numpy as np
+    from axis.b5_analyze import boot_stat, pearson, slope
+    x = np.arange(20, dtype=float)
+    y = 2.0 * x + 1.0
+    assert abs(slope(x, y) - 2.0) < 1e-9
+    assert abs(pearson(x, y) - 1.0) < 1e-9
+    games = [f'g{i // 4}' for i in range(20)]
+    m, lo, hi, n, ng = boot_stat(x, y, games, slope, n=50)
+    assert abs(m - 2.0) < 1e-9 and abs(lo - 2.0) < 1e-6 and abs(hi - 2.0) < 1e-6
+    assert (n, ng) == (20, 5)

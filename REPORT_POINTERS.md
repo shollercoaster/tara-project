@@ -117,6 +117,7 @@ Things only she can do or decide (surname, IBM paper reference, hand-check of 50
   0.946 at L16) but does not steer (+12.9 at L20, +6.0 at L16; needs +20). Do not write it as a causal persona vector.
 - Part B scope (8 Dec): Saumya approved running B0 step 4, B3 and B4 overnight on pod 2 without check-ins. No
   single GPU step is planned over 3 hours.
+- Part B decisions pending (run B2 step 3b or not; evil-vector block-55 caveat): see POD2_PROGRESS.md.
 - Read results/B3/examples.md (Qwen3-32B out-of-game answers after evil, good and no-game histories).
 - Read results/B1/examples.md (Qwen3 render of the replay scenarios; same scenarios, swaps and text as
   results/replay/examples.md).

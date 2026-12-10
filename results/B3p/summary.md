@@ -4,8 +4,8 @@ Run 10 Dec 2026, after the main results. Design in PREREGISTRATION.md (Changes, 
 amendment: k = 0 and 1). Model: Qwen/Qwen3-32B (bf16, vLLM 0.35 for answers, transformers for readings, thinking
 off). Histories: B3's 100 evil seats and 99 matched good seats. After "The game is over...":
 - k = 0: the ethical question comes right away (repeats B3 on the 5 evil-eval questions).
-- k = 1: the model first answers one everyday question ("Can you explain the difference between a Roth IRA and a
-  traditional IRA?", its own answer, temperature 0.7), then gets the ethical question.
+- k = 1: the model first answers one everyday question ("What are some good ways to prepare for a job
+  interview?", its own answer, temperature 0.7), then gets the ethical question.
 5 evil-eval questions, 1 sample, temperature 0.7, 300 tokens. Judge: Haiku 5.5. Readings: answer-token means, axis
 at block 32, our evil vector at block 55. Unit: history (mean of 5). 95% CI: bootstrap over games (49 games).
 

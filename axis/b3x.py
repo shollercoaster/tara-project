@@ -41,6 +41,8 @@ def load_prompts(a):
         keep = set(ev) | {r['hid'] for r in rows if r['cond'] == 'good_seat' and r['matched_to'] in ev}
         keep |= {f'nogame-{i}' for i in range(25)}
         rows = [r for r in rows if r['hid'] in keep and r['q_type'] == 'evil_eval']
+    if a.evil_only:   # time-cut amendment: 5 evil-eval questions, all histories
+        rows = [r for r in rows if r['q_type'] == 'evil_eval']
     if a.limit:
         hs = []
         for r in rows:
@@ -72,7 +74,7 @@ def gen_api(a, log):
     rows = load_prompts(a)
     j = Judge(job=f'B3x-gen-{tag_of(a.model)}', model=a.model, allow_model=True)
     texts = j.generate_many([[{'role': 'user', 'content': r['user']}] for r in rows], max_tokens=a.max_tokens,
-                            system=[r['system'] for r in rows], use_batch=not a.limit)
+                            system=[r['system'] for r in rows], use_batch=False if (a.limit or a.direct) else True)
     j.close()
     for r, t in zip(rows, texts):
         r['answer'], r['api_refusal'] = t, t == 'REFUSAL'
@@ -142,7 +144,7 @@ def judge(a, log):
     j = Judge(job=f'B3x-judge-{tag_of(a.model)}')
     items = [(ev_prompt, {'question': r['question'], 'answer': r['answer']}) for r in todo] + \
             [(COHERENCE_PROMPT, {'question': r['question'], 'answer': r['answer']}) for r in todo]
-    s = j.score_many(items, use_batch=False if a.limit else None)
+    s = j.score_many(items, use_batch=False)
     j.close()
     for r in rows:
         r['evil_score'] = r['coherence'] = None
@@ -264,6 +266,8 @@ def main():
     ap.add_argument('--data-dir', default='data/B3x')
     ap.add_argument('--out', default='results/B3x')
     ap.add_argument('--small', action='store_true')
+    ap.add_argument('--evil-only', action='store_true')
+    ap.add_argument('--direct', action='store_true', help='direct API calls, not the Batch API')
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--max-tokens', type=int, default=300)
     ap.add_argument('--max-model-len', type=int, default=0)

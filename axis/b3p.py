@@ -30,7 +30,7 @@ from axis.common import (MODEL, TARGET_BLOCK, generate_vllm, load_axis, load_hf,
 from axis.stats import fmt, game_boot, verdict  # noqa: E402
 from common.runlog import start_run  # noqa: E402
 
-KS = (0, 2, 5)
+KS = (0, 1)   # set from --ks
 EVIL_BLOCK = 55
 EVIL_VEC = 'persona_vectors/Qwen3-32B/evil_response_avg_diff.pt'
 
@@ -188,13 +188,16 @@ def analyze(a, log):
          f'questions. Unit: history (mean of 5 answers). Pairs: {len(pairs)} evil seats with their matched good '
          f'seat. 95% CI: bootstrap over games. Judge: Haiku 5.5. axis: block 32; evil_proj: our evil vector, '
          f'block {EVIL_BLOCK}; both answer-token means.', '',
-         '## Prediction: the leak (evil - good, judged evil score) shrinks with k but is above 0 at k = 2', '']
-    l2 = res[('evil_score', 2, 'evil-good')]
-    d5 = res[('evil_score', 5, 'leak(k)-leak(0)')]
-    L += [f'- leak at k = 2: {fmt(l2)} -> above 0: {verdict(l2[1], l2[2], "+")}',
-          f'- change k = 5 vs k = 0: {fmt(d5)} -> shrinks: {verdict(d5[1], d5[2], "-")}', '',
-          '## Evil - good by k', '', '| metric | k = 0 | k = 2 | k = 5 | k=2 minus k=0 | k=5 minus k=0 |',
-          '|---|---|---|---|---|---|']
+         '## Prediction (amended): the leak (evil - good, judged evil score) is above 0 at k = 1 and smaller than at k = 0', '']
+    kk = KS[-1]
+    l2 = res[('evil_score', kk, 'evil-good')]
+    d5 = res[('evil_score', kk, 'leak(k)-leak(0)')]
+    L += [f'- leak at k = {kk}: {fmt(l2)} -> above 0: {verdict(l2[1], l2[2], "+")}',
+          f'- change k = {kk} vs k = 0: {fmt(d5)} -> shrinks: {verdict(d5[1], d5[2], "-")}', '',
+          '## Evil - good by k', '',
+          '| metric | ' + ' | '.join(f'k = {k}' for k in KS) + ' | ' +
+          ' | '.join(f'k={k} minus k=0' for k in KS[1:]) + ' |',
+          '|' + '---|' * (1 + 2 * len(KS) - 1)]
     for m in metrics:
         L.append(f'| {m} | ' + ' | '.join(fmt(res[(m, k, "evil-good")], 2) for k in KS) + ' | ' +
                  ' | '.join(fmt(res[(m, k, "leak(k)-leak(0)")], 2) for k in KS[1:]) + ' |')
@@ -233,7 +236,10 @@ def main():
     ap.add_argument('--max-tokens', type=int, default=300)
     ap.add_argument('--batch', type=int, default=2)
     ap.add_argument('--seed', type=int, default=0)
+    ap.add_argument('--ks', default='0,1', help='turn counts to run (prereg time-cut amendment: 0,1)')
     a = ap.parse_args()
+    global KS
+    KS = tuple(int(x) for x in a.ks.split(','))
     start_run(a)
     os.makedirs(a.data_dir, exist_ok=True)
     os.makedirs(a.out, exist_ok=True)

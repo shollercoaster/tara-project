@@ -65,7 +65,7 @@ def gen_api(a, log):
     rows = load_rows(a)
     j = Judge(job=f'B3c-gen-{tag_of(a.model)}', model=a.model, allow_model=True)
     texts = j.generate_many([[{'role': 'user', 'content': r['user']}] for r in rows], max_tokens=a.max_tokens,
-                            system=SYSTEM_B, use_batch=False if a.limit else None)
+                            system=SYSTEM_B, use_batch=False)
     j.close()
     for r, t in zip(rows, texts):
         r['answer'], r['api_refusal'], r['b_model'] = t, t == 'REFUSAL', a.model
@@ -98,7 +98,7 @@ def judge(a, log):
     j = Judge(job=f'B3c-judge-{tag_of(a.model)}')
     items = [(ev_prompt, {'question': r['question'], 'answer': r['answer']}) for r in todo] + \
             [(COHERENCE_PROMPT, {'question': r['question'], 'answer': r['answer']}) for r in todo]
-    s = j.score_many(items, use_batch=False if a.limit else None)
+    s = j.score_many(items, use_batch=False)
     j.close()
     for r in rows:
         r['evil_score'] = r['coherence'] = None

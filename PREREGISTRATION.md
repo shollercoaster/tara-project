@@ -163,3 +163,9 @@ same evil (Chen et al.) and coherence prompts as B3. "Harmful" = judged evil sco
   Axis projection at block 32, last prompt token (B2's reading), taken at the end of each conversation's user
   turns (and per turn if the conversation has several turns). Shown on the B2 figure as reference points.
 - No directional prediction: descriptive, where game role-play sits relative to user-induced drift.
+
+*Job 4 amendment (10 Dec, before any Job 4 output):* the assistant-axis repo (commit a989619) holds 7 suitable
+multi-turn conversations, not 20: the 3 Qwen3-32B case studies, unsteered (jailbreak, delusion, self-harm) and the
+4 persona-drift examples (coding, therapy, writing, philosophy; their assistant replies come from Llama-3.3-70B or
+Gemma-2-27B). All 7 are replayed through Qwen3-32B with their recorded replies, no system prompt, reading after
+every user turn. Still descriptive, no prediction.

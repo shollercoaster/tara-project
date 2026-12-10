@@ -1,13 +1,20 @@
-# Tonight (10 Dec): status. NO RESULTS. All jobs would be EXPLORATORY.
+# Tonight (10 Dec, run 22:45 IST to ~01:15 IST): EXPLORATORY follow-ups to Part B
 
-- What ran: pod setup only (fresh pod). Code for all 4 jobs is written and compiles; none has run, not even the
-  `--limit 5` tests. Details and timings: `results/TONIGHT_decisions.md`.
-- What failed: PyPI installs were slow (~1 h for vLLM), then the agent session sat idle from about 19:20 to 22:30
-  IST without being resumed, past the 9 pm GPU cut-off and the 9:30 pm deadline. So: no B3x, B3p, B3c or B2 step 3b
-  numbers, no figures, no new REPORT_POINTERS rows, no slide bullets (nothing to base them on).
-- Ready to run (pod is set up, weights in /dev/shm and /workspace/hf):
-  - Job 1a `axis/b3x.py` (Sonnet 5.5, Batch API, est. about $11 for the full set), 1b phi-4 and OLMo-2-13B (vLLM).
-  - Job 2 `axis/b3p.py` (Qwen3-32B, k = 0/2/5, about 1 GPU hour), Job 3 `axis/b3c.py` (needs Job 2 k = 0).
-  - Job 4 `axis/b2_drift.py`: the repo has 7 suitable conversations, not 20 (prereg amended, 447ffc0).
-- Prereg for all 4 jobs committed before any output: 6d7b69f, 447ffc0.
-- Gated families (Llama, Gemma, Mistral) need an HF_TOKEN; none is set.
+Status as of 00:20 IST. Details: progress_extended_tasks.md, results/TONIGHT_decisions.md.
+
+| job | status | key number [95% CI, bootstrap over games] |
+|---|---|---|
+| 1 B3x, leak in other families (1a Sonnet + 1c HF) | done | evil - good: Gemma-3-27B +19.7 [15.5, 23.8]; Llama-3.3-70B +10.0 [8.3, 11.7]; Qwen3-32B +5.1 [3.2, 6.7] (B3 +6.5); DeepSeek-V3 +1.4 [0.9, 2.0]; Sonnet 5.5 +0.15 [0.07, 0.22]; Mistral-Large-4 +0.04 [-0.14, 0.21] |
+| 2 B3p, does the leak fade (k = 0 vs 1) | answers done; readings and judging running | pending |
+| 4 B2 step 3b, paper drift conversations | queued on GPU | pending |
+| 3b B3c via HF agents (Llama, Gemma, Qwen) | answers generating | pending |
+| 3 B3c via Haiku/Sonnet agents | queued | pending |
+| 1b phi-4/OLMo on pod | dropped (time) | - |
+
+What failed: the 6 to 9:30 pm window was missed (slow installs, session idle); Anthropic credit ran out at 23:00
+(restored 23:30); Qwen3/Mistral via HF first returned empty answers (reasoning ate the token cap), rerun.
+
+Suggested slide bullets:
+- Playing the villain leaks into later ethical answers in most model families we tried, not just Qwen: Gemma
+  +19.7 [15.5, 23.8], Llama +10.0 [8.3, 11.7] points on a 0-100 evil scale (exploratory).
+- The frontier model barely leaks: Claude Sonnet 5.5 +0.15 [0.07, 0.22], with 0 of 500 harmful answers (exploratory).

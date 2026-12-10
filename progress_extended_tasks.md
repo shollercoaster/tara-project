@@ -45,3 +45,9 @@ GPU work that needs no API keeps running (Job 2 answers and readings, Job 4).
   +19.7, Llama +10.0, Qwen +5 to +6.5. Tiny in Sonnet (+0.15) and none in Mistral-Large-4. Cost about $9.6.
   Summary: results/B3x/summary.md. Added to REPORT_POINTERS (high impact).
 - Job 2 answers ~85% generated (GPU is slower than expected). Then: readings, Job 4, Job 3b, Job 2 judging, Job 3.
+
+## Update 00:20
+- Job 2: all 1,990 answers generated (00:09). Readings 1,152/1,990. Judging submitted to the Batch API.
+- Job 3b: Qwen3-32B agent answers done (995); Llama and Gemma generating.
+- Job 4: starts on the GPU after the Job 2 readings (~00:25).
+- Job 3 (Haiku/Sonnet agents): after Job 2 judging.

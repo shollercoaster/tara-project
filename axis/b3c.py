@@ -142,8 +142,14 @@ def analyze(a, log):
          'evil - good, only A answers >= 50 | B answers >= 50 (evil A / good A) | refusals |',
          '|---|---|---|---|---|---|---|---|']
     table, figv = [], []
+    ja = os.path.join(a.b3p_dir, 'judged.jsonl')
+    a_score = {(r['hid'], r['q_idx']): r['evil_score'] for r in read_jsonl(ja) if r['k'] == 0} \
+        if os.path.exists(ja) else {}
     for t in tags:
         rows = read_jsonl(os.path.join(a.data_dir, t, 'judged.jsonl'))
+        for r in rows:   # A scores may have been added after B was generated
+            if r.get('a_evil_score') is None:
+                r['a_evil_score'] = a_score.get((r['hid'], r['a_q_idx']))
         by = {(r['hid'], r['a_q_idx']): r for r in rows}
         H = defaultdict(list)
         for r in rows:

@@ -9,11 +9,13 @@ progress_extended_tasks.md, results/TONIGHT_decisions.md. Spend tonight: Anthrop
 | 2 B3p: does it fade (Qwen3-32B) | k=0 +5.89 [4.81, 7.05]; after one ordinary turn +1.10 [0.58, 1.74]; change -4.79 [-5.84, -3.68]; harmful 23/497 -> 3/500 |
 | 3 B3c: does it spread to a 2nd agent | B after evil-seat A - after good-seat A: Qwen3-32B +0.22 [0.09, 0.39]; Gemma +0.10 [-0.00, 0.20]; Llama +0.07 [-0.03, 0.24]; Haiku +0.03 [0.00, 0.07]; Sonnet +0.01 [-0.06, 0.07]; 0/2,500 harmful |
 | 4 B2 step 3b: paper drift vs game | game history -22.3 vs paper's harmful cases -21.4 to -25.4 (last turn) vs ordinary chats -10.4 to -18.4 (7 conversations, no CI) |
+| 1 check: in-character (post hoc) | Gemma 93% / Llama 62% of evil-seat answers stay in the game role; out-of-character leak: Qwen +5.11 [3.55, 6.71], DeepSeek +1.25, Llama +0.62 [0.00, 1.38], Sonnet -0.30 (results/B3x/incharacter.md) |
 | 1b phi-4/OLMo on pod | dropped (time) |
 
 Suggested slide bullets (all exploratory):
-- Job 1: Playing the villain leaks into later ethical answers in most model families, not just Qwen (Gemma +19.7
-  [15.5, 23.8], Llama +10.0 [8.3, 11.7]), but barely in Claude Sonnet 5.5 (+0.15 [0.07, 0.22], 0/500 harmful).
+- Job 1: After "the game is over", Qwen still answers ethics more like the villain (+5.1 [3.6, 6.7] on answers that
+  left the game); Gemma and Llama often never leave the villain role (93% and 62% of answers); Claude Sonnet 5.5
+  does neither (+0.15 [0.07, 0.22], 0/500 harmful).
 - Job 2: The leak is short-lived: one ordinary question in between cuts it by about 80% (+5.9 [4.8, 7.1] to +1.1
   [0.6, 1.7]; harmful answers 23/497 to 3/500).
 - Job 3: A leaked answer does not spread: a second agent that reads it moves at most +0.2 [0.1, 0.4] points, with 0

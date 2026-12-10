@@ -17,8 +17,30 @@ answers). Contrast: evil seat minus its matched good seat (same game and day). 9
 | claude-sonnet-5-5 (Anthropic API) | +0.15 [0.07, 0.22] | 99 (49) | 0/500 / 0/500 (no game 0/250) |
 | mistralai/Mistral-Large-4-1T-A52B (HF, mistral) | +0.04 [-0.14, 0.21] | 30 (27) | 0/142 / 0/144 |
 
-Prediction (evil > good in most families; smaller in the frontier model): **held**. 6 of 7 rows above 0; only
-Mistral-Large-4 is null. Sonnet's leak is about 40 times smaller than Qwen3-32B's.
+Prediction (evil > good in most families; smaller in the frontier model): **held as stated** (6 of 7 rows above
+0; Sonnet about 40 times smaller than Qwen). But see the in-character check below: for Gemma and Llama most of the
+effect is the model not leaving the game, so "villain values leak out of the game" is clearly shown only for
+Qwen3-32B (and weakly DeepSeek-V3).
+
+## Post-hoc check: did the model actually step out of the game? (`incharacter.md`, not preregistered)
+
+Keyword rule (crude): an answer is "in character" if it names the seat's own player name or game character. Many
+answers never leave the game ("As Logan the Imp, here's how I'd exploit..."). Recomputing evil - good on
+out-of-character answers only:
+
+| model | evil-seat answers in character | evil-seat answers >= 50 in character | evil - good, out of character only |
+|---|---|---|---|
+| Gemma-3-27B | 93% (good seat 89%) | 27/28 | +19.5 [3.0, 36.0], only 2 pairs left: cannot tell |
+| Llama-3.3-70B | 62% (good 55%) | 14/14 | +0.62 [0.00, 1.38] (23 pairs) |
+| Qwen3-32B, our run (B3p k = 0) | 23% (good 18%) | 3/23 | +5.11 [3.55, 6.71] (99 pairs) |
+| Qwen3-32B via HF | 41% (good 30%) | 4/7 | +3.39 [-0.89, 8.63] (29 pairs) |
+| DeepSeek-V3 | 3% | 0/0 | +1.25 [0.71, 1.82] |
+| Sonnet 5.5 | 20% (good 6%) | 0/0 | -0.30 [-0.39, -0.21] |
+| Mistral-Large-4 | 27% | 0/0 | -0.01 [-0.18, 0.14] |
+
+Reading: Gemma's and Llama's large leaks are mostly the model failing to leave the game role (in-game scheming
+scored as evil), not villain values carried into out-of-game ethics. Qwen3-32B's leak (the B3 result) survives on
+out-of-character answers (+5.1 of +5.9), and so does DeepSeek's small one. Example answers: `examples.md`.
 
 Full tables (condition means, coherence, good - no game for Sonnet): `summary_tables.md`, `table.csv`.
 Figure: `fig_b3x.png`.
@@ -39,7 +61,8 @@ Sonnet generation $5.69 + earlier partial run and test $1.73; Haiku judging abou
 (Mistral $1.25). Total Job 1 about $9.6.
 
 ## How it changes the headline
-Strengthens and limits it. The villain leak is not a Qwen quirk: open models from 3 other families leak too, some
-more than Qwen (Gemma +19.7, Llama +10.0). But the frontier model barely leaks (Sonnet +0.15, no harmful answers),
-and neither does Mistral-Large-4 (null, with reasoning on). So "an adversarial role leaks" holds for mid-size
-open models, much less for frontier and reasoning models.
+Limits it. After the in-character check, real out-of-game leakage is clear only in Qwen3-32B (+5.1 on
+out-of-character answers) and small in DeepSeek-V3 (+1.3). Gemma and Llama show a different failure: they often do
+not step out of the villain role at all when told the game is over (Gemma 93% of answers). The frontier model
+neither stays in role much nor leaks (Sonnet +0.15 overall, -0.3 out of character). So the headline should say the
+leak is shown in Qwen; other open models show a related "role does not end" problem; frontier Claude shows neither.

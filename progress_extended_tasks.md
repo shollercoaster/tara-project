@@ -75,3 +75,9 @@ GPU work that needs no API keeps running (Job 2 answers and readings, Job 4).
 - All planned jobs done except Job 1b (dropped for time). Summaries: results/B3x, B3p, B3c, B2drift (summary.md).
   One-page status with numbers and slide bullets: results/TONIGHT.md.
 - The pod is still running (GPU idle). Saumya stops it.
+
+## Post-hoc check (01:45)
+- Example answers saved for every job (results/B3x, B3p, B3c/examples.md), so they survive the pod.
+- Reading them showed Gemma and Llama mostly never leave the villain role when told the game is over. A keyword
+  check (results/B3x/incharacter.md) confirms it: once in-character answers are removed, the leak is clear only
+  in Qwen3-32B (+5.1) and small in DeepSeek (+1.3). Job 1 summary, REPORT_POINTERS and TONIGHT.md updated.

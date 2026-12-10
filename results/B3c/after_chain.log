@@ -9,3 +9,16 @@ B3C_HF_GEN_DONE 18:53:18
 2026-12-10T19:07:13Z Qwen/Qwen3-32B:deepinfra: judged 995; cost $0.163
 2026-12-10T19:09:13Z Qwen/Qwen3-32B:deepinfra: judged 995; cost $0.001
 B3C_HF_DONE 19:09:46
+2026-12-10T19:11:48Z judged 1990; None: 3; cost $0.000
+B3P_JUDGE2_OK 19:11:49
+2026-12-10T19:12:34Z claude-sonnet-5-5: judged 1250; judge None (refusal/unparseable): 0; cost $0.000
+2026-12-10T19:13:32Z claude-sonnet-5-5: judged 1250; judge None (refusal/unparseable): 0; cost $0.000
+B3X_ALL_DONE 19:14:06
+2026-12-10T19:18:07Z claude-haiku-5-5: 995 B answers, 0 refusals; cost $0.191
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+2026-12-10T19:24:28Z meta-llama/Llama-3.3-70B-Instruct:deepinfra: judged 995; cost $0.000
+2026-12-10T19:25:18Z google/gemma-3-27b-it:deepinfra: judged 995; cost $0.000
+2026-12-10T19:26:16Z Qwen/Qwen3-32B:deepinfra: judged 995; cost $0.000
+B3C_ALL_DONE 19:26:50

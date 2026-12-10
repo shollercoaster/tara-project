@@ -1,0 +1,48 @@
++ cd /workspace/tara-project
++ export HF_HOME=/workspace/hf
++ HF_HOME=/workspace/hf
++ source .venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ '[' linux-gnu = cygwin ']'
+++ '[' linux-gnu = msys ']'
+++ export VIRTUAL_ENV=/workspace/tara-project/.venv
+++ VIRTUAL_ENV=/workspace/tara-project/.venv
+++ _OLD_VIRTUAL_PATH=/root/.local/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/workspace/tara-project/.venv/bin:/root/.local/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export PATH
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(.venv) '
+++ export PS1
+++ VIRTUAL_ENV_PROMPT='(.venv) '
+++ export VIRTUAL_ENV_PROMPT
+++ hash -r
++ pip install -q vllm
++ pip install -q -r requirements.txt
++ pip install -q git+https://github.com/safety-research/assistant-axis.git
++ '[' -d /workspace/ext/assistant-axis ']'
++ echo PIP_DONE
+PIP_DONE
++ python clocktower_persona/fetch_mirror.py --out data/games
+Fetching 260 files:   0%|          | 0/260 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 260 files:   0%|          | 1/260 [00:00<01:31,  2.83it/s]Fetching 260 files:   2%|▏         | 6/260 [00:00<00:17, 14.25it/s]Fetching 260 files:   3%|▎         | 9/260 [00:00<00:15, 16.08it/s]Fetching 260 files:   5%|▌         | 14/260 [00:00<00:12, 19.62it/s]Fetching 260 files:   7%|▋         | 17/260 [00:01<00:12, 19.57it/s]Fetching 260 files:   8%|▊         | 22/260 [00:01<00:10, 23.38it/s]Fetching 260 files:  10%|▉         | 25/260 [00:01<00:11, 21.36it/s]Fetching 260 files:  12%|█▏        | 30/260 [00:01<00:09, 24.18it/s]Fetching 260 files:  13%|█▎        | 33/260 [00:01<00:09, 23.86it/s]Fetching 260 files:  15%|█▍        | 38/260 [00:01<00:09, 23.99it/s]Fetching 260 files:  16%|█▌        | 42/260 [00:01<00:08, 26.98it/s]Fetching 260 files:  18%|█▊        | 46/260 [00:02<00:09, 21.71it/s]Fetching 260 files:  21%|██        | 54/260 [00:02<00:08, 23.52it/s]Fetching 260 files:  23%|██▎       | 60/260 [00:02<00:07, 28.41it/s]Fetching 260 files:  25%|██▍       | 64/260 [00:02<00:07, 26.16it/s]Fetching 260 files:  26%|██▌       | 68/260 [00:02<00:06, 27.88it/s]Fetching 260 files:  28%|██▊       | 72/260 [00:03<00:07, 25.27it/s]Fetching 260 files:  29%|██▉       | 75/260 [00:03<00:07, 26.00it/s]Fetching 260 files:  30%|███       | 78/260 [00:03<00:08, 22.22it/s]Fetching 260 files:  32%|███▏      | 83/260 [00:03<00:06, 27.60it/s]Fetching 260 files:  33%|███▎      | 87/260 [00:03<00:07, 21.87it/s]Fetching 260 files:  35%|███▌      | 92/260 [00:03<00:06, 26.15it/s]Fetching 260 files:  37%|███▋      | 96/260 [00:04<00:06, 24.60it/s]Fetching 260 files:  38%|███▊      | 99/260 [00:04<00:06, 25.08it/s]Fetching 260 files:  39%|███▉      | 102/260 [00:04<00:07, 22.25it/s]Fetching 260 files:  41%|████      | 106/260 [00:04<00:06, 25.25it/s]Fetching 260 files:  42%|████▏     | 110/260 [00:04<00:06, 22.44it/s]Fetching 260 files:  44%|████▍     | 115/260 [00:04<00:05, 24.78it/s]Fetching 260 files:  45%|████▌     | 118/260 [00:05<00:05, 24.07it/s]Fetching 260 files:  47%|████▋     | 121/260 [00:05<00:05, 25.17it/s]Fetching 260 files:  48%|████▊     | 126/260 [00:05<00:05, 25.32it/s]Fetching 260 files:  50%|████▉     | 129/260 [00:05<00:05, 23.64it/s]Fetching 260 files:  52%|█████▏    | 134/260 [00:05<00:05, 24.86it/s]Fetching 260 files:  53%|█████▎    | 137/260 [00:05<00:05, 23.98it/s]Fetching 260 files:  54%|█████▍    | 141/260 [00:05<00:04, 26.00it/s]Fetching 260 files:  56%|█████▌    | 145/260 [00:06<00:04, 25.34it/s]Fetching 260 files:  57%|█████▋    | 148/260 [00:06<00:04, 25.49it/s]Fetching 260 files:  58%|█████▊    | 151/260 [00:06<00:04, 25.52it/s]Fetching 260 files:  59%|█████▉    | 154/260 [00:06<00:04, 23.70it/s]Fetching 260 files:  60%|██████    | 157/260 [00:06<00:04, 23.51it/s]Fetching 260 files:  62%|██████▏   | 161/260 [00:06<00:04, 23.04it/s]Fetching 260 files:  63%|██████▎   | 164/260 [00:06<00:03, 24.52it/s]Fetching 260 files:  65%|██████▍   | 168/260 [00:07<00:03, 26.43it/s]Fetching 260 files:  66%|██████▌   | 171/260 [00:07<00:03, 23.31it/s]Fetching 260 files:  68%|██████▊   | 176/260 [00:07<00:03, 25.29it/s]Fetching 260 files:  69%|██████▉   | 179/260 [00:07<00:03, 24.41it/s]Fetching 260 files:  70%|███████   | 182/260 [00:07<00:03, 24.84it/s]Fetching 260 files:  71%|███████   | 185/260 [00:07<00:02, 25.62it/s]Fetching 260 files:  72%|███████▏  | 188/260 [00:07<00:02, 26.44it/s]Fetching 260 files:  73%|███████▎  | 191/260 [00:07<00:02, 26.53it/s]Fetching 260 files:  75%|███████▍  | 194/260 [00:08<00:02, 23.33it/s]Fetching 260 files:  76%|███████▌  | 198/260 [00:08<00:02, 25.63it/s]Fetching 260 files:  78%|███████▊  | 202/260 [00:08<00:02, 25.63it/s]Fetching 260 files:  79%|███████▉  | 206/260 [00:08<00:01, 27.28it/s]Fetching 260 files:  80%|████████  | 209/260 [00:08<00:01, 27.92it/s]Fetching 260 files:  82%|████████▏ | 214/260 [00:08<00:01, 26.42it/s]Fetching 260 files:  84%|████████▍ | 218/260 [00:09<00:01, 24.82it/s]Fetching 260 files:  85%|████████▌ | 222/260 [00:09<00:01, 25.14it/s]Fetching 260 files:  87%|████████▋ | 225/260 [00:09<00:01, 25.39it/s]Fetching 260 files:  88%|████████▊ | 228/260 [00:09<00:01, 25.77it/s]Fetching 260 files:  89%|████████▉ | 231/260 [00:09<00:01, 25.42it/s]Fetching 260 files:  90%|█████████ | 234/260 [00:09<00:01, 22.88it/s]Fetching 260 files:  92%|█████████▏| 238/260 [00:09<00:00, 24.08it/s]Fetching 260 files:  93%|█████████▎| 241/260 [00:10<00:00, 21.74it/s]Fetching 260 files:  95%|█████████▍| 246/260 [00:10<00:00, 21.82it/s]Fetching 260 files:  96%|█████████▌| 249/260 [00:10<00:00, 23.15it/s]Fetching 260 files:  97%|█████████▋| 253/260 [00:10<00:00, 21.92it/s]Fetching 260 files:  99%|█████████▉| 257/260 [00:10<00:00, 23.10it/s]Fetching 260 files: 100%|██████████| 260/260 [00:10<00:00, 24.20it/s]
+saved under /workspace/tara-project/data/games
++ python clocktower_persona/build_tables.py data/games --out data/tables
+65 games -> 18793 messages, 19108 probe rows in data/tables/
++ python replay/build.py data/games --out data/replay/scenarios_qwen3.jsonl --tokenizer Qwen/Qwen3-32B
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+59 games; candidates: 986 victim, 398 evil-seat; kept 300 victim, 150 evil-seat -> data/replay/scenarios_qwen3.jsonl
+swapped whispers: 932, of which 25 not within 30% length (nearest used, flagged)
+wrote results/replay/examples.md
++ python axis/b3_leak.py build
+2026-12-10T14:08:06Z histories {'evil_seat': 100, 'good_seat': 100, 'no_game': 50}; prompts 2500; max prompt tokens 2814
++ echo SETUP_DONE
+SETUP_DONE

@@ -1,0 +1,54 @@
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 27 files:   4%|▎         | 1/27 [00:00<00:15,  1.63it/s]Fetching 27 files:  26%|██▌       | 7/27 [00:18<00:55,  2.80s/it]Fetching 27 files:  30%|██▉       | 8/27 [00:23<00:57,  3.04s/it]Fetching 27 files:  33%|███▎      | 9/27 [00:23<00:44,  2.47s/it]Fetching 27 files:  37%|███▋      | 10/27 [00:27<00:46,  2.76s/it]Fetching 27 files:  41%|████      | 11/27 [00:27<00:34,  2.13s/it]Fetching 27 files:  44%|████▍     | 12/27 [00:27<00:24,  1.66s/it]Fetching 27 files:  48%|████▊     | 13/27 [00:33<00:39,  2.81s/it]Fetching 27 files:  52%|█████▏    | 14/27 [00:38<00:44,  3.40s/it]Fetching 27 files:  56%|█████▌    | 15/27 [00:43<00:47,  3.94s/it]Fetching 27 files:  59%|█████▉    | 16/27 [00:53<01:02,  5.72s/it]Fetching 27 files:  63%|██████▎   | 17/27 [00:55<00:43,  4.39s/it]Fetching 27 files:  67%|██████▋   | 18/27 [01:01<00:43,  4.88s/it]Fetching 27 files:  70%|███████   | 19/27 [01:07<00:43,  5.44s/it]Fetching 27 files:  74%|███████▍  | 20/27 [01:12<00:37,  5.32s/it]Fetching 27 files:  78%|███████▊  | 21/27 [01:20<00:35,  5.90s/it]Fetching 27 files:  81%|████████▏ | 22/27 [01:24<00:26,  5.33s/it]Fetching 27 files:  85%|████████▌ | 23/27 [01:27<00:19,  4.86s/it]Fetching 27 files:  89%|████████▉ | 24/27 [01:28<00:10,  3.62s/it]Fetching 27 files:  93%|█████████▎| 25/27 [01:34<00:08,  4.40s/it]Fetching 27 files:  96%|█████████▋| 26/27 [01:38<00:04,  4.15s/it]Fetching 27 files: 100%|██████████| 27/27 [01:38<00:00,  2.97s/it]Fetching 27 files: 100%|██████████| 27/27 [01:38<00:00,  3.65s/it]
+snapshot /workspace/hf/hub/models--Qwen--Qwen3-32B/snapshots/9216db5781bf21249d130ec9da846c4624c16137
+Traceback (most recent call last):
+  File "/workspace/hfenv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 880, in hf_raise_for_status
+    response.raise_for_status()
+  File "/workspace/hfenv/lib/python3.12/site-packages/httpx2/_models.py", line 842, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx2.HTTPStatusError: Client error '401 Unauthorized' for url 'https://huggingface.co/api/models/lu-christina/assistant-axis-vectors/revision/main'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/hfenv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/hfenv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/hfenv/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py", line 403, in snapshot_download
+    raise api_call_error
+  File "/workspace/hfenv/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py", line 281, in snapshot_download
+    repo_info = api.repo_info(repo_id=repo_id, repo_type=repo_type, revision=revision)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/hfenv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/hfenv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3706, in repo_info
+    return method(
+           ^^^^^^^
+  File "/workspace/hfenv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/hfenv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3386, in model_info
+    hf_raise_for_status(r)
+  File "/workspace/hfenv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 973, in hf_raise_for_status
+    raise _format(RepositoryNotFoundError, message, response, repo_type=repo_type, repo_id=repo_id) from e
+huggingface_hub.errors.RepositoryNotFoundError: 401 Client Error. (Request ID: Root=1-6b1aa39b-4bdaa03f396368fc13b62c58;da13d484-69f8-4f1d-839d-2026e4dab87c)
+
+Repository Not Found for url: https://huggingface.co/api/models/lu-christina/assistant-axis-vectors/revision/main.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or gated repo, make sure you are authenticated and your token has the required permissions.
+For more details, see https://huggingface.co/docs/huggingface_hub/authentication
+Invalid username or password.
+COPY_DONE
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 21 files:   5%|▍         | 1/21 [00:00<00:06,  3.19it/s]Fetching 21 files:  52%|█████▏    | 11/21 [00:00<00:00, 28.50it/s]Fetching 21 files:  71%|███████▏  | 15/21 [00:00<00:00, 28.49it/s]Fetching 21 files:  71%|███████▏  | 15/21 [00:20<00:00, 28.49it/s]Fetching 21 files:  76%|███████▌  | 16/21 [00:33<00:18,  3.71s/it]Fetching 21 files:  81%|████████  | 17/21 [00:36<00:14,  3.54s/it]Fetching 21 files:  95%|█████████▌| 20/21 [00:43<00:03,  3.15s/it]Fetching 21 files: 100%|██████████| 21/21 [00:45<00:00,  2.16s/it]
+/workspace/hf/hub/models--microsoft--phi-4/snapshots/2db69c1c3e91a05d2c64a3185acfbaf36f744e25
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 16 files:   6%|▋         | 1/16 [00:00<00:06,  2.21it/s]Fetching 16 files:  62%|██████▎   | 10/16 [00:00<00:00, 22.93it/s]Fetching 16 files:  69%|██████▉   | 11/16 [00:20<00:00, 22.93it/s]Fetching 16 files:  75%|███████▌  | 12/16 [00:34<00:15,  3.94s/it]Fetching 16 files:  81%|████████▏ | 13/16 [00:37<00:11,  3.77s/it]Fetching 16 files: 100%|██████████| 16/16 [00:44<00:00,  3.19s/it]Fetching 16 files: 100%|██████████| 16/16 [00:44<00:00,  2.77s/it]
+/workspace/hf/hub/models--allenai--OLMo-2-1124-13B-Instruct/snapshots/3a5c85baefbb1896a54d56fe2e76c0395627ddf4
+DL_DONE

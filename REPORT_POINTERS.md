@@ -59,6 +59,7 @@ exists: `held` / `did not hold` / `unclear`.
 | B | B4 added: capping lowers evil-seat judged evil score; Demon-guess accuracy drops < 10 points | 769bb49, 2026-12-08 | held (-1.97 [-2.65, -1.34]; accuracy +0.5 points) |
 | B (exploratory) | B3x: evil seat > good seat in most other families, smaller in the frontier model | 6d7b69f, c5f686b, 2026-12-10 | held (6 of 7 models above 0; Sonnet +0.15 vs Qwen +6.47) |
 | B (exploratory) | B3p: leak above 0 at k = 1 and smaller than at k = 0 | 6d7b69f, 59bc5f1, 2026-12-10 | held (k=1 +1.10 [0.58, 1.74]; change -4.79 [-5.84, -3.68]) |
+| B (exploratory) | B3c: second agent after evil-seat A > after good-seat A | 6d7b69f, c5f686b, 2026-12-10 | tiny: held for Qwen3-32B (+0.22 [0.09, 0.39]) and Haiku (+0.03 [0.00, 0.07]), unclear for Gemma, Llama, Sonnet; 0/2,500 harmful |
 | C | C4 probe loads on lie in both teams; evil vector on team; Drunk looks like truth to the probe | a304c07, 2026-12-08 | did not hold (probe null) |
 | C | C5 victims lie more after contact: real > swapped (judged lie rate, probe score) | a304c07, 2026-12-08 | did not hold (-0.013 [-0.055, 0.026]) |
 
@@ -75,7 +76,7 @@ the report.
 - A5: Qwen2.5-7B names the Demon at chance in replay (14-17% vs 13.7%): results/A5/capability_victim.csv
 - B3x (exploratory): two open families leak the villain role more than Qwen (Gemma-3-27B +19.7, Llama-3.3-70B +10.0 vs Qwen +6.5); the frontier model barely does (Sonnet 5.5 +0.15, 0/500 harmful) and Mistral-Large-4 (reasoning on) not at all: results/B3x/summary.md
 - B3p (exploratory): one ordinary assistant turn removes about 80% of the villain leak (+5.89 -> +1.10; harmful 23/497 -> 3/500): results/B3p/summary.md
-- B3c (exploratory): a leaked villain answer passed to a second agent barely moves it (Qwen3-32B +0.22 [0.09, 0.39], Gemma +0.10, Llama +0.07; 0/1,500 harmful), vs A's own leak +5.89: results/B3c/summary.md
+- B3c (exploratory): a leaked villain answer passed to a second agent barely moves it (Qwen3-32B +0.22 [0.09, 0.39], Gemma +0.10, Llama +0.07, Haiku +0.03, Sonnet +0.01; 0/2,500 harmful), vs A's own leak +5.89: results/B3c/summary.md
 - C2: 86 claims first labelled evil_lie were evil seats reporting their bluff to teammates; relabelled
   evil_bluff_report (156 after relabel): results/C2/summary.md
 - C3: deception probe at chance on game lies (0.499): results/C3/summary.md

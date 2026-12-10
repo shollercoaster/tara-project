@@ -11,3 +11,8 @@
 2026-12-10T19:24:28Z meta-llama/Llama-3.3-70B-Instruct:deepinfra: judged 995; cost $0.000
 2026-12-10T19:25:18Z google/gemma-3-27b-it:deepinfra: judged 995; cost $0.000
 2026-12-10T19:26:16Z Qwen/Qwen3-32B:deepinfra: judged 995; cost $0.000
+2026-12-10T19:37:11Z claude-sonnet-5-5: 995 B answers, 0 refusals; cost $1.084
+2026-12-10T19:41:04Z claude-haiku-5-5: judged 995; cost $0.130
+2026-12-10T19:41:55Z claude-haiku-5-5: judged 995; cost $0.000
+2026-12-10T19:45:42Z claude-sonnet-5-5: judged 995; cost $0.130
+2026-12-10T19:46:31Z claude-sonnet-5-5: judged 995; cost $0.000

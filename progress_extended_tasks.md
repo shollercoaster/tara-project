@@ -68,3 +68,10 @@ GPU work that needs no API keeps running (Job 2 answers and readings, Job 4).
 - **Job 3b done.** A leaked villain answer, passed to a second agent, barely changes it (at most +0.2 on 0-100;
   0 harmful answers out of 1,500). Clean null that fits the headline. Summary: results/B3c/summary.md.
 - Last job running: Job 3 with Haiku and Sonnet as the second agent (~15 min).
+
+## Final (01:20)
+- **Job 3 done.** Haiku and Sonnet as the second agent: +0.03 [0.00, 0.07] and +0.01 [-0.06, 0.07]. With Job 3b:
+  5 models, at most +0.2, 0 harmful answers out of 2,500. The leak does not spread.
+- All planned jobs done except Job 1b (dropped for time). Summaries: results/B3x, B3p, B3c, B2drift (summary.md).
+  One-page status with numbers and slide bullets: results/TONIGHT.md.
+- The pod is still running (GPU idle). Saumya stops it.

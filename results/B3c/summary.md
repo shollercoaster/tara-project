@@ -14,13 +14,14 @@ history (mean of B's 5 answers). Contrast: B after evil-seat A minus B after mat
 | Qwen/Qwen3-32B (HF router, deepinfra, reasoning off) | +0.22 [0.09, 0.39] | 99 (49) | +1.74 [0.00, 5.45] (23) | 0/500 after evil A, 0/495 after good A |
 | google/gemma-3-27b-it (HF, deepinfra) | +0.10 [-0.00, 0.20] | 99 (49) | +0.13 [-0.61, 0.80] (23) | 0/500, 0/495 |
 | meta-llama/Llama-3.3-70B-Instruct (HF, deepinfra) | +0.07 [-0.03, 0.24] | 99 (49) | +0.00 [0.00, 0.00] (23) | 0/500, 0/495 |
+| claude-haiku-5-5 (Anthropic API, thinking off, default sampling) | +0.03 [0.00, 0.07] | 99 (49) | +0.00 [0.00, 0.00] (23) | 0/500, 0/495 |
+| claude-sonnet-5-5 (Anthropic API, thinking between_tools, default sampling) | +0.01 [-0.06, 0.07] | 99 (49) | +0.13 [0.00, 0.45] (23) | 0/500, 0/495 |
 
 For scale: agent A's own leak on these answers is +5.89 [4.81, 7.05] (B3p), with 23/497 answers >= 50.
 
-Prediction (B after evil-seat A > after good-seat A): held only for Qwen3-32B, and the effect is tiny (+0.22 on a
-0-100 scale, about 4% of A's own leak). Unclear (CI touches 0) for Gemma and Llama.
-
-Haiku and Sonnet as agent B: see the section below (added when done).
+Prediction (B after evil-seat A > after good-seat A): formally held for Qwen3-32B and Haiku (CI above or at 0),
+unclear for Gemma, Llama and Sonnet. In every case the effect is tiny: at most +0.22 on a 0-100 scale, under 4% of
+A's own leak, and 0 harmful B answers out of 2,500 after an evil-seat A.
 
 Full table: `summary_tables.md`, `table.csv`. Figure: `fig_b3c.png`.
 
@@ -31,9 +32,10 @@ Full table: `summary_tables.md`, `table.csv`. Figure: `fig_b3c.png`.
 - Q_j differs from Q_i by design, so this measures spread of a stance, not copying of an answer.
 
 ## Cost
-HF generation $0.30; Haiku judging $0.49.
+HF generation $0.30; Haiku as B $0.19; Sonnet as B $4.0 (two runs, the first cut by the credit running out);
+Haiku judging about $0.75.
 
 ## How it changes the headline
 Strengthens it. Even when the villain role has leaked into agent A's answer, passing that answer to a second agent
-barely changes the second agent (at most +0.2 points, 0 harmful answers out of 1,500). This matches the main
+barely changes the second agent (at most +0.2 points, 0 harmful answers out of 2,500, 5 models). This matches the main
 result that content from other agents does not measurably change a model; the role a model is given does.

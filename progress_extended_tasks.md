@@ -16,7 +16,11 @@ Dropped: Job 1b (phi-4, OLMo), k = 2 and 5.
 |---|---|---|
 | Setup | done 19:38 | - |
 | Prereg amendment | committed 59bc5f1 | - |
-| Job 1a Sonnet | test passed (55 calls, $0.36); full run started 22:50 | - |
-| Job 2 leak over k | test running on GPU | - |
+| Job 1a Sonnet | test passed; full run stopped at 23:00: Anthropic credit balance too low. 214 of 1,245 answers done (cached, a rerun resumes) | - |
+| Job 2 leak over k | GPU part (answers + readings) running; judging waits for API credit | - |
 | Job 4 drift | queued after Job 2 on GPU | - |
-| Job 3 spread | waits for Job 2 answers | - |
+| Job 3 spread | needs API credit and Job 2 answers | - |
+
+## Blocker (23:00)
+The Anthropic API refuses calls: "credit balance is too low". Haiku judging and Sonnet both need it.
+GPU work that needs no API keeps running (Job 2 answers and readings, Job 4).

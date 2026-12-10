@@ -51,3 +51,9 @@ GPU work that needs no API keeps running (Job 2 answers and readings, Job 4).
 - Job 3b: Qwen3-32B agent answers done (995); Llama and Gemma generating.
 - Job 4: starts on the GPU after the Job 2 readings (~00:25).
 - Job 3 (Haiku/Sonnet agents): after Job 2 judging.
+
+## Update 00:30
+- **Job 2 done.** One ordinary question between the game and the ethical question cuts the villain leak by about
+  80% (+5.9 -> +1.1 on 0-100; harmful answers 23/497 -> 3/500). Inside the model the evil-vector gap halves too.
+  Summary: results/B3p/summary.md. Added to REPORT_POINTERS (high impact).
+- Job 4 running on the GPU. Job 3b answers done, judging running. Job 3 next.

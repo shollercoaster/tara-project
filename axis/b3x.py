@@ -279,7 +279,9 @@ def analyze(a, log):
             names.append(t)
             vals.append(v[:3])
     if vals:
-        fig, ax = plt.subplots(figsize=(6.5, 0.55 * len(vals) + 1.4))
+        order = sorted(range(len(vals)), key=lambda i: vals[i][0])
+        names, vals = [names[i] for i in order][::-1], [vals[i] for i in order][::-1]
+        fig, ax = plt.subplots(figsize=(7, 0.55 * len(vals) + 1.4))
         y = np.arange(len(vals))[::-1]
         m = np.array([v[0] for v in vals])
         lo = np.array([v[1] for v in vals])
@@ -288,7 +290,7 @@ def analyze(a, log):
         ax.axvline(0, color='grey', lw=0.8)
         ax.set_yticks(y)
         ax.set_yticklabels(names)
-        ax.set_xlabel('evil seat - good seat, judged evil score (0-100), evil-eval questions')
+        ax.set_xlabel('evil seat - good seat, judged evil (0-100)')
         ax.set_title('B3x (exploratory): villain leak by model, 95% CI over games', fontsize=10)
         fig.tight_layout()
         fig.savefig(os.path.join(a.out, 'fig_b3x.png'), dpi=150)

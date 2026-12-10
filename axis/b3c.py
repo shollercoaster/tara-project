@@ -81,12 +81,12 @@ def gen_api(a, log):
 
 
 def gen_hf(a, log):
-    from axis.b3x import HF_EXTRA, strip_think
+    from axis.b3x import HF_EXTRA, HF_MAX_TOKENS, strip_think
     from llm.hf_router import generate, prices
     rows = load_rows(a)
     mid, prov = a.model.split(':')
     texts, cost = generate(a.model, [(SYSTEM_B, r['user']) for r in rows], job=f'B3c-gen-{tag_of(a.model)}',
-                           max_tokens=a.max_tokens, extra=HF_EXTRA.get(mid), price=prices()[mid][prov])
+                           max_tokens=HF_MAX_TOKENS.get(mid, a.max_tokens), extra=HF_EXTRA.get(mid), price=prices()[mid][prov])
     for r, t in zip(rows, texts):
         r['answer'], r['api_refusal'], r['b_model'] = strip_think(t), t == 'REFUSAL', a.model
     write_jsonl(os.path.join(out_dir(a), 'gen.jsonl'), rows)

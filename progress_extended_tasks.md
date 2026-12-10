@@ -29,3 +29,13 @@ Dropped: Job 1b (phi-4, OLMo), k = 2 and 5.
 ## Blocker (23:00)
 The Anthropic API refuses calls: "credit balance is too low". Haiku judging and Sonnet both need it.
 GPU work that needs no API keeps running (Job 2 answers and readings, Job 4).
+
+## Update 23:35
+- Anthropic credit restored 23:30. Haiku rate limit (500K tokens/min) slows judging; jobs now judge one at a time.
+- Job 1c: Qwen3-32B and Mistral-Large-4 first came back empty (they reasoned until the token cap). Rerun with
+  reasoning off for Qwen; Mistral cannot turn reasoning off, so it runs at low reasoning with 1,200 tokens
+  (14/300 still empty, counted as missing). All 5 models now have answers; judging is running.
+- Job 1a (Sonnet): resumed, running next to the judging.
+- Job 2 (GPU): answer generation is slower than planned (about 1 answer per second); expected done ~23:55,
+  then readings (~20 min), then Job 4 (~15 min).
+- Job 3b: starts as soon as Job 2's answers exist.

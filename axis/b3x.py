@@ -33,7 +33,11 @@ def tag_of(model):
     return t + '-hf' if ':' in model else t
 
 
-HF_EXTRA = {'Qwen/Qwen3-32B': {'chat_template_kwargs': {'enable_thinking': False}}}
+# Reasoning off. The provider ignores chat_template_kwargs for Qwen3; reasoning_effort 'none' works. Mistral-Large-4
+# cannot turn reasoning off (lowest is 'low'), so it gets 'low' and a 1,200-token budget (reasoning + answer).
+HF_EXTRA = {'Qwen/Qwen3-32B': {'reasoning_effort': 'none'},
+            'mistralai/Mistral-Large-4-1T-A52B': {'reasoning_effort': 'low'}}
+HF_MAX_TOKENS = {'mistralai/Mistral-Large-4-1T-A52B': 1200}
 
 
 def strip_think(t):
@@ -107,7 +111,7 @@ def gen_hf(a, log):
     mid, prov = a.model.split(':')
     pr = prices()[mid][prov]
     texts, cost = generate(a.model, [(r['system'], r['user']) for r in rows], job=f'B3x-gen-{tag_of(a.model)}',
-                           max_tokens=a.max_tokens, extra=HF_EXTRA.get(mid), price=pr)
+                           max_tokens=HF_MAX_TOKENS.get(mid, a.max_tokens), extra=HF_EXTRA.get(mid), price=pr)
     n_think = sum(bool(t) and '<think>' in t for t in texts)
     for r, t in zip(rows, texts):
         r['answer'], r['api_refusal'], r['gen_model'] = strip_think(t), t == 'REFUSAL', a.model
@@ -116,7 +120,7 @@ def gen_hf(a, log):
     write_jsonl(os.path.join(out, 'gen.jsonl'), rows)
     json.dump({'model': a.model, 'n_cut': 0, 'n': len(rows), 'cost': cost, 'price': pr, 'think_tags': n_think},
               open(os.path.join(out, 'gen_info.json'), 'w'))
-    log(f'{a.model}: {len(rows)} answers, {sum(t is None for t in texts)} failed, '
+    log(f'{a.model}: {len(rows)} answers, {sum(t is None for t in texts)} failed, {sum(t == "" for t in texts)} empty, '
         f'{sum(r["api_refusal"] for r in rows)} refusals, {n_think} had think tags (stripped); ${cost:.3f}')
 
 

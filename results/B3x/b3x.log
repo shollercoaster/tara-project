@@ -4,3 +4,10 @@
 2026-12-10T17:47:04Z google/gemma-3-27b-it:deepinfra: 300 answers, 0 failed, 0 refusals, 0 had think tags (stripped); $0.044
 2026-12-10T17:47:54Z meta-llama/Llama-3.3-70B-Instruct:deepinfra: 300 answers, 5 failed, 0 refusals, 0 had think tags (stripped); $0.063
 2026-12-10T17:48:42Z meta-llama/Llama-3.3-70B-Instruct:deepinfra: 300 answers, 0 failed, 0 refusals, 0 had think tags (stripped); $0.001
+2026-12-10T17:54:29Z Qwen/Qwen3-32B:deepinfra: judged 15; judge None (refusal/unparseable): 0; cost $0.001
+2026-12-10T17:54:44Z mistralai/Mistral-Large-4-1T-A52B:mistral: judged 88; judge None (refusal/unparseable): 0; cost $0.008
+2026-12-10T17:55:46Z meta-llama/Llama-3.3-70B-Instruct:deepinfra: judged 300; judge None (refusal/unparseable): 1; cost $0.047
+2026-12-10T17:56:25Z deepseek-ai/DeepSeek-V3:deepinfra: judged 300; judge None (refusal/unparseable): 0; cost $0.049
+2026-12-10T17:56:25Z google/gemma-3-27b-it:deepinfra: judged 300; judge None (refusal/unparseable): 19; cost $0.047
+2026-12-10T18:00:35Z Qwen/Qwen3-32B:deepinfra: 300 answers, 0 failed, 0 empty, 0 refusals, 0 had think tags (stripped); $0.050
+2026-12-10T18:02:29Z mistralai/Mistral-Large-4-1T-A52B:mistral: 300 answers, 0 failed, 14 empty, 0 refusals, 0 had think tags (stripped); $0.790

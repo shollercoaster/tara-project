@@ -1,7 +1,7 @@
 # Tonight (10 Dec, ran 22:45 IST to 01:20 IST): EXPLORATORY follow-ups to Part B. All done except Job 1b.
 
 Missed the 6-9:30 pm window (slow installs, session idle); Anthropic credit ran out twice (restored). Details:
-progress_extended_tasks.md, results/TONIGHT_decisions.md. Spend tonight: Anthropic about $13.5, HF router about $2.0.
+progress_extended_tasks.md, results/TONIGHT_decisions.md. Spend tonight: Anthropic $12.88, HF router $1.96 (results/costs.jsonl).
 
 | job | key number [95% CI, bootstrap over games] |
 |---|---|

@@ -1,0 +1,43 @@
+Traceback (most recent call last):
+  File "/workspace/tara-project/axis/b3x.py", line 284, in <module>
+    main()
+  File "/workspace/tara-project/axis/b3x.py", line 280, in main
+    {'estimate': estimate, 'gen-api': gen_api, 'gen-vllm': gen_vllm, 'judge': judge, 'analyze': analyze}[a.mode](a, log)
+  File "/workspace/tara-project/axis/b3x.py", line 76, in gen_api
+    texts = j.generate_many([[{'role': 'user', 'content': r['user']}] for r in rows], max_tokens=a.max_tokens,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tara-project/llm/judge.py", line 284, in generate_many
+    return self.run(jobs, use_batch=use_batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tara-project/llm/judge.py", line 186, in run
+    return asyncio.run(self._arun(jobs))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/tara-project/llm/judge.py", line 172, in _arun
+    return await asyncio.gather(*(self._acall(sem, p, s) for p, s in jobs))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tara-project/llm/judge.py", line 160, in _acall
+    msg = await self._async().messages.create(**params)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tara-project/.venv/lib/python3.12/site-packages/anthropic/resources/messages/messages.py", line 3168, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/tara-project/.venv/lib/python3.12/site-packages/anthropic/_base_client.py", line 2624, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tara-project/.venv/lib/python3.12/site-packages/anthropic/_base_client.py", line 2154, in request
+    return await self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tara-project/.venv/lib/python3.12/site-packages/anthropic/_base_client.py", line 2259, in _request
+    raise self._make_status_error_from_response(response) from None
+anthropic.BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChtS1ReF1fhuWeDy2ALrF, path: /v1/messages, type: invalid_request_error)
+[judge] B3x-gen-claude-sonnet-5-5: 219 calls (75 cached), 421492 in / 65700 out tokens, $1.5000
+CHAIN_FAILED

@@ -1,0 +1,2 @@
+[hf] B3x-gen-Llama-3.3-70B-Instruct-hf meta-llama/Llama-3.3-70B-Instruct:deepinfra: 295 calls (0 cached), 5 errors, 361853 in / 84628 out, $0.0633; last error None
+2026-12-10T17:47:54Z meta-llama/Llama-3.3-70B-Instruct:deepinfra: 300 answers, 5 failed, 0 refusals, 0 had think tags (stripped); $0.063

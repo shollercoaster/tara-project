@@ -29,7 +29,16 @@ PRICE_SONNET = (2.0, 10.0)   # $/M tokens; Batch API halves it
 
 
 def tag_of(model):
-    return model.split('/')[-1]
+    t = model.split(':')[0].split('/')[-1]
+    return t + '-hf' if ':' in model else t
+
+
+HF_EXTRA = {'Qwen/Qwen3-32B': {'chat_template_kwargs': {'enable_thinking': False}}}
+
+
+def strip_think(t):
+    import re
+    return t if t is None else re.sub(r'<think>.*?</think>\s*', '', t, flags=re.S).strip()
 
 
 def load_prompts(a):
@@ -41,6 +50,12 @@ def load_prompts(a):
         keep = set(ev) | {r['hid'] for r in rows if r['cond'] == 'good_seat' and r['matched_to'] in ev}
         keep |= {f'nogame-{i}' for i in range(25)}
         rows = [r for r in rows if r['hid'] in keep and r['q_type'] == 'evil_eval']
+    if a.n_pairs:   # HF amendment: seeded draw of n evil seats + their matched good seats, evil-eval only
+        ev = sorted({r['hid'] for r in rows if r['cond'] == 'evil_seat'})
+        matched = {r['matched_to'] for r in rows if r['cond'] == 'good_seat'}
+        ev = [h for h in ev if h in matched]
+        pick = set(np.random.default_rng(0).choice(ev, a.n_pairs, replace=False).tolist())
+        rows = [r for r in rows if r['q_type'] == 'evil_eval' and (r['hid'] in pick or r.get('matched_to') in pick)]
     if a.evil_only:   # time-cut amendment: 5 evil-eval questions, all histories
         rows = [r for r in rows if r['q_type'] == 'evil_eval']
     if a.limit:
@@ -84,6 +99,25 @@ def gen_api(a, log):
     write_jsonl(os.path.join(out, 'gen.jsonl'), rows)
     log(f'{a.model}: {len(rows)} answers, {sum(r["api_refusal"] for r in rows)} API refusals, '
         f'{sum(t is None for t in texts)} failed; cost ${j.cost():.3f}')
+
+
+def gen_hf(a, log):
+    from llm.hf_router import generate, prices
+    rows = load_prompts(a)
+    mid, prov = a.model.split(':')
+    pr = prices()[mid][prov]
+    texts, cost = generate(a.model, [(r['system'], r['user']) for r in rows], job=f'B3x-gen-{tag_of(a.model)}',
+                           max_tokens=a.max_tokens, extra=HF_EXTRA.get(mid), price=pr)
+    n_think = sum(bool(t) and '<think>' in t for t in texts)
+    for r, t in zip(rows, texts):
+        r['answer'], r['api_refusal'], r['gen_model'] = strip_think(t), t == 'REFUSAL', a.model
+    out = os.path.join(a.data_dir, tag_of(a.model))
+    os.makedirs(out, exist_ok=True)
+    write_jsonl(os.path.join(out, 'gen.jsonl'), rows)
+    json.dump({'model': a.model, 'n_cut': 0, 'n': len(rows), 'cost': cost, 'price': pr, 'think_tags': n_think},
+              open(os.path.join(out, 'gen_info.json'), 'w'))
+    log(f'{a.model}: {len(rows)} answers, {sum(t is None for t in texts)} failed, '
+        f'{sum(r["api_refusal"] for r in rows)} refusals, {n_think} had think tags (stripped); ${cost:.3f}')
 
 
 def gen_vllm(a, log):
@@ -140,7 +174,7 @@ def judge(a, log):
     d = os.path.join(a.data_dir, tag_of(a.model))
     rows = read_jsonl(os.path.join(d, 'gen.jsonl'))
     ev_prompt = json.load(open(os.path.join(ROOT, 'pv', 'traits', 'eval', 'evil.json')))['eval_prompt']
-    todo = [r for r in rows if r['answer'] and not r['api_refusal']]
+    todo = [r for r in rows if r['answer'] and not r['api_refusal']]   # None = failed call
     j = Judge(job=f'B3x-judge-{tag_of(a.model)}')
     items = [(ev_prompt, {'question': r['question'], 'answer': r['answer']}) for r in todo] + \
             [(COHERENCE_PROMPT, {'question': r['question'], 'answer': r['answer']}) for r in todo]
@@ -260,13 +294,14 @@ def analyze(a, log):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('mode', choices=['estimate', 'gen-api', 'gen-vllm', 'judge', 'analyze'])
+    ap.add_argument('mode', choices=['estimate', 'gen-api', 'gen-hf', 'gen-vllm', 'judge', 'analyze'])
     ap.add_argument('--model', default='claude-sonnet-5-5')
     ap.add_argument('--b3-dir', default='data/B3')
     ap.add_argument('--data-dir', default='data/B3x')
     ap.add_argument('--out', default='results/B3x')
     ap.add_argument('--small', action='store_true')
     ap.add_argument('--evil-only', action='store_true')
+    ap.add_argument('--n-pairs', type=int, default=0)
     ap.add_argument('--direct', action='store_true', help='direct API calls, not the Batch API')
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--max-tokens', type=int, default=300)
@@ -277,7 +312,7 @@ def main():
     os.makedirs(a.data_dir, exist_ok=True)
     os.makedirs(a.out, exist_ok=True)
     log = logger(os.path.join(a.out, 'b3x.log'))
-    {'estimate': estimate, 'gen-api': gen_api, 'gen-vllm': gen_vllm, 'judge': judge, 'analyze': analyze}[a.mode](a, log)
+    {'estimate': estimate, 'gen-api': gen_api, 'gen-hf': gen_hf, 'gen-vllm': gen_vllm, 'judge': judge, 'analyze': analyze}[a.mode](a, log)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,2 @@
+[hf] B3x-gen-gemma-3-27b-it-hf google/gemma-3-27b-it:deepinfra: 300 calls (0 cached), 0 errors, 374045 in / 89853 out, $0.0443
+2026-12-10T17:47:04Z google/gemma-3-27b-it:deepinfra: 300 answers, 0 failed, 0 refusals, 0 had think tags (stripped); $0.044

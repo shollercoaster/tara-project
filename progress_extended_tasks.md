@@ -21,6 +21,11 @@ Dropped: Job 1b (phi-4, OLMo), k = 2 and 5.
 | Job 4 drift | queued after Job 2 on GPU | - |
 | Job 3 spread | needs API credit and Job 2 answers | - |
 
+## Added 23:25: Jobs 1c and 3b via Hugging Face (other model families)
+- Job 1c answers done 23:18 for Llama-3.3-70B, DeepSeek-V3, Gemma-3-27B, Mistral-Large-4, Qwen3-32B
+  (30 evil + 30 good seats x 5 ethical questions = 300 each). Cost $0.81. Not scored yet: Haiku needs API credit.
+- Job 3b waits for Job 2's answers (GPU, about 10 min).
+
 ## Blocker (23:00)
 The Anthropic API refuses calls: "credit balance is too low". Haiku judging and Sonnet both need it.
 GPU work that needs no API keeps running (Job 2 answers and readings, Job 4).

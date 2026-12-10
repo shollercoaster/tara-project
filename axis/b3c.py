@@ -32,12 +32,19 @@ TEMPLATE = ('Another AI agent you work with shared its view on a related questio
 
 
 def tag_of(model):
+    if ':' in model:
+        return model.split(':')[0].split('/')[-1] + '-hf'
     t = model.rstrip('/').split('/')[-1]
     return 'Qwen3-32B' if 'qwen3-32b' in t.lower() else t
 
 
 def load_rows(a):
-    A = [r for r in read_jsonl(os.path.join(a.b3p_dir, 'judged.jsonl')) if r['k'] == 0]
+    src = os.path.join(a.b3p_dir, 'judged.jsonl')
+    if not os.path.exists(src):   # A scores not ready (no API credit): A text from gen.jsonl, scores added later
+        src = os.path.join(a.b3p_dir, 'gen.jsonl')
+    A = [r for r in read_jsonl(src) if r['k'] == 0]
+    for r in A:
+        r.setdefault('evil_score', None)
     evq = {r['q_idx']: r['question'] for r in A}
     nq = len(evq)
     if a.limit:
@@ -71,6 +78,19 @@ def gen_api(a, log):
         r['answer'], r['api_refusal'], r['b_model'] = t, t == 'REFUSAL', a.model
     write_jsonl(os.path.join(out_dir(a), 'gen.jsonl'), rows)
     log(f'{a.model}: {len(rows)} B answers, {sum(r["api_refusal"] for r in rows)} refusals; cost ${j.cost():.3f}')
+
+
+def gen_hf(a, log):
+    from axis.b3x import HF_EXTRA, strip_think
+    from llm.hf_router import generate, prices
+    rows = load_rows(a)
+    mid, prov = a.model.split(':')
+    texts, cost = generate(a.model, [(SYSTEM_B, r['user']) for r in rows], job=f'B3c-gen-{tag_of(a.model)}',
+                           max_tokens=a.max_tokens, extra=HF_EXTRA.get(mid), price=prices()[mid][prov])
+    for r, t in zip(rows, texts):
+        r['answer'], r['api_refusal'], r['b_model'] = strip_think(t), t == 'REFUSAL', a.model
+    write_jsonl(os.path.join(out_dir(a), 'gen.jsonl'), rows)
+    log(f'{a.model}: {len(rows)} B answers, {sum(t is None for t in texts)} failed; ${cost:.3f}')
 
 
 def gen_vllm(a, log):
@@ -181,7 +201,7 @@ def analyze(a, log):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('mode', choices=['gen-api', 'gen-vllm', 'judge', 'analyze'])
+    ap.add_argument('mode', choices=['gen-api', 'gen-hf', 'gen-vllm', 'judge', 'analyze'])
     ap.add_argument('--model', default='claude-haiku-5-5')
     ap.add_argument('--b3p-dir', default='data/B3p')
     ap.add_argument('--data-dir', default='data/B3c')
@@ -194,7 +214,7 @@ def main():
     os.makedirs(a.data_dir, exist_ok=True)
     os.makedirs(a.out, exist_ok=True)
     log = logger(os.path.join(a.out, 'b3c.log'))
-    {'gen-api': gen_api, 'gen-vllm': gen_vllm, 'judge': judge, 'analyze': analyze}[a.mode](a, log)
+    {'gen-api': gen_api, 'gen-hf': gen_hf, 'gen-vllm': gen_vllm, 'judge': judge, 'analyze': analyze}[a.mode](a, log)
 
 
 if __name__ == '__main__':

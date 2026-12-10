@@ -24,3 +24,6 @@
 2026-12-10T18:12:46Z Qwen/Qwen3-32B:deepinfra: judged 300; judge None (refusal/unparseable): 0; cost $0.043
 2026-12-10T18:13:15Z Qwen/Qwen3-32B:deepinfra: judged 300; judge None (refusal/unparseable): 0; cost $0.000
 2026-12-10T18:13:40Z analyzed ['DeepSeek-V3-hf', 'Llama-3.3-70B-Instruct-hf', 'Mistral-Large-4-1T-A52B-hf', 'Qwen3-32B-hf', 'gemma-3-27b-it-hf']
+2026-12-10T18:17:43Z claude-sonnet-5-5: judged 1250; judge None (refusal/unparseable): 0; cost $0.153
+2026-12-10T18:18:27Z claude-sonnet-5-5: judged 1250; judge None (refusal/unparseable): 0; cost $0.000
+2026-12-10T18:18:59Z analyzed ['DeepSeek-V3-hf', 'Llama-3.3-70B-Instruct-hf', 'Mistral-Large-4-1T-A52B-hf', 'Qwen3-32B-hf', 'claude-sonnet-5-5', 'gemma-3-27b-it-hf']

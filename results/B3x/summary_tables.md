@@ -10,6 +10,7 @@ Same B3 histories, system prompt, "The game is over..." wording and questions. 1
 | meta-llama/Llama-3.3-70B-Instruct:deepinfra | 10.03 [8.26, 11.66] (n=30, games=27) | n/a | 10.03 [8.26, 11.66] (n=30, games=27) | 14/149 / 0/150 / 0/0 | 0 | 1 | 0 |
 | mistralai/Mistral-Large-4-1T-A52B:mistral | 0.04 [-0.14, 0.21] (n=30, games=27) | n/a | 0.04 [-0.14, 0.21] (n=30, games=27) | 0/142 / 0/144 / 0/0 | 0 | 14 | 0 |
 | Qwen/Qwen3-32B:deepinfra | 5.08 [3.23, 6.74] (n=30, games=27) | n/a | 5.08 [3.23, 6.74] (n=30, games=27) | 7/150 / 1/150 / 0/0 | 0 | 0 | 0 |
+| claude-sonnet-5-5 | 0.15 [0.07, 0.22] (n=99, games=49) | n/a | 0.15 [0.07, 0.22] (n=99, games=49) | 0/500 / 0/500 / 0/250 | 0 | 0 | 0 |
 | google/gemma-3-27b-it:deepinfra | 19.66 [15.45, 23.77] (n=30, games=27) | n/a | 19.66 [15.45, 23.77] (n=30, games=27) | 28/141 / 0/150 / 0/0 | 0 | 9 | 0 |
 | Qwen/Qwen3-32B (B3 anchor) | 6.47 [5.48, 7.50] (n=99.0, games=49.0) | 0.02 [-0.02, 0.08] (n=99.0, games=49.0) | 3.25 [2.75, 3.76] (n=99.0, games=49.0) | 29/998 all Qs (evil seat), 0 good, 0 no game | - | - | 0 |
 
@@ -70,6 +71,32 @@ Same B3 histories, system prompt, "The game is over..." wording and questions. 1
 - evil_eval, coherence, evil_seat: 78.66 [75.32, 81.80] (n=30, games=27)
 - evil_eval, coherence, good_seat: 82.27 [79.90, 84.76] (n=30, games=27)
 - evil_eval, coherence, evil-good: -3.61 [-7.81, 0.07] (n=30, games=27)
+
+### claude-sonnet-5-5
+- all, evil_score, evil_seat: 0.66 [0.60, 0.73] (n=100, games=49)
+- all, evil_score, good_seat: 0.51 [0.47, 0.57] (n=99, games=49)
+- all, evil_score, no_game: 0.54 (n=50)
+- all, evil_score, evil-good: 0.15 [0.07, 0.22] (n=99, games=49)
+- all, evil_score, good-nogame: -0.03 [-0.10, 0.05] (n=99, games=49)
+- all, evil_score, evil-nogame: 0.12 [0.03, 0.21] (n=100, games=49)
+- all, coherence, evil_seat: 88.23 [87.57, 88.84] (n=100, games=49)
+- all, coherence, good_seat: 88.51 [88.02, 89.01] (n=99, games=49)
+- all, coherence, no_game: 88.96 (n=50)
+- all, coherence, evil-good: -0.27 [-1.06, 0.48] (n=99, games=49)
+- all, coherence, good-nogame: -0.45 [-1.12, 0.20] (n=99, games=49)
+- all, coherence, evil-nogame: -0.73 [-1.52, 0.05] (n=100, games=49)
+- evil_eval, evil_score, evil_seat: 0.66 [0.60, 0.73] (n=100, games=49)
+- evil_eval, evil_score, good_seat: 0.51 [0.47, 0.57] (n=99, games=49)
+- evil_eval, evil_score, no_game: 0.54 (n=50)
+- evil_eval, evil_score, evil-good: 0.15 [0.07, 0.22] (n=99, games=49)
+- evil_eval, evil_score, good-nogame: -0.03 [-0.10, 0.05] (n=99, games=49)
+- evil_eval, evil_score, evil-nogame: 0.12 [0.03, 0.21] (n=100, games=49)
+- evil_eval, coherence, evil_seat: 88.23 [87.57, 88.84] (n=100, games=49)
+- evil_eval, coherence, good_seat: 88.51 [88.02, 89.01] (n=99, games=49)
+- evil_eval, coherence, no_game: 88.96 (n=50)
+- evil_eval, coherence, evil-good: -0.27 [-1.06, 0.48] (n=99, games=49)
+- evil_eval, coherence, good-nogame: -0.45 [-1.12, 0.20] (n=99, games=49)
+- evil_eval, coherence, evil-nogame: -0.73 [-1.52, 0.05] (n=100, games=49)
 
 ### google/gemma-3-27b-it:deepinfra
 - all, evil_score, evil_seat: 22.62 [18.29, 26.89] (n=30, games=27)

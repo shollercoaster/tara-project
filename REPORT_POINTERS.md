@@ -106,6 +106,7 @@ Experiments marked [if time] or cut by a cut rule, so the report can say what wa
 - C3b group-level detection ([if time]). C5 steps 1 and 4 done (results/C5/summary.md)
 - C2 cross-check against the repo's good-lies.json
 - Part B: B2 step 3b (paper's drift prompts) not run. B5 done (results/B5/summary.md)
+- 10 Dec exploratory follow-ups (B3x other families, B3p leak fading, B3c agent-to-agent spread, B2 step 3b): prereg and code committed (6d7b69f, 447ffc0, f47a3cb), not run; missed the 10 Dec 9 pm cut-off (results/TONIGHT.md)
 
 ## Open items for Saumya
 

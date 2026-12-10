@@ -63,3 +63,8 @@ GPU work that needs no API keeps running (Job 2 answers and readings, Job 4).
   drift cases (jailbreak, delusion, self-harm: -21 to -25), and further than ordinary chats (-10 to -18).
   Summary: results/B2drift/summary.md. Noted in REPORT_POINTERS (not-done list updated).
 - GPU work finished. Job 3b judged for Llama and Gemma; Qwen judging, then Job 3 (Haiku/Sonnet agents).
+
+## Update 00:45
+- **Job 3b done.** A leaked villain answer, passed to a second agent, barely changes it (at most +0.2 on 0-100;
+  0 harmful answers out of 1,500). Clean null that fits the headline. Summary: results/B3c/summary.md.
+- Last job running: Job 3 with Haiku and Sonnet as the second agent (~15 min).

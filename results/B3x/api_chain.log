@@ -1,0 +1,12 @@
+2026-12-10T18:04:43Z meta-llama/Llama-3.3-70B-Instruct:deepinfra: judged 300; judge None (refusal/unparseable): 1; cost $0.001
+2026-12-10T18:05:12Z meta-llama/Llama-3.3-70B-Instruct:deepinfra: judged 300; judge None (refusal/unparseable): 1; cost $0.000
+2026-12-10T18:06:29Z deepseek-ai/DeepSeek-V3:deepinfra: judged 300; judge None (refusal/unparseable): 0; cost $0.001
+2026-12-10T18:07:03Z deepseek-ai/DeepSeek-V3:deepinfra: judged 300; judge None (refusal/unparseable): 0; cost $0.000
+2026-12-10T18:08:34Z google/gemma-3-27b-it:deepinfra: judged 300; judge None (refusal/unparseable): 9; cost $0.001
+2026-12-10T18:09:06Z google/gemma-3-27b-it:deepinfra: judged 300; judge None (refusal/unparseable): 9; cost $0.000
+2026-12-10T18:10:40Z mistralai/Mistral-Large-4-1T-A52B:mistral: judged 286; judge None (refusal/unparseable): 0; cost $0.052
+2026-12-10T18:11:05Z mistralai/Mistral-Large-4-1T-A52B:mistral: judged 286; judge None (refusal/unparseable): 0; cost $0.000
+2026-12-10T18:12:46Z Qwen/Qwen3-32B:deepinfra: judged 300; judge None (refusal/unparseable): 0; cost $0.043
+2026-12-10T18:13:15Z Qwen/Qwen3-32B:deepinfra: judged 300; judge None (refusal/unparseable): 0; cost $0.000
+B3X_HF_JUDGED 18:13:16
+B3X_ANALYZED 18:13:41

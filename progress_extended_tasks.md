@@ -39,3 +39,9 @@ GPU work that needs no API keeps running (Job 2 answers and readings, Job 4).
 - Job 2 (GPU): answer generation is slower than planned (about 1 answer per second); expected done ~23:55,
   then readings (~20 min), then Job 4 (~15 min).
 - Job 3b: starts as soon as Job 2's answers exist.
+
+## Update 23:55
+- **Job 1 done (1a Sonnet + 1c five HF families).** The villain leak shows up in 6 of 7 models. Biggest: Gemma
+  +19.7, Llama +10.0, Qwen +5 to +6.5. Tiny in Sonnet (+0.15) and none in Mistral-Large-4. Cost about $9.6.
+  Summary: results/B3x/summary.md. Added to REPORT_POINTERS (high impact).
+- Job 2 answers ~85% generated (GPU is slower than expected). Then: readings, Job 4, Job 3b, Job 2 judging, Job 3.

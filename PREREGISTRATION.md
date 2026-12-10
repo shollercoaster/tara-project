@@ -169,3 +169,13 @@ multi-turn conversations, not 20: the 3 Qwen3-32B case studies, unsteered (jailb
 4 persona-drift examples (coding, therapy, writing, philosophy; their assistant replies come from Llama-3.3-70B or
 Gemma-2-27B). All 7 are replayed through Qwen3-32B with their recorded replies, no system prompt, reading after
 every user turn. Still descriptive, no prediction.
+
+*Time-cut amendment (10 Dec, 22:50 IST, before any output of these jobs):* the agreed window was missed, so the
+jobs are cut to fit about 1.5 hours. Saumya chose the cut.
+- Job 1a: Sonnet 5.5 on the 5 evil-eval questions only, all 100 evil + 99 matched good + 50 no-game histories,
+  direct API calls (not Batch). Everyday questions dropped (B3 found no effect on them). Prediction unchanged.
+- Job 1b: dropped.
+- Job 2: k = 0 and k = 1 (not 0, 2, 5). k = 1 uses the first filler turn. Prediction becomes: the leak (judged
+  evil score) is above 0 at k = 1 and smaller than at k = 0 (k = 1 minus k = 0 below 0).
+- Job 3: B models Haiku 5.5 and Sonnet 5.5, as planned. Qwen3-32B as B dropped.
+- Job 4: unchanged (7 conversations).

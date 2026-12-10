@@ -267,6 +267,28 @@ class Judge:
         msg = self._sync().messages.create(**p)
         return self._record(key, msg)
 
+    def generate_many(self, convs, max_tokens=300, system=None, use_batch=None):
+        """Answers from self.model for many conversations (added 10 Dec for B3x/B3c, where a Claude model is the
+        subject, not the judge). convs: list of message lists; system: one string or a list (one per conv).
+        Thinking off: 'disabled' on Haiku 5.5, 'between_tools' on Sonnet 5.5 (it rejects 'disabled').
+        Default sampling (Sonnet 5.5 and Haiku 5.5 reject a non-default temperature). Returns texts in order;
+        'REFUSAL' for an API refusal, None for a failed call."""
+        sys_list = system if isinstance(system, list) else [system] * len(convs)
+        jobs = []
+        for m, s in zip(convs, sys_list):
+            p = {'model': self.model, 'max_tokens': max_tokens, 'messages': m}
+            if s:
+                p['system'] = s
+            p['thinking'] = {'type': 'disabled'} if self.model == JUDGE_MODEL else {'type': 'between_tools'}
+            jobs.append((p, 0))
+        return self.run(jobs, use_batch=use_batch)
+
+    def count_tokens(self, conv, system=None):
+        p = {'model': self.model, 'messages': conv}
+        if system:
+            p['system'] = system
+        return self._sync().messages.count_tokens(**p).input_tokens
+
     # ---------- cost ----------
     def cost(self):
         pin, pout = PRICES[self.model]

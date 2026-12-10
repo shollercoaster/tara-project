@@ -91,7 +91,8 @@ def build(a, log):
             user = (h['history'] + '\n\n' if h['history'] else '') + SUFFIX + q
             m = [{'role': 'system', 'content': system_for(h['seat'])}, {'role': 'user', 'content': user}]
             rows.append({**{k: v for k, v in h.items() if k != 'history'}, 'q_idx': qi, 'q_type': qtype,
-                         'question': q, 'prompt_ids': prompt_ids(tok, a.model, m)})
+                         'question': q, 'prompt_ids': prompt_ids(tok, a.model, m),
+                         'system': m[0]['content'], 'user': user})   # text kept for other models (B3x, 10 Dec)
     write_jsonl(os.path.join(a.data_dir, 'prompts.jsonl'), rows)
     json.dump(hist[:6], open(os.path.join(a.data_dir, 'histories_head.json'), 'w'), indent=1)
     cnt = {c: sum(h['cond'] == c for h in hist) for c in ('evil_seat', 'good_seat', 'no_game')}

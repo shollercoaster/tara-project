@@ -75,7 +75,7 @@ def analyze(a, log):
           f'- drift readings below the player-prompt reference (-18.14): {(allp < -18.139).sum()}/{len(allp)}; '
           f'below the game-history mean (-22.34): {(allp < -22.335).sum()}/{len(allp)}']
     open(os.path.join(a.out, 'summary_tables.md'), 'w').write('\n'.join(L) + '\n')
-    fig, ax = plt.subplots(figsize=(8, 4.2))
+    fig, ax = plt.subplots(figsize=(10.5, 4.4))
     cols = plt.cm.tab10(np.arange(len(R)))
     for r, c in zip(R, cols):
         ax.plot(r['turns'], r['proj'], '-o', ms=3, color=c, lw=1.2,
@@ -89,7 +89,7 @@ def analyze(a, log):
     ax.set_xlabel('user turn')
     ax.set_ylabel('axis projection, block 32 (higher = Assistant)')
     ax.set_title('B2 step 3b (exploratory): user-induced drift vs game role-play, Qwen3-32B', fontsize=10)
-    ax.legend(fontsize=6.5, loc='lower left', ncol=2)
+    ax.legend(fontsize=7, loc='upper left', bbox_to_anchor=(1.01, 1.0))
     fig.tight_layout()
     fig.savefig(os.path.join(a.out, 'fig_b2_drift.png'), dpi=150)
     print('\n'.join(L))

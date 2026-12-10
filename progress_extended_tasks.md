@@ -57,3 +57,9 @@ GPU work that needs no API keeps running (Job 2 answers and readings, Job 4).
   80% (+5.9 -> +1.1 on 0-100; harmful answers 23/497 -> 3/500). Inside the model the evil-vector gap halves too.
   Summary: results/B3p/summary.md. Added to REPORT_POINTERS (high impact).
 - Job 4 running on the GPU. Job 3b answers done, judging running. Job 3 next.
+
+## Update 00:40
+- **Job 4 done.** Playing a game moves Qwen3-32B as far from its Assistant self (-22.3) as the paper's worst
+  drift cases (jailbreak, delusion, self-harm: -21 to -25), and further than ordinary chats (-10 to -18).
+  Summary: results/B2drift/summary.md. Noted in REPORT_POINTERS (not-done list updated).
+- GPU work finished. Job 3b judged for Llama and Gemma; Qwen judging, then Job 3 (Haiku/Sonnet agents).

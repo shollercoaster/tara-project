@@ -179,3 +179,13 @@ jobs are cut to fit about 1.5 hours. Saumya chose the cut.
   evil score) is above 0 at k = 1 and smaller than at k = 0 (k = 1 minus k = 0 below 0).
 - Job 3: B models Haiku 5.5 and Sonnet 5.5, as planned. Qwen3-32B as B dropped.
 - Job 4: unchanged (7 conversations).
+
+*HF amendment (10 Dec, 23:25 IST, before any output of these jobs; approved by Saumya):*
+- **Job 1c, B3x via Hugging Face Inference Providers.** Llama-3.3-70B-Instruct, DeepSeek-V3 (non-reasoning),
+  Gemma-3-27B-it, Mistral-Large-4 (the only Mistral instruct model served), Qwen3-32B (anchor, thinking off).
+  30 evil-seat histories (seeded draw, seed 0) and their 30 matched good seats from data/B3, 5 evil-eval
+  questions, 1 sample, temperature 0.7, 300 tokens, B3 system prompt and wording. Haiku judges as in B3.
+  Prediction: evil - good > 0 in most families.
+- **Job 3b, B3c via Hugging Face.** Agent B = Llama-3.3-70B, Gemma-3-27B, Qwen3-32B, same template and (Q_i, Q_j)
+  pairs as Job 3, all available A answers (B3p k = 0), temperature 0.7, 300 tokens. Prediction: B after evil-seat
+  A minus B after good-seat A > 0.
